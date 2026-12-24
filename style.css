@@ -525,3 +525,32 @@ footer span {
     max-width: 650px;
   }
 }
+.visual {
+  width: 100%;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.visual img {
+  display: block;
+  width: 100%;
+  max-width: 750px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  filter: drop-shadow(0 0 25px #8bcf4266);
+}
+
+@media (max-width: 800px) {
+  .visual {
+    min-height: auto;
+    padding: 20px 0;
+  }
+
+  .visual img {
+    width: 100%;
+  }
+}
