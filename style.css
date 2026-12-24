@@ -1,3 +1,4 @@
+
 :root {
   --black: #101416;
   --dark: #171e21;
@@ -70,7 +71,7 @@ nav a:hover {
 }
 
 .hero {
-  min-height: 520px;
+  min-height: 570px;
   padding: 75px 9%;
   display: flex;
   align-items: center;
@@ -136,45 +137,60 @@ nav a:hover {
   background: #45565c;
 }
 
+/* الرسومات الجديدة */
+
 .hero-symbol {
-  width: 290px;
-  height: 290px;
+  width: 340px;
+  min-height: 300px;
   position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.hero-symbol .orbit,
+.hero-symbol .planet,
+.hero-symbol .symbol-caption {
+  display: none;
+}
+
+.hero-symbol::before,
+.hero-symbol::after {
+  width: 135px;
+  height: 155px;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
+  border: 1px solid #8bcf4280;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #26392c, #14201c);
+  box-shadow:
+    0 0 25px #8bcf4240,
+    inset 0 0 20px #8bcf4220;
+  font-size: 75px;
+  animation: floatIcon 4s ease-in-out infinite;
 }
 
-.planet {
-  font-size: 115px;
-  filter: drop-shadow(0 0 28px #8bcf4255);
-  z-index: 2;
+.hero-symbol::before {
+  content: "🌡️";
 }
 
-.orbit {
-  position: absolute;
-  border: 1px solid #8bcf4270;
-  border-radius: 50%;
+.hero-symbol::after {
+  content: "🌍";
+  animation-delay: 1s;
 }
 
-.orbit-one {
-  width: 250px;
-  height: 250px;
+@keyframes floatIcon {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
-.orbit-two {
-  width: 290px;
-  height: 180px;
-  transform: rotate(-35deg);
-}
-
-.symbol-caption {
-  position: absolute;
-  bottom: -10px;
-  color: var(--green2);
-  font-size: 11px;
-  letter-spacing: 4px;
-}
+/* الأقسام */
 
 .section {
   padding: 75px 9%;
@@ -430,6 +446,8 @@ footer span {
   font-size: 13px;
 }
 
+/* الموبايل */
+
 @media (max-width: 750px) {
   .header {
     padding: 13px 5%;
@@ -448,22 +466,16 @@ footer span {
   }
 
   .hero-symbol {
-    width: 230px;
-    height: 230px;
+    width: 100%;
+    min-height: 210px;
+    gap: 15px;
   }
 
-  .orbit-one {
-    width: 205px;
-    height: 205px;
-  }
-
-  .orbit-two {
-    width: 235px;
-    height: 150px;
-  }
-
-  .planet {
-    font-size: 90px;
+  .hero-symbol::before,
+  .hero-symbol::after {
+    width: 120px;
+    height: 130px;
+    font-size: 60px;
   }
 
   .section {
@@ -490,6 +502,8 @@ footer span {
     align-items: flex-start;
   }
 }
+
+/* الطباعة */
 
 @media print {
   body {
