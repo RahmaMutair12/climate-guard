@@ -1,15 +1,24 @@
 
+/* =========================================
+   MANAKH - CLIMATE GUARD
+   COMPLETE RESPONSIVE STYLESHEET
+========================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
 
+/* ROOT */
+
 :root {
-    --bg: #020503;
-    --panel: #0b160e;
-    --card: #071009;
+    --bg: #030a06;
+    --bg2: #07150b;
+    --panel: #102419;
+    --card: #07160c;
     --green: #91f52c;
-    --green2: #65dc20;
+    --green2: #60d923;
     --text: #f5f8f2;
-    --muted: #b6c5b9;
+    --muted: #b7c5b9;
     --border: #365b36;
+    --glow: rgba(145,245,44,.18);
 }
 
 * {
@@ -19,11 +28,22 @@
     scroll-behavior: smooth;
 }
 
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
 body {
-    background: #020503 !important;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 90% 25%, #12371b 0%, transparent 38%),
+        radial-gradient(ellipse at 10% 65%, #0b2512 0%, transparent 35%),
+        var(--bg);
     color: var(--text);
     font-family: 'Cairo', sans-serif;
-    overflow-x: hidden;
+    line-height: 1.8;
 }
 
 a {
@@ -31,41 +51,73 @@ a {
     color: inherit;
 }
 
-button, input, select {
+button,
+input,
+select {
     font-family: inherit;
 }
 
-/* HEADER */
+button {
+    cursor: pointer;
+}
+
+/* =========================================
+   HEADER
+========================================= */
 
 .header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(2, 5, 3, .97);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--border);
-    padding: 17px 5%;
+    width: 100%;
+    min-height: 85px;
+    padding: 14px 5%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    justify-content: space-between;
+    gap: 25px;
+    background: rgba(3, 10, 6, .96);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
 }
 
 .logo {
+    color: var(--green);
     font-size: 32px;
     font-weight: 900;
-    color: var(--green);
     white-space: nowrap;
+    transition: .3s;
+}
+
+.logo:hover {
+    text-shadow: 0 0 20px var(--green);
 }
 
 .navbar {
     display: flex;
-    gap: 25px;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
     flex-wrap: wrap;
 }
 
 .navbar a {
+    position: relative;
+    color: var(--text);
     font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    right: 0;
+    width: 0;
+    height: 3px;
+    background: var(--green);
     transition: .3s;
 }
 
@@ -73,425 +125,588 @@ button, input, select {
     color: var(--green);
 }
 
-/* HERO */
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
 
 .hero {
-    min-height: 700px;
-    padding: 100px 7% 70px;
+    width: 100%;
+    min-height: auto;
+    padding: 95px 5% 55px;
     text-align: center;
-    background: #020503;
+    position: relative;
 }
 
 .hero-content {
-    max-width: 900px;
-    margin: auto;
+    max-width: 950px;
+    margin: 0 auto;
 }
 
 .tag {
     display: inline-block;
-    color: var(--green);
-    border: 1px solid var(--border);
-    background: #101d12;
     padding: 10px 25px;
-    border-radius: 40px;
-    margin-bottom: 35px;
+    margin-bottom: 28px;
+    color: var(--green);
+    background: rgba(145,245,44,.08);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 15px;
 }
 
 .hero h1 {
     color: var(--green);
-    font-size: clamp(65px, 12vw, 110px);
+    font-size: clamp(65px, 11vw, 105px);
     font-weight: 900;
     line-height: 1.3;
+    text-shadow: 0 0 35px rgba(145,245,44,.15);
 }
 
 .hero h2 {
-    font-size: clamp(30px, 6vw, 55px);
-    margin-bottom: 35px;
+    font-size: clamp(30px, 5vw, 53px);
+    font-weight: 800;
     direction: ltr;
+    margin-bottom: 25px;
 }
 
 .hero-content > p {
+    max-width: 800px;
+    margin: 20px auto 35px;
     color: var(--muted);
-    font-size: 21px;
-    line-height: 2;
-    margin-bottom: 35px;
+    font-size: 20px;
+    line-height: 2.2;
 }
 
 .hero-buttons {
     display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 20px;
     flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 30px;
 }
 
-.btn {
-    padding: 15px 35px;
+.main-button,
+.outline-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 35px;
+    min-height: 58px;
     border-radius: 50px;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 800;
     transition: .3s;
+    cursor: pointer;
 }
 
-.primary {
+.main-button {
+    color: #061006;
     background: linear-gradient(120deg, var(--green), var(--green2));
-    color: #071308;
-    box-shadow: 0 0 30px #76ef3440;
+    border: none;
+    box-shadow: 0 0 28px rgba(145,245,44,.18);
 }
 
-.secondary {
-    border: 1px solid var(--border);
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(145,245,44,.35);
+}
+
+.outline-button {
     color: var(--green);
-    background: transparent;
+    border: 1px solid var(--border);
+    background: rgba(10,30,15,.4);
 }
 
-.btn:hover {
-    transform: translateY(-5px);
+.outline-button:hover {
+    background: rgba(145,245,44,.1);
+    border-color: var(--green);
+    transform: translateY(-4px);
 }
+
+/* HERO STATS */
 
 .hero-stats {
     display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 55px;
-    margin: 55px 0;
     flex-wrap: wrap;
+    gap: 55px;
+    margin: 55px auto 35px;
 }
 
 .hero-stats div {
     display: flex;
     flex-direction: column;
+    align-items: center;
+}
+
+.hero-stats span {
+    font-size: 28px;
 }
 
 .hero-stats strong {
     color: white;
-    font-size: 18px;
+    font-size: 19px;
 }
 
-.hero-stats span {
+.hero-stats small {
     color: var(--muted);
+    font-size: 15px;
 }
 
-/* HERO IMAGE - الصورة بنفس حجمها */
+/* =========================================
+   HERO IMAGE
+========================================= */
 
-.hero-image {
+.hero-art {
     position: relative;
     width: 100%;
-    max-width: 850px;
-    margin: 50px auto 0;
+    max-width: 1150px;
+    margin: 45px auto 0;
+    padding: 9px;
     border: 2px solid var(--border);
-    padding: 10px;
-    border-radius: 30px;
+    border-radius: 32px;
     overflow: hidden;
+    background: #030a06;
+    box-shadow: 0 0 35px rgba(80,220,30,.08);
 }
 
-.hero-image img {
+.hero-art img {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
-    border-radius: 20px;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 23px;
 }
 
-/* الشريط الأسود أصغر فقط */
-
-.image-caption {
-    position: absolute;
-    bottom: 18px;
-    right: 18px;
-    left: 18px;
-    background: rgba(0, 0, 0, .88);
-    padding: 9px 12px;
-    border-radius: 15px;
-    text-align: center;
-}
-
-.image-caption h3 {
-    color: var(--green);
-    font-size: 19px;
-    margin: 0 0 3px;
-}
-
-.image-caption span {
-    font-size: 11px;
-    color: var(--muted);
-}
-
-/* SECTIONS */
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
 
 .section {
-    padding: 85px 7%;
-    max-width: 1400px;
+    width: 100%;
+    max-width: 1350px;
     margin: auto;
-    scroll-margin-top: 100px;
-    background: transparent;
+    padding: 85px 5%;
+    scroll-margin-top: 110px;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 42px;
 }
 
 .section-heading > span {
-    color: var(--green);
-    letter-spacing: 3px;
-    font-size: 13px;
-    direction: ltr;
     display: block;
+    color: var(--green);
+    font-size: 13px;
+    letter-spacing: 3px;
+    direction: ltr;
 }
 
 .section-heading h2 {
-    font-size: clamp(28px, 5vw, 42px);
     margin: 12px 0;
+    font-size: clamp(28px, 5vw, 43px);
+    font-weight: 800;
+}
+
+.section-heading h2 strong {
+    color: var(--green);
 }
 
 .section-heading p {
     color: var(--muted);
     font-size: 17px;
-    line-height: 1.9;
+    line-height: 2;
 }
 
 .panel {
-    background: linear-gradient(145deg, #101c13, #080e09);
-    border: 1px solid var(--border);
-    border-radius: 30px;
+    width: 100%;
     padding: 35px;
-    box-shadow: 0 15px 50px #00000035;
+    margin-bottom: 25px;
+    background: linear-gradient(145deg, #14291c, #09170e);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.25);
 }
 
 .panel h3 {
     margin-bottom: 20px;
+    font-size: 23px;
 }
 
-/* SEARCH */
+/* =========================================
+   WEATHER SEARCH
+========================================= */
 
-.search-box {
+.search-row {
     display: flex;
+    align-items: stretch;
     gap: 12px;
 }
 
-.search-box input {
+.search-row input {
     flex: 1;
     min-width: 0;
-    padding: 17px;
-    background: #050a06;
+    padding: 17px 20px;
+    color: white;
+    background: #06120a;
     border: 1px solid var(--border);
     border-radius: 15px;
-    color: white;
     outline: none;
     font-size: 17px;
 }
 
-button {
-    border: none;
-    cursor: pointer;
-    background: linear-gradient(120deg, var(--green), var(--green2));
-    color: #071308;
-    padding: 14px 25px;
-    border-radius: 15px;
-    font-weight: 800;
-    font-size: 16px;
-    transition: .3s;
+.search-row input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 15px var(--glow);
 }
 
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 20px #8cf52b40;
+.search-row button {
+    min-width: 140px;
 }
 
 .status {
-    color: var(--green);
     margin: 20px 0;
+    color: var(--green);
+    font-size: 15px;
 }
 
-.location-info {
-    margin: 35px 0 20px;
+.hidden {
+    display: none !important;
 }
 
-.location-info h3 {
-    font-size: 27px;
-    margin-bottom: 5px;
+.weather-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 35px 0 25px;
 }
 
-.location-info span {
+.weather-title h3 {
+    color: var(--text);
+    font-size: 28px;
+}
+
+.weather-title span {
     color: var(--muted);
     direction: ltr;
-    display: inline-block;
+    font-size: 13px;
 }
 
-/* WEATHER */
+/* =========================================
+   WEATHER CARDS
+========================================= */
 
 .weather-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 18px;
 }
 
 .weather-card {
+    min-width: 0;
+    padding: 28px 12px;
+    text-align: center;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 25px;
-    padding: 30px 15px;
-    text-align: center;
+    border-radius: 24px;
     transition: .3s;
 }
 
-.weather-card:hover,
-.solution-card:hover {
+.weather-card:hover {
     transform: translateY(-6px);
     border-color: var(--green);
+    box-shadow: 0 0 20px var(--glow);
 }
 
 .weather-card > span {
-    font-size: 42px;
-}
-
-.weather-card p {
-    color: var(--muted);
-    margin: 10px 0;
-}
-
-.weather-card strong {
-    color: var(--green);
-    font-size: 35px;
     display: block;
-    direction: ltr;
+    font-size: 42px;
+    margin-bottom: 10px;
 }
 
 .weather-card small {
+    display: block;
     color: var(--muted);
+    font-size: 14px;
+}
+
+.weather-card strong {
+    display: block;
+    margin: 10px 0;
+    color: var(--green);
+    font-size: 35px;
+    direction: ltr;
 }
 
 .subheading {
     margin: 45px 0 25px;
-    font-size: 25px;
+    font-size: 26px;
 }
 
 .forecast-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
     gap: 15px;
 }
 
 .forecast-card {
+    padding: 22px 12px;
     text-align: center;
     background: var(--card);
     border: 1px solid var(--border);
-    padding: 20px 10px;
     border-radius: 20px;
+    transition: .3s;
+}
+
+.forecast-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
 }
 
 .forecast-card strong {
     display: block;
     color: var(--green);
-    font-size: 25px;
-    margin: 10px;
+    font-size: 26px;
+    margin: 10px 0;
 }
 
 .forecast-card p {
     color: var(--muted);
 }
 
-.source {
-    margin-top: 30px;
+.source-note {
+    margin-top: 28px;
     color: var(--muted);
+    font-size: 14px;
 }
 
-.source a {
+.source-note a {
     color: var(--green);
     text-decoration: underline;
 }
 
-/* FORM */
+/* =========================================
+   FORMS
+========================================= */
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0,1fr));
     gap: 22px;
+    margin-bottom: 22px;
 }
 
-.form-group {
+.form-grid > div {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 10px;
 }
 
-.form-group label {
+.form-grid label {
     color: var(--muted);
+    font-weight: 600;
 }
 
-.form-group input,
-.form-group select {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+.form-grid input,
+.form-grid select {
+    width: 100%;
+    min-width: 0;
     padding: 15px;
     color: white;
-    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
     outline: none;
     font-size: 16px;
 }
 
-.form-group input:focus,
-.form-group select:focus {
+.form-grid input:focus,
+.form-grid select:focus {
     border-color: var(--green);
+    box-shadow: 0 0 12px var(--glow);
 }
 
-.full-btn {
+.form-grid select option {
+    background: #102419;
+    color: white;
+}
+
+/* =========================================
+   LAB STATISTICS
+========================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    padding: 25px 12px;
+    text-align: center;
+    background: linear-gradient(145deg,#14291b,#07150c);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    border-color: var(--green);
+    transform: translateY(-5px);
+}
+
+.stat-card span {
+    display: block;
+    font-size: 32px;
+}
+
+.stat-card small {
+    display: block;
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+.stat-card strong {
+    display: block;
+    color: var(--green);
+    font-size: 32px;
+    direction: ltr;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    padding: 14px 25px;
+    color: #061006;
+    background: linear-gradient(120deg,var(--green),var(--green2));
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 22px var(--glow);
+}
+
+.danger-button {
+    color: white;
+    background: #a52b2b;
+    padding: 10px 18px;
+}
+
+.danger-button:hover {
+    background: #c93636;
+}
+
+/* =========================================
+   CHART
+========================================= */
+
+.chart-box {
+    position: relative;
     width: 100%;
-    margin-top: 25px;
-    padding: 17px;
+    height: 350px;
+    padding: 15px;
+    margin: 20px 0;
+    background: var(--card);
+    border-radius: 20px;
 }
 
-.table-wrapper {
+.note {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* =========================================
+   TABLE / RECORDS
+========================================= */
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#records {
+    width: 100%;
     overflow-x: auto;
+    color: var(--muted);
 }
 
-table {
+#records table {
     width: 100%;
+    min-width: 600px;
     border-collapse: collapse;
-    min-width: 650px;
     text-align: center;
 }
 
-th, td {
+#records th,
+#records td {
     padding: 15px 10px;
     border-bottom: 1px solid var(--border);
 }
 
-th {
+#records th {
     color: var(--green);
 }
 
-td {
+#records td {
     color: var(--muted);
 }
 
 .delete-btn {
-    background: #a52b2b;
-    color: white;
     padding: 8px 14px;
+    color: white;
+    background: #a52b2b;
 }
 
-/* ANALYSIS */
+/* =========================================
+   COMPARISON
+========================================= */
+
+.comparison-result {
+    margin-top: 25px;
+}
 
 .comparison-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 20px;
 }
 
 .comparison-card,
 .difference {
+    padding: 25px;
+    text-align: center;
     background: var(--card);
     border: 1px solid var(--border);
-    padding: 25px;
     border-radius: 20px;
-    text-align: center;
 }
 
 .comparison-card strong,
 .difference strong {
+    display: block;
     color: var(--green);
     font-size: 35px;
-    display: block;
     direction: ltr;
 }
 
@@ -504,152 +719,417 @@ td {
     margin-top: 20px;
 }
 
-.chart-container {
-    position: relative;
-    height: 350px;
-    margin: 20px 0;
-    background: var(--card);
-    border-radius: 20px;
-    padding: 20px;
+.advice-panel {
+    border-right: 4px solid var(--green);
 }
 
-/* SOLUTIONS */
+#adviceText {
+    color: var(--muted);
+    line-height: 2.2;
+    font-size: 17px;
+}
 
-.solutions-grid {
+/* =========================================
+   SOLUTIONS
+========================================= */
+
+.cards {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 22px;
 }
 
-.solution-card {
-    background: linear-gradient(145deg, #101c13, #050a06);
+.card {
+    padding: 30px 22px;
+    background: linear-gradient(145deg,#14291b,#08160c);
     border: 1px solid var(--border);
     border-radius: 25px;
-    padding: 30px 20px;
     transition: .3s;
 }
 
-.solution-card span {
-    font-size: 45px;
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--green);
+    box-shadow: 0 0 25px var(--glow);
 }
 
-.solution-card h3 {
+.card-icon {
+    font-size: 48px;
+}
+
+.card h3 {
     color: var(--green);
     margin: 15px 0;
+    font-size: 22px;
 }
 
-.solution-card p {
+.card p {
     color: var(--muted);
-    line-height: 1.9;
+    line-height: 2;
 }
 
-/* FOOTER */
+/* =========================================
+   ABOUT
+========================================= */
+
+.about .panel p {
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 2.3;
+    text-align: center;
+}
+
+.project-points {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.project-points span {
+    padding: 12px 20px;
+    color: var(--green);
+    background: rgba(145,245,44,.07);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
 
 footer {
-    text-align: center;
+    width: 100%;
     padding: 45px 20px;
-    background: #010301;
+    text-align: center;
+    background: #020805;
     border-top: 1px solid var(--border);
 }
 
-footer h2 {
+footer h3 {
     color: var(--green);
-    margin-bottom: 15px;
+    font-size: 25px;
+    margin-bottom: 12px;
 }
 
 footer p {
     color: var(--muted);
     line-height: 2;
+    font-size: 14px;
 }
 
-/* RESPONSIVE */
+/* =========================================
+   TABLET
+========================================= */
 
-@media(max-width: 900px) {
+@media (max-width: 1000px) {
+
     .header {
         flex-direction: column;
+        padding: 15px 4%;
+        gap: 12px;
     }
 
     .navbar {
-        justify-content: center;
-        gap: 15px;
+        gap: 17px;
     }
 
     .weather-grid,
-    .solutions-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
+
+    .hero {
+        padding-top: 70px;
+    }
+
 }
 
-@media(max-width: 600px) {
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .header {
+        padding: 12px 10px;
+        gap: 10px;
+        min-height: auto;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    .navbar {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 19px;
+        overflow-x: auto;
+        padding: 8px 3px 12px;
+        scrollbar-width: none;
+    }
+
+    .navbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar a {
+        flex-shrink: 0;
+        font-size: 14px;
+    }
+
     .hero {
-        padding: 65px 5%;
+        padding: 60px 5% 40px;
+    }
+
+    .tag {
+        font-size: 13px;
+        padding: 8px 17px;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
     }
 
     .hero-content > p {
+        font-size: 16px;
+        line-height: 2.1;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .main-button,
+    .outline-button {
+        width: 100%;
+        max-width: 350px;
+        padding: 14px 20px;
         font-size: 17px;
     }
 
     .hero-stats {
-        gap: 20px;
+        gap: 25px;
+        margin: 40px auto;
+    }
+
+    .hero-stats span {
+        font-size: 24px;
+    }
+
+    .hero-stats strong {
+        font-size: 15px;
+    }
+
+    .hero-stats small {
+        font-size: 13px;
+    }
+
+    /* الصورة تظل بعرضها الطبيعي */
+
+    .hero-art {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 30px;
+        padding: 6px;
+        border-radius: 25px;
+    }
+
+    .hero-art img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        border-radius: 18px;
     }
 
     .section {
         padding: 60px 5%;
     }
 
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .section-heading p {
+        font-size: 15px;
+    }
+
     .panel {
-        padding: 20px 14px;
+        padding: 22px 15px;
+        border-radius: 22px;
+    }
+
+    .panel h3 {
+        font-size: 19px;
+    }
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .search-row input {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .search-row button {
+        width: 100%;
     }
 
     .weather-grid,
-    .solutions-grid,
-    .comparison-grid,
-    .form-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
         gap: 12px;
     }
 
     .weather-card {
-        padding: 22px 8px;
+        padding: 20px 8px;
+        border-radius: 20px;
+    }
+
+    .weather-card > span {
+        font-size: 35px;
     }
 
     .weather-card strong {
         font-size: 28px;
     }
 
-    .search-box {
-        flex-direction: column;
+    .weather-card small {
+        font-size: 12px;
     }
 
-    .navbar {
-        gap: 13px;
+    .forecast-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
     }
 
-    .navbar a {
-        font-size: 13px;
+    .forecast-card {
+        padding: 17px 8px;
     }
 
-    .chart-container {
+    .subheading {
+        font-size: 21px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .stat-card {
+        padding: 20px 8px;
+    }
+
+    .stat-card strong {
+        font-size: 27px;
+    }
+
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-box {
         height: 280px;
         padding: 8px;
     }
 
-    .hero-image {
-        margin-top: 35px;
+    .panel-heading {
+        align-items: stretch;
     }
 
-    .image-caption {
-        bottom: 12px;
-        right: 12px;
-        left: 12px;
-        padding: 7px 10px;
+    .panel-heading button {
+        width: 100%;
     }
 
-    .image-caption h3 {
+    .about .panel p {
         font-size: 15px;
     }
 
-    .image-caption span {
-        font-size: 9px;
+    .project-points {
+        gap: 10px;
     }
+
+    .project-points span {
+        font-size: 13px;
+        padding: 9px 13px;
+    }
+
+    footer h3 {
+        font-size: 21px;
+    }
+
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .navbar {
+        gap: 14px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .weather-card strong {
+        font-size: 24px;
+    }
+
+    .hero-stats {
+        gap: 17px;
+    }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--green);
+    color: #061006;
 }
