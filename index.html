@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./style.css?v=11">
+    <link rel="stylesheet" href="./style.css?v=12">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -21,43 +21,16 @@
 <body>
 
 <header class="header">
-
     <a href="#home" class="logo">🌍 مناخك</a>
 
     <nav class="navbar">
-
-        <a href="#home"
-           onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'}); return false;">
-           الرئيسية
-        </a>
-
-        <a href="#live"
-           onclick="document.getElementById('live').scrollIntoView({behavior:'smooth'}); return false;">
-           الطقس الحقيقي
-        </a>
-
-        <a href="#lab"
-           onclick="document.getElementById('lab').scrollIntoView({behavior:'smooth'}); return false;">
-           المختبر
-        </a>
-
-        <a href="#analysis"
-           onclick="document.getElementById('analysis').scrollIntoView({behavior:'smooth'}); return false;">
-           تحليل البيانات
-        </a>
-
-        <a href="#solutions"
-           onclick="document.getElementById('solutions').scrollIntoView({behavior:'smooth'}); return false;">
-           الحلول
-        </a>
-
-        <a href="#about"
-           onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">
-           عن المشروع
-        </a>
-
+        <a href="#home">الرئيسية</a>
+        <a href="#live">الطقس الحقيقي</a>
+        <a href="#lab">المختبر</a>
+        <a href="#analysis">تحليل البيانات</a>
+        <a href="#solutions">الحلول</a>
+        <a href="#about">عن المشروع</a>
     </nav>
-
 </header>
 
 <main>
@@ -76,56 +49,12 @@
             وحلل درجات الحرارة، وتعرف على حلول مبتكرة
             تساعدنا في حماية كوكب الأرض.
         </p>
-        
-<div class="hero-buttons" style="
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:16px;
-    width:100%;
-    margin:35px auto;
-">
 
-    <a href="#live" class="main-button" style="
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        width:90%;
-        max-width:420px;
-        min-height:68px;
-        box-sizing:border-box;
-        border-radius:40px;
-        background:linear-gradient(100deg,#a5ff55,#50df00);
-        color:#071b05;
-        font-size:20px;
-        font-weight:bold;
-        text-decoration:none;
-    ">
-        ابدأ الاستكشاف ←
-    </a>
+        <div class="hero-buttons">
+            <a href="#live" class="main-button">ابدأ الاستكشاف ←</a>
+            <a href="#about" class="outline-button">اكتشف المشروع</a>
+        </div>
 
-    <a href="#about" class="outline-button" style="
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        width:90%;
-        max-width:420px;
-        min-height:68px;
-        box-sizing:border-box;
-        border-radius:40px;
-        background:rgba(10,35,15,.5);
-        color:#8cff00;
-        border:2px solid #416b2c;
-        font-size:20px;
-        font-weight:bold;
-        text-decoration:none;
-    ">
-        اكتشف المشروع
-    </a>
-
-</div>
-
-         
         <div class="hero-stats">
             <div>
                 <span>🌍</span>
