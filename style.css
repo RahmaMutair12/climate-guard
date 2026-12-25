@@ -1,25 +1,25 @@
 
-/* =====================================================
+/* =========================================
    MANAKH - CLIMATE GUARD
-   DESIGN 03 - NEON BOTANICAL GLASS
-   COMPLETE CSS FILE
-===================================================== */
+   COMPLETE RESPONSIVE STYLESHEET
+   NAVBAR DESIGN 3 - NEON GLASS
+========================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
 
-/* ================= ROOT ================= */
+/* ROOT */
 
 :root {
-    --bg: #020b05;
-    --bg2: #06170a;
-    --green: #a2ff00;
-    --green2: #65e600;
-    --green3: #35b900;
-    --white: #f3fff0;
-    --muted: #b8c9b6;
-    --glass: rgba(8, 48, 15, .72);
-    --border: rgba(140, 255, 50, .38);
-    --glow: rgba(100, 255, 0, .35);
+    --bg: #030a06;
+    --bg2: #07150b;
+    --panel: #102419;
+    --card: #07160c;
+    --green: #91f52c;
+    --green2: #60d923;
+    --text: #f5f8f2;
+    --muted: #b7c5b9;
+    --border: #365b36;
+    --glow: rgba(145,245,44,.18);
 }
 
 * {
@@ -32,36 +32,29 @@
 html {
     width: 100%;
     overflow-x: hidden;
-    scroll-padding-top: 130px;
 }
 
 body {
-    min-height: 100vh;
     width: 100%;
+    min-height: 100vh;
     overflow-x: hidden;
-
-    font-family: 'Cairo', sans-serif;
-    color: var(--white);
-    line-height: 1.9;
-
     background:
-        radial-gradient(ellipse at 10% 10%, rgba(20, 100, 25, .23), transparent 35%),
-        radial-gradient(ellipse at 90% 35%, rgba(40, 130, 20, .16), transparent 35%),
-        radial-gradient(ellipse at 50% 90%, rgba(30, 100, 25, .18), transparent 40%),
-        linear-gradient(135deg, #010803, #041408 55%, #020b05);
-
-    background-attachment: fixed;
+        radial-gradient(ellipse at 90% 25%, #12371b 0%, transparent 38%),
+        radial-gradient(ellipse at 10% 65%, #0b2512 0%, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    line-height: 1.8;
 }
 
 a {
-    color: inherit;
     text-decoration: none;
+    color: inherit;
 }
 
 button,
 input,
-select,
-textarea {
+select {
     font-family: inherit;
 }
 
@@ -69,399 +62,200 @@ button {
     cursor: pointer;
 }
 
-/* =====================================================
-   HEADER - DESIGN 03
-===================================================== */
+/* =========================================
+   HEADER - PREMIUM NEON GLASS NAVIGATION
+========================================= */
 
 .header {
     position: sticky;
     top: 0;
     z-index: 1000;
-
     width: 100%;
-    min-height: auto;
-    padding: 12px 3% 18px;
-
+    min-height: 85px;
+    padding: 14px 5%;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    background:
-        radial-gradient(ellipse at 50% 100%,
-            rgba(90, 255, 0, .17),
-            transparent 65%),
-        linear-gradient(180deg,
-            rgba(0, 15, 4, .98),
-            rgba(0, 20, 6, .96));
-
-    border-bottom: 1px solid rgba(120, 255, 40, .35);
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, .45),
-        0 5px 25px rgba(80, 255, 0, .12);
-
+    justify-content: space-between;
+    gap: 25px;
+    background: rgba(3, 12, 6, 0.94);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(145, 245, 44, 0.25);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.20);
 }
-
-/* إضاءة الهيدر */
-
-.header::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 8%;
-    width: 84%;
-    height: 2px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #65ff00,
-        #d8ff9b,
-        #65ff00,
-        transparent
-    );
-
-    box-shadow: 0 0 18px #70ff00;
-}
-
-/* توهج أسفل الهيدر */
-
-.header::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 10%;
-    width: 80%;
-    height: 1px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #6aff00,
-        transparent
-    );
-
-    box-shadow: 0 0 15px #6aff00;
-}
-
-/* الشعار */
 
 .logo {
-    position: relative;
-    z-index: 2;
-
-    display: block;
-    width: fit-content;
-
-    margin: 0 auto 5px;
-
     color: var(--green);
-    font-size: clamp(32px, 4vw, 49px);
+    font-size: 32px;
     font-weight: 900;
-    text-align: center;
     white-space: nowrap;
-
-    text-shadow:
-        0 0 8px rgba(130, 255, 0, .85),
-        0 0 22px rgba(100, 255, 0, .55);
+    transition: .3s;
 }
 
-/* =====================================================
-   NAVBAR - GLASS NEON BAR
-===================================================== */
+.logo:hover {
+    text-shadow: 0 0 20px var(--green);
+}
 
 .navbar {
-    position: relative;
-    z-index: 3;
-
-    width: 100%;
-    max-width: 1500px;
-    min-height: 88px;
-
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
     align-items: center;
-    justify-content: space-around;
-
-    gap: 0;
-    padding: 7px 10px;
-
-    border: 2px solid #72ff20;
-    border-radius: 60px;
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(10, 65, 15, .96),
-            rgba(0, 25, 7, .98)
-        );
-
-    box-shadow:
-        0 0 7px #78ff00,
-        0 0 18px rgba(100, 255, 0, .85),
-        0 0 40px rgba(100, 255, 0, .30),
-        inset 0 0 20px rgba(100, 255, 0, .13),
-        inset 0 2px 5px rgba(255, 255, 255, .10);
-
-    overflow: hidden;
-}
-
-/* لمعة داخل الشريط */
-
-.navbar::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 5%;
-    width: 90%;
-    height: 1px;
-
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 9px;
     background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(220, 255, 190, .95),
-        transparent
+        135deg,
+        rgba(20, 55, 28, 0.8),
+        rgba(5, 20, 10, 0.9)
     );
-
-    box-shadow: 0 0 12px #aaff00;
+    border: 1px solid rgba(145, 245, 44, 0.35);
+    border-radius: 50px;
+    box-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.25),
+        inset 0 0 15px rgba(145, 245, 44, 0.06),
+        0 0 18px rgba(145, 245, 44, 0.08);
 }
-
-/* روابط القائمة */
 
 .navbar a {
     position: relative;
-    z-index: 2;
-
-    flex: 1 1 0;
-    min-width: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 15px 9px;
-
-    color: #f3fff0;
-    font-size: clamp(13px, 1.5vw, 19px);
+    padding: 10px 16px;
+    border-radius: 30px;
+    color: #dce8dc;
+    font-size: 15px;
     font-weight: 700;
-    text-align: center;
     white-space: nowrap;
-
-    border-radius: 45px;
-
-    transition: .3s ease;
+    transition: all .3s ease;
 }
 
-/* الفواصل الرأسية */
-
-.navbar a + a {
-    border-right: 1px solid rgba(170, 255, 110, .75);
+.navbar a::after {
+    display: none;
 }
-
-/* الرئيسية */
-
-.navbar a[href="#home"] {
-    color: #aaff19;
-
-    border: 2px solid #a2ff28;
-    border-radius: 45px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(120, 255, 0, .27),
-            rgba(40, 140, 0, .13)
-        );
-
-    box-shadow:
-        0 0 8px #8cff00,
-        0 0 18px rgba(100, 255, 0, .8),
-        inset 0 0 15px rgba(100, 255, 0, .22);
-
-    text-shadow: 0 0 12px #aaff00;
-}
-
-/* الخط المضيء تحت الرئيسية */
-
-.navbar a[href="#home"]::after {
-    content: "";
-    position: absolute;
-
-    bottom: 5px;
-    left: 22%;
-
-    width: 56%;
-    height: 4px;
-
-    border-radius: 10px;
-
-    background: #aaff00;
-
-    box-shadow:
-        0 0 8px #aaff00,
-        0 0 18px #72ff00;
-}
-
-/* حركة الروابط */
 
 .navbar a:hover {
-    color: #baff35;
-
-    background: rgba(100, 255, 0, .15);
-
-    text-shadow: 0 0 12px #aaff00;
-
-    box-shadow:
-        inset 0 0 15px rgba(100, 255, 0, .16);
+    color: var(--green);
+    background: rgba(145, 245, 44, 0.10);
+    box-shadow: 0 0 15px rgba(145, 245, 44, 0.10);
+    transform: translateY(-2px);
 }
 
-/* =====================================================
-   HERO
-===================================================== */
+.navbar a.active,
+.navbar a[aria-current="page"],
+.navbar a:first-child {
+    color: var(--green);
+    background: rgba(145, 245, 44, 0.13);
+    border: 1px solid rgba(145, 245, 44, 0.40);
+    box-shadow:
+        0 0 15px rgba(145, 245, 44, 0.12),
+        inset 0 0 10px rgba(145, 245, 44, 0.06);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
 
 .hero {
     width: 100%;
-    padding: 90px 5% 65px;
+    min-height: auto;
+    padding: 95px 5% 55px;
     text-align: center;
+    position: relative;
 }
 
 .hero-content {
     max-width: 950px;
-    margin: auto;
+    margin: 0 auto;
 }
 
 .tag {
     display: inline-block;
-    padding: 9px 23px;
-    margin-bottom: 25px;
-
+    padding: 10px 25px;
+    margin-bottom: 28px;
     color: var(--green);
-    background: rgba(100, 255, 0, .08);
-
+    background: rgba(145,245,44,.08);
     border: 1px solid var(--border);
     border-radius: 50px;
-
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-
-    box-shadow: 0 0 15px rgba(100, 255, 0, .08);
+    font-size: 15px;
 }
 
 .hero h1 {
-    font-size: clamp(65px, 10vw, 105px);
-    font-weight: 900;
-    line-height: 1.35;
-
     color: var(--green);
-
-    text-shadow:
-        0 0 15px rgba(100, 255, 0, .25),
-        0 0 40px rgba(100, 255, 0, .18);
+    font-size: clamp(65px, 11vw, 105px);
+    font-weight: 900;
+    line-height: 1.3;
+    text-shadow: 0 0 35px rgba(145,245,44,.15);
 }
 
 .hero h2 {
-    font-size: clamp(28px, 5vw, 50px);
+    font-size: clamp(30px, 5vw, 53px);
     font-weight: 800;
     direction: ltr;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .hero-content > p {
     max-width: 800px;
-    margin: 20px auto 30px;
-
+    margin: 20px auto 35px;
     color: var(--muted);
-    font-size: 19px;
+    font-size: 20px;
     line-height: 2.2;
 }
 
 .hero-buttons {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
-
-    gap: 17px;
-    margin: 30px 0;
+    gap: 18px;
+    margin-top: 30px;
 }
-
-/* =====================================================
-   BUTTONS
-===================================================== */
 
 .main-button,
-.outline-button,
-button {
-    border-radius: 15px;
-    font-weight: 800;
-    transition: .3s ease;
-}
-
-.main-button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 15px 32px;
-    min-height: 55px;
-
-    color: #071207;
-
-    background: linear-gradient(
-        135deg,
-        #b9ff69,
-        #72d92e
-    );
-
-    border: 1px solid rgba(255, 255, 255, .22);
-
-    box-shadow: 0 8px 28px rgba(120, 225, 45, .19);
-}
-
-.main-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 35px rgba(120, 225, 45, .32);
-}
-
 .outline-button {
     display: inline-flex;
     justify-content: center;
     align-items: center;
+    padding: 16px 35px;
+    min-height: 58px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 800;
+    transition: .3s;
+    cursor: pointer;
+}
 
-    padding: 15px 32px;
-    min-height: 55px;
+.main-button {
+    color: #061006;
+    background: linear-gradient(120deg, var(--green), var(--green2));
+    border: none;
+    box-shadow: 0 0 28px rgba(145,245,44,.18);
+}
 
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(145,245,44,.35);
+}
+
+.outline-button {
     color: var(--green);
-    background: rgba(255, 255, 255, .045);
-
     border: 1px solid var(--border);
-
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(10,30,15,.4);
 }
 
 .outline-button:hover {
-    background: rgba(145, 245, 44, .12);
+    background: rgba(145,245,44,.1);
+    border-color: var(--green);
     transform: translateY(-4px);
 }
 
-/* =====================================================
-   HERO STATS
-===================================================== */
+/* HERO STATS */
 
 .hero-stats {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     flex-wrap: wrap;
-
-    gap: 45px;
-    margin: 45px auto;
+    gap: 55px;
+    margin: 55px auto 35px;
 }
 
 .hero-stats div {
@@ -471,72 +265,64 @@ button {
 }
 
 .hero-stats span {
-    font-size: 30px;
+    font-size: 28px;
 }
 
 .hero-stats strong {
-    font-size: 18px;
+    color: white;
+    font-size: 19px;
 }
 
 .hero-stats small {
     color: var(--muted);
+    font-size: 15px;
 }
 
-/* =====================================================
+/* =========================================
    HERO IMAGE
-===================================================== */
+========================================= */
 
 .hero-art {
+    position: relative;
     width: 100%;
     max-width: 1150px;
-
-    margin: 40px auto 0;
-    padding: 10px;
-
-    border-radius: 28px;
-    border: 1px solid rgba(170, 245, 130, .35);
-
-    background: rgba(255, 255, 255, .055);
-
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-
-    box-shadow:
-        0 20px 65px rgba(0, 0, 0, .35),
-        0 0 35px rgba(120, 220, 60, .10);
+    margin: 45px auto 0;
+    padding: 9px;
+    border: 2px solid var(--border);
+    border-radius: 32px;
+    overflow: hidden;
+    background: #030a06;
+    box-shadow: 0 0 35px rgba(80,220,30,.08);
 }
 
 .hero-art img {
     display: block;
     width: 100%;
     height: auto;
-
+    max-height: none;
     object-fit: contain;
-    border-radius: 20px;
+    border-radius: 23px;
 }
 
-/* =====================================================
+/* =========================================
    GENERAL SECTIONS
-===================================================== */
+========================================= */
 
 .section {
     width: 100%;
-    max-width: 1400px;
-
+    max-width: 1350px;
     margin: auto;
     padding: 85px 5%;
-
-    scroll-margin-top: 130px;
+    scroll-margin-top: 110px;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 42px;
 }
 
 .section-heading > span {
     display: block;
-
     color: var(--green);
     font-size: 13px;
     letter-spacing: 3px;
@@ -544,9 +330,9 @@ button {
 }
 
 .section-heading h2 {
-    font-size: clamp(28px, 5vw, 43px);
     margin: 12px 0;
-    font-weight: 900;
+    font-size: clamp(28px, 5vw, 43px);
+    font-weight: 800;
 }
 
 .section-heading h2 strong {
@@ -555,74 +341,50 @@ button {
 
 .section-heading p {
     color: var(--muted);
-    font-size: 16px;
+    font-size: 17px;
+    line-height: 2;
 }
-
-/* =====================================================
-   GLASS PANELS
-===================================================== */
 
 .panel {
     width: 100%;
     padding: 35px;
     margin-bottom: 25px;
-
-    background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, .09),
-        rgba(255, 255, 255, .025)
-    );
-
-    border: 1px solid rgba(190, 245, 170, .20);
-    border-radius: 26px;
-
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-
-    box-shadow:
-        0 15px 45px rgba(0, 0, 0, .23),
-        inset 0 1px 0 rgba(255, 255, 255, .08);
-
-    transition: .3s;
-}
-
-.panel:hover {
-    border-color: rgba(165, 243, 72, .38);
+    background: linear-gradient(145deg, #14291c, #09170e);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.25);
 }
 
 .panel h3 {
-    font-size: 22px;
     margin-bottom: 20px;
+    font-size: 23px;
 }
 
-/* =====================================================
-   SEARCH
-===================================================== */
+/* =========================================
+   WEATHER SEARCH
+========================================= */
 
 .search-row {
     display: flex;
+    align-items: stretch;
     gap: 12px;
 }
 
 .search-row input {
     flex: 1;
     min-width: 0;
-
-    padding: 16px 20px;
-
+    padding: 17px 20px;
     color: white;
-    background: rgba(0, 0, 0, .28);
-
+    background: #06120a;
     border: 1px solid var(--border);
-    border-radius: 14px;
-
+    border-radius: 15px;
     outline: none;
-    font-size: 16px;
+    font-size: 17px;
 }
 
 .search-row input:focus {
     border-color: var(--green);
-    box-shadow: 0 0 18px var(--glow);
+    box-shadow: 0 0 15px var(--glow);
 }
 
 .search-row button {
@@ -630,106 +392,104 @@ button {
 }
 
 .status {
+    margin: 20px 0;
     color: var(--green);
-    margin: 18px 0;
+    font-size: 15px;
 }
 
 .hidden {
     display: none !important;
 }
 
-/* =====================================================
-   WEATHER
-===================================================== */
-
 .weather-title {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-
     gap: 12px;
-    margin: 30px 0;
+    margin: 35px 0 25px;
 }
 
 .weather-title h3 {
-    font-size: 27px;
+    color: var(--text);
+    font-size: 28px;
 }
 
 .weather-title span {
     color: var(--muted);
+    direction: ltr;
     font-size: 13px;
 }
 
+/* =========================================
+   WEATHER CARDS
+========================================= */
+
 .weather-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 17px;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 18px;
 }
 
 .weather-card {
-    padding: 25px 12px;
+    min-width: 0;
+    padding: 28px 12px;
     text-align: center;
-
-    background: rgba(255, 255, 255, .045);
-
+    background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 22px;
-
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-
+    border-radius: 24px;
     transition: .3s;
 }
 
 .weather-card:hover {
     transform: translateY(-6px);
     border-color: var(--green);
-    box-shadow: 0 10px 30px var(--glow);
+    box-shadow: 0 0 20px var(--glow);
 }
 
 .weather-card > span {
     display: block;
-    font-size: 40px;
+    font-size: 42px;
+    margin-bottom: 10px;
 }
 
 .weather-card small {
     display: block;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .weather-card strong {
     display: block;
-    color: var(--green);
-    font-size: 34px;
-
     margin: 10px 0;
+    color: var(--green);
+    font-size: 35px;
     direction: ltr;
 }
 
 .subheading {
-    font-size: 24px;
-    margin: 40px 0 22px;
+    margin: 45px 0 25px;
+    font-size: 26px;
 }
 
 .forecast-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
     gap: 15px;
 }
 
 .forecast-card {
-    padding: 20px 12px;
+    padding: 22px 12px;
     text-align: center;
-
-    background: rgba(255, 255, 255, .05);
-
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 20px;
+    transition: .3s;
+}
 
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+.forecast-card:hover {
+    border-color: var(--green);
+    transform: translateY(-4px);
 }
 
 .forecast-card strong {
@@ -739,98 +499,90 @@ button {
     margin: 10px 0;
 }
 
-.forecast-card small {
+.forecast-card p {
     color: var(--muted);
 }
 
-.source-note,
-.note {
+.source-note {
+    margin-top: 28px;
     color: var(--muted);
-    font-size: 13px;
-    margin-top: 20px;
+    font-size: 14px;
 }
 
 .source-note a {
     color: var(--green);
+    text-decoration: underline;
 }
 
-/* =====================================================
+/* =========================================
    FORMS
-===================================================== */
+========================================= */
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 22px;
     margin-bottom: 22px;
 }
 
 .form-grid > div {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 10px;
 }
 
 .form-grid label {
     color: var(--muted);
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .form-grid input,
 .form-grid select {
     width: 100%;
+    min-width: 0;
     padding: 15px;
-
     color: white;
-    background: rgba(0, 0, 0, .30);
-
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 13px;
-
     outline: none;
-    font-size: 15px;
+    font-size: 16px;
 }
 
 .form-grid input:focus,
 .form-grid select:focus {
     border-color: var(--green);
-    box-shadow: 0 0 15px var(--glow);
+    box-shadow: 0 0 12px var(--glow);
 }
 
 .form-grid select option {
-    color: white;
     background: #102419;
+    color: white;
 }
 
-/* =====================================================
-   STATISTICS
-===================================================== */
+/* =========================================
+   LAB STATISTICS
+========================================= */
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 17px;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 18px;
     margin: 25px 0;
 }
 
 .stat-card {
     padding: 25px 12px;
     text-align: center;
-
-    background: rgba(255, 255, 255, .055);
-
+    background: linear-gradient(145deg,#14291b,#07150c);
     border: 1px solid var(--border);
     border-radius: 22px;
-
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
     transition: .3s;
 }
 
 .stat-card:hover {
-    transform: translateY(-5px);
     border-color: var(--green);
+    transform: translateY(-5px);
 }
 
 .stat-card span {
@@ -847,73 +599,72 @@ button {
 .stat-card strong {
     display: block;
     color: var(--green);
-    font-size: 31px;
+    font-size: 32px;
     direction: ltr;
 }
 
-/* =====================================================
-   GENERAL BUTTONS
-===================================================== */
+/* =========================================
+   BUTTONS
+========================================= */
 
 button {
-    padding: 13px 24px;
-
-    color: #071207;
-
-    background: linear-gradient(
-        135deg,
-        #b9ff69,
-        #72d92e
-    );
-
+    padding: 14px 25px;
+    color: #061006;
+    background: linear-gradient(120deg,var(--green),var(--green2));
     border: none;
     border-radius: 14px;
-
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
-
-    transition: .3s ease;
+    transition: .3s;
 }
 
 button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 22px var(--glow);
+    box-shadow: 0 5px 22px var(--glow);
 }
 
-button:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-    transform: none;
-}
-
-.danger-button,
-.delete-btn {
+.danger-button {
     color: white;
-    background: linear-gradient(135deg, #a52b35, #721b25);
+    background: #a52b2b;
+    padding: 10px 18px;
 }
 
-/* =====================================================
+.danger-button:hover {
+    background: #c93636;
+}
+
+/* =========================================
    CHART
-===================================================== */
+========================================= */
 
 .chart-box {
     position: relative;
-
     width: 100%;
     height: 350px;
-
     padding: 15px;
     margin: 20px 0;
-
-    background: rgba(0, 0, 0, .22);
-
-    border: 1px solid rgba(255, 255, 255, .07);
+    background: var(--card);
     border-radius: 20px;
 }
 
-/* =====================================================
-   RECORDS
-===================================================== */
+.note {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* =========================================
+   TABLE / RECORDS
+========================================= */
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
 
 #records {
     width: 100%;
@@ -923,15 +674,14 @@ button:disabled {
 
 #records table {
     width: 100%;
-    min-width: 550px;
-
+    min-width: 600px;
     border-collapse: collapse;
     text-align: center;
 }
 
 #records th,
 #records td {
-    padding: 14px;
+    padding: 15px 10px;
     border-bottom: 1px solid var(--border);
 }
 
@@ -939,30 +689,19 @@ button:disabled {
     color: var(--green);
 }
 
-.record {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-
-    gap: 12px;
-    padding: 15px;
-    margin: 10px 0;
-
-    background: rgba(255, 255, 255, .045);
-
-    border: 1px solid var(--border);
-    border-radius: 13px;
+#records td {
+    color: var(--muted);
 }
 
-.record strong {
-    color: var(--green);
-    direction: ltr;
+.delete-btn {
+    padding: 8px 14px;
+    color: white;
+    background: #a52b2b;
 }
 
-/* =====================================================
+/* =========================================
    COMPARISON
-===================================================== */
+========================================= */
 
 .comparison-result {
     margin-top: 25px;
@@ -970,39 +709,34 @@ button:disabled {
 
 .comparison-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
 }
 
 .comparison-card,
-.compare-card,
 .difference {
-    padding: 24px;
-    margin-top: 15px;
+    padding: 25px;
     text-align: center;
-
-    background: rgba(255, 255, 255, .05);
-
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 20px;
-
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
 }
 
-.compare-card h4 {
+.comparison-card strong,
+.difference strong {
+    display: block;
     color: var(--green);
-    font-size: 22px;
-    margin-bottom: 12px;
+    font-size: 35px;
+    direction: ltr;
 }
 
-.compare-card p {
+.comparison-card p,
+.difference p {
     color: var(--muted);
-    margin: 8px 0;
 }
 
-.comparison-result h3 {
-    margin-bottom: 15px;
+.difference {
+    margin-top: 20px;
 }
 
 .advice-panel {
@@ -1011,48 +745,42 @@ button:disabled {
 
 #adviceText {
     color: var(--muted);
-    font-size: 16px;
     line-height: 2.2;
+    font-size: 17px;
 }
 
-/* =====================================================
+/* =========================================
    SOLUTIONS
-===================================================== */
+========================================= */
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 22px;
 }
 
 .card {
     padding: 30px 22px;
-
-    background: rgba(255, 255, 255, .055);
-
+    background: linear-gradient(145deg,#14291b,#08160c);
     border: 1px solid var(--border);
-    border-radius: 24px;
-
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-
+    border-radius: 25px;
     transition: .3s;
 }
 
 .card:hover {
     transform: translateY(-7px);
     border-color: var(--green);
-    box-shadow: 0 12px 35px var(--glow);
+    box-shadow: 0 0 25px var(--glow);
 }
 
 .card-icon {
-    font-size: 45px;
+    font-size: 48px;
 }
 
 .card h3 {
     color: var(--green);
-    margin: 12px 0;
-    font-size: 21px;
+    margin: 15px 0;
+    font-size: 22px;
 }
 
 .card p {
@@ -1060,13 +788,13 @@ button:disabled {
     line-height: 2;
 }
 
-/* =====================================================
+/* =========================================
    ABOUT
-===================================================== */
+========================================= */
 
 .about .panel p {
     color: var(--muted);
-    font-size: 17px;
+    font-size: 18px;
     line-height: 2.3;
     text-align: center;
 }
@@ -1076,115 +804,98 @@ button:disabled {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-
-    gap: 13px;
-    margin-top: 28px;
+    gap: 15px;
+    margin-top: 30px;
 }
 
 .project-points span {
-    padding: 10px 18px;
-
+    padding: 12px 20px;
     color: var(--green);
-
-    background: rgba(145, 245, 44, .07);
-
+    background: rgba(145,245,44,.07);
     border: 1px solid var(--border);
-    border-radius: 40px;
-
-    backdrop-filter: blur(12px);
+    border-radius: 30px;
 }
 
-/* =====================================================
+/* =========================================
    FOOTER
-===================================================== */
+========================================= */
 
 footer {
     width: 100%;
     padding: 45px 20px;
     text-align: center;
-
-    background: rgba(0, 0, 0, .40);
-
+    background: #020805;
     border-top: 1px solid var(--border);
-
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
 }
 
 footer h3 {
     color: var(--green);
-    font-size: 24px;
-    margin-bottom: 10px;
+    font-size: 25px;
+    margin-bottom: 12px;
 }
 
 footer p {
     color: var(--muted);
+    line-height: 2;
     font-size: 14px;
 }
 
-/* =====================================================
+/* =========================================
    TABLET
-===================================================== */
+========================================= */
 
-@media(max-width: 1000px) {
+@media (max-width: 1000px) {
+
+    .header {
+        flex-direction: column;
+        padding: 15px 4%;
+        gap: 12px;
+    }
+
+    .navbar {
+        gap: 8px;
+    }
 
     .weather-grid,
     .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
 
-    .navbar a {
-        font-size: 15px;
-        padding-left: 7px;
-        padding-right: 7px;
+    .hero {
+        padding-top: 70px;
     }
 }
 
-/* =====================================================
+/* =========================================
    MOBILE
-===================================================== */
+========================================= */
 
-@media(max-width: 700px) {
+@media (max-width: 600px) {
 
     body {
-        font-size: 14px;
-        background-attachment: scroll;
+        font-size: 15px;
     }
 
-    /* الهيدر */
-
     .header {
-        padding: 10px 10px 14px;
-        gap: 9px;
+        padding: 12px 10px;
+        gap: 10px;
+        min-height: auto;
     }
 
     .logo {
-        font-size: 34px;
+        font-size: 28px;
     }
-
-    /* شريط التنقل */
 
     .navbar {
         width: 100%;
-        min-height: 70px;
-
         display: flex;
-        flex-direction: row;
         flex-wrap: nowrap;
-
         justify-content: flex-start;
-        align-items: center;
-
-        gap: 0;
-        padding: 5px;
-
+        gap: 7px;
         overflow-x: auto;
-        overflow-y: hidden;
-
-        border-radius: 30px;
-
+        padding: 8px;
+        border-radius: 20px;
         scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
     }
 
     .navbar::-webkit-scrollbar {
@@ -1192,149 +903,181 @@ footer p {
     }
 
     .navbar a {
-        flex: 0 0 auto;
-        min-width: max-content;
-
-        padding: 12px 17px;
-        font-size: 14px;
+        flex-shrink: 0;
+        padding: 9px 13px;
+        font-size: 13px;
     }
-
-    .navbar a[href="#home"]::after {
-        bottom: 3px;
-        height: 3px;
-    }
-
-    /* الهيرو */
 
     .hero {
-        padding: 55px 5% 40px;
+        padding: 60px 5% 40px;
+    }
+
+    .tag {
+        font-size: 13px;
+        padding: 8px 17px;
     }
 
     .hero h1 {
-        font-size: 62px;
+        font-size: 65px;
     }
 
     .hero h2 {
-        font-size: 29px;
+        font-size: 32px;
     }
 
     .hero-content > p {
-        font-size: 15px;
+        font-size: 16px;
+        line-height: 2.1;
     }
 
     .hero-buttons {
         flex-direction: column;
+        align-items: center;
+        gap: 15px;
     }
 
     .main-button,
     .outline-button {
         width: 100%;
         max-width: 350px;
-        padding: 13px 15px;
+        padding: 14px 20px;
+        font-size: 17px;
     }
 
     .hero-stats {
-        gap: 22px;
+        gap: 25px;
+        margin: 40px auto;
     }
 
     .hero-stats span {
         font-size: 24px;
     }
 
+    .hero-stats strong {
+        font-size: 15px;
+    }
+
+    .hero-stats small {
+        font-size: 13px;
+    }
+
     .hero-art {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 30px;
         padding: 6px;
-        border-radius: 20px;
+        border-radius: 25px;
     }
 
     .hero-art img {
-        border-radius: 14px;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        border-radius: 18px;
     }
 
-    /* الأقسام */
-
     .section {
-        padding: 55px 5%;
+        padding: 60px 5%;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
     }
 
     .section-heading h2 {
-        font-size: 27px;
+        font-size: 28px;
     }
 
     .section-heading p {
-        font-size: 14px;
+        font-size: 15px;
     }
 
     .panel {
         padding: 22px 15px;
-        border-radius: 20px;
+        border-radius: 22px;
     }
 
     .panel h3 {
         font-size: 19px;
     }
 
-    /* البحث */
-
     .search-row {
         flex-direction: column;
+    }
+
+    .search-row input {
+        width: 100%;
+        font-size: 15px;
     }
 
     .search-row button {
         width: 100%;
     }
 
-    /* الطقس والإحصائيات */
-
     .weather-grid,
     .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 11px;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
     }
 
     .weather-card {
-        padding: 18px 7px;
-    }
-
-    .weather-card strong {
-        font-size: 26px;
+        padding: 20px 8px;
+        border-radius: 20px;
     }
 
     .weather-card > span {
-        font-size: 32px;
+        font-size: 35px;
+    }
+
+    .weather-card strong {
+        font-size: 28px;
+    }
+
+    .weather-card small {
+        font-size: 12px;
     }
 
     .forecast-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
     }
 
-    /* النماذج */
+    .forecast-card {
+        padding: 17px 8px;
+    }
+
+    .subheading {
+        font-size: 21px;
+    }
 
     .form-grid {
         grid-template-columns: 1fr;
+        gap: 17px;
     }
 
     .stat-card {
-        padding: 18px 7px;
+        padding: 20px 8px;
     }
 
     .stat-card strong {
-        font-size: 25px;
+        font-size: 27px;
     }
 
-    /* المقارنة والحلول */
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
 
-    .comparison-grid,
     .cards {
         grid-template-columns: 1fr;
     }
 
     .chart-box {
-        height: 260px;
-        padding: 7px;
+        height: 280px;
+        padding: 8px;
     }
 
     .panel-heading {
-        flex-direction: column;
         align-items: stretch;
     }
 
@@ -1343,46 +1086,57 @@ footer p {
     }
 
     .about .panel p {
-        font-size: 14px;
+        font-size: 15px;
+    }
+
+    .project-points {
+        gap: 10px;
     }
 
     .project-points span {
-        font-size: 12px;
-        padding: 8px 12px;
+        font-size: 13px;
+        padding: 9px 13px;
+    }
+
+    footer h3 {
+        font-size: 21px;
     }
 }
 
-/* =====================================================
+/* =========================================
    SMALL PHONES
-===================================================== */
+========================================= */
 
-@media(max-width: 380px) {
-
-    .logo {
-        font-size: 29px;
-    }
+@media (max-width: 360px) {
 
     .hero h1 {
-        font-size: 52px;
+        font-size: 55px;
     }
 
     .hero h2 {
-        font-size: 25px;
+        font-size: 27px;
     }
 
-    .weather-card strong {
-        font-size: 23px;
+    .navbar {
+        gap: 7px;
     }
 
     .navbar a {
-        padding: 10px 12px;
         font-size: 12px;
+    }
+
+    .weather-card strong {
+        font-size: 24px;
+    }
+
+    .hero-stats {
+        gap: 17px;
     }
 }
 
-/* =====================================================
+/* =========================================
    ACCESSIBILITY
-===================================================== */
+========================================= */
 
 button:focus-visible,
 a:focus-visible,
@@ -1395,4 +1149,208 @@ select:focus-visible {
 ::selection {
     background: var(--green);
     color: #061006;
+}
+
+/* =====================================
+   FIX - FULL WIDTH RESPONSIVE LAYOUT
+===================================== */
+
+html,
+body {
+    width: 100% !important;
+    min-width: 320px;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+}
+
+body,
+main {
+    display: block;
+    width: 100% !important;
+}
+
+main > section {
+    width: 100% !important;
+}
+
+.hero {
+    width: 100% !important;
+    display: block !important;
+}
+
+.hero-content {
+    display: block !important;
+    width: 100% !important;
+    max-width: 950px !important;
+    margin: 0 auto !important;
+}
+
+.hero-art {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1150px !important;
+    margin: 40px auto !important;
+}
+
+.hero-art img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+}
+
+.section {
+    width: 100% !important;
+    max-width: 1350px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.section-heading,
+.panel {
+    width: 100% !important;
+}
+
+.weather-grid,
+.stats-grid,
+.forecast-grid,
+.cards {
+    width: 100% !important;
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 55px 5% 40px !important;
+    }
+
+    .hero-content {
+        width: 100% !important;
+    }
+
+    .hero-art {
+        width: 100% !important;
+        padding: 6px !important;
+    }
+
+    .section {
+        width: 100% !important;
+        padding: 55px 5% !important;
+    }
+
+    .panel {
+        width: 100% !important;
+    }
+}
+
+/* =====================================
+   FINAL FIX - CENTER ALIGNMENT
+===================================== */
+
+html,
+body,
+main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto;
+    overflow-x: hidden;
+}
+
+.hero,
+.hero-content,
+.section,
+.section-heading {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.hero,
+.hero-content,
+.hero-content > p,
+.hero-buttons,
+.hero-stats,
+.section-heading,
+.panel > h3,
+.weather-title,
+.stat-card,
+.weather-card,
+.forecast-card,
+.card,
+.about .panel,
+footer {
+    text-align: center !important;
+}
+
+.hero h1,
+.hero h2,
+.section-heading h2,
+.section-heading p {
+    text-align: center !important;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-buttons {
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.hero-art {
+    width: 100% !important;
+    max-width: 1150px;
+    margin: 35px auto !important;
+}
+
+.hero-art img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+
+.section {
+    padding-left: 5% !important;
+    padding-right: 5% !important;
+}
+
+.panel {
+    width: 100%;
+}
+
+/* MOBILE FINAL FIX */
+
+@media (max-width: 600px) {
+
+    .hero-content {
+        width: 100% !important;
+    }
+
+    .hero-content > p {
+        max-width: 100% !important;
+    }
+
+    .hero-stats {
+        justify-content: center !important;
+    }
+
+    .section-heading {
+        text-align: center !important;
+    }
+
+    .panel {
+        text-align: center !important;
+    }
+
+    .form-grid label {
+        text-align: center !important;
+    }
+
+    .search-row {
+        width: 100%;
+    }
+
+    .hero-art {
+        width: 100% !important;
+        padding: 6px;
+    }
 }
