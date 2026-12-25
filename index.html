@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,8 +8,11 @@
 
   <title>مناخك | Climate Guard</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
@@ -29,8 +33,6 @@
 
 <main>
 
-<!-- HERO -->
-
 <section class="hero" id="home">
 
   <div class="hero-content">
@@ -38,7 +40,6 @@
     <span class="tag">● التكنولوجيا من أجل كوكب أفضل</span>
 
     <h1>مناخك</h1>
-
     <h2>Climate Guard</h2>
 
     <p>
@@ -75,14 +76,16 @@
   </div>
 
   <div class="hero-art">
-    <img src="hero-climate.jpg"
+    <img src="hero-climate.png"
          alt="كوكب الأرض والتغير المناخي">
+
+    <div class="image-caption">
+      <h3>🌿 معًا لحماية كوكبنا</h3>
+      <span>Climate Awareness & Sustainability</span>
+    </div>
   </div>
 
 </section>
-
-
-<!-- LIVE WEATHER -->
 
 <section class="section live-section" id="live">
 
@@ -97,17 +100,12 @@
     <h3>🌍 البحث عن منطقة</h3>
 
     <div class="search-row">
-
-      <input
-        type="text"
-        id="weatherCity"
-        placeholder="اكتب اسم المدينة مثل دمنهور أو القاهرة"
-      >
+      <input type="text" id="weatherCity"
+        placeholder="اكتب اسم المدينة مثل دمنهور أو القاهرة">
 
       <button class="main-button" id="weatherSearch">
         ابحث الآن
       </button>
-
     </div>
 
     <p id="weatherStatus" class="status">
@@ -153,7 +151,9 @@
 
       </div>
 
-      <h3 class="subheading">توقعات درجات الحرارة خلال الأيام القادمة</h3>
+      <h3 class="subheading">
+        توقعات درجات الحرارة خلال الأيام القادمة
+      </h3>
 
       <div class="forecast-grid" id="forecastGrid"></div>
 
@@ -161,19 +161,14 @@
 
     <p class="source-note">
       مصدر البيانات:
-      <a href="https://open-meteo.com/"
-         target="_blank" rel="noopener">
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">
         Open-Meteo
       </a>
       — بيانات الطقس تعتمد على نماذج الأرصاد الجوية.
     </p>
 
   </div>
-
 </section>
-
-
-<!-- EXPERIMENTAL LAB -->
 
 <section class="section lab-section" id="lab">
 
@@ -184,38 +179,28 @@
   </div>
 
   <div class="panel">
-
     <h3>🧪 تسجيل قراءة جديدة</h3>
 
     <div class="form-grid">
-
-      <div>
+      <div class="form-group">
         <label for="city">اسم المنطقة</label>
-        <input id="city" type="text"
-               placeholder="مثال: دمنهور">
+        <input id="city" type="text" placeholder="مثال: دمنهور">
       </div>
 
-      <div>
+      <div class="form-group">
         <label for="temperature">درجة الحرارة °C</label>
-        <input id="temperature" type="number"
-               step="0.1" placeholder="مثال: 28">
+        <input id="temperature" type="number" step="0.1" placeholder="مثال: 28">
       </div>
-
     </div>
 
-    <button class="main-button" id="addReading">
+    <button class="main-button full-btn" id="addReading">
       + تسجيل القراءة
     </button>
 
     <p id="result" class="status"></p>
-
   </div>
 
-
-  <!-- STATISTICS -->
-
   <div class="stats-grid">
-
     <div class="stat-card">
       <span>📊</span>
       <small>عدد القراءات</small>
@@ -239,49 +224,25 @@
       <small>أقل قراءة</small>
       <strong id="minTemp">--</strong>
     </div>
-
   </div>
 
-
-  <!-- CHART -->
-
   <div class="panel">
-
     <h3>📈 الرسم البياني للقراءات التجريبية</h3>
-
     <div class="chart-box">
       <canvas id="climateChart"></canvas>
     </div>
-
-    <p class="note">
-      الرسم البياني يعرض آخر القراءات التي سجلتها بنفسك.
-    </p>
-
+    <p class="note">الرسم البياني يعرض آخر القراءات التي سجلتها بنفسك.</p>
   </div>
 
-
-  <!-- RECORDS -->
-
   <div class="panel">
-
     <div class="panel-heading">
       <h3>📋 سجل القراءات</h3>
-
-      <button class="danger-button" id="clearReadings">
-        مسح البيانات
-      </button>
+      <button class="danger-button" id="clearReadings">مسح البيانات</button>
     </div>
-
-    <div id="records">
-      لا توجد قراءات حتى الآن.
-    </div>
-
+    <div id="records">لا توجد قراءات حتى الآن.</div>
   </div>
 
 </section>
-
-
-<!-- COMPARISON -->
 
 <section class="section analysis-section" id="analysis">
 
@@ -292,54 +253,43 @@
   </div>
 
   <div class="panel">
-
     <h3>📍 مقارنة المناطق</h3>
 
     <div class="form-grid">
-
-      <div>
+      <div class="form-group">
         <label for="cityOne">المنطقة الأولى</label>
         <select id="cityOne">
           <option value="">اختر المنطقة</option>
         </select>
       </div>
 
-      <div>
+      <div class="form-group">
         <label for="cityTwo">المنطقة الثانية</label>
         <select id="cityTwo">
           <option value="">اختر المنطقة</option>
         </select>
       </div>
-
     </div>
 
-    <button class="main-button" id="compareButton">
+    <button class="main-button full-btn" id="compareButton">
       تحليل المقارنة
     </button>
 
     <div id="comparisonResult" class="comparison-result"></div>
-
   </div>
 
   <div class="panel advice-panel">
-
     <h3>🧠 التوصيات البيئية</h3>
-
     <p id="adviceText">
       سجل بعض القراءات لتظهر التوصيات المناسبة لبياناتك.
     </p>
-
     <p class="note">
       التوصيات إرشادية وتعتمد على القراءات المسجلة،
       وليست تنبؤًا مناخيًا.
     </p>
-
   </div>
 
 </section>
-
-
-<!-- SOLUTIONS -->
 
 <section class="section solutions" id="solutions">
 
@@ -349,7 +299,6 @@
   </div>
 
   <div class="cards">
-
     <article class="card">
       <div class="card-icon">🌳</div>
       <h3>زراعة الأشجار</h3>
@@ -367,13 +316,9 @@
       <h3>ترشيد المياه</h3>
       <p>تقليل استهلاك المياه والحفاظ عليها.</p>
     </article>
-
   </div>
 
 </section>
-
-
-<!-- ABOUT -->
 
 <section class="section about" id="about">
 
@@ -383,11 +328,9 @@
   </div>
 
   <div class="panel">
-
     <p>
       مناخك منصة تعليمية تكنولوجية تهدف إلى نشر الوعي
       بالتغيرات المناخية باستخدام البيانات والتحليل.
-
       تجمع المنصة بين بيانات الطقس من مصادر خارجية
       والقراءات التجريبية التي يسجلها المستخدم،
       بهدف دراسة الاختلافات ومساعدة الطلاب على فهم
@@ -400,20 +343,17 @@
       <span>🧪 التجارب العلمية</span>
       <span>🌱 الاستدامة</span>
     </div>
-
   </div>
 
 </section>
 
 </main>
 
-
 <footer>
   <h3>🌍 مناخك | Climate Guard</h3>
   <p>التكنولوجيا من أجل مستقبل أفضل لكوكبنا</p>
   <p>Weather data by Open-Meteo.com</p>
 </footer>
-
 
 <script src="script.js"></script>
 
