@@ -1396,3 +1396,52 @@ select:focus-visible {
     background: var(--green);
     color: #061006;
 }
+/* =========================================
+   FIX ACTIVE NAVIGATION - MANAKH
+========================================= */
+
+.header .navbar a {
+    position: relative;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* الرابط المحدد حاليًا فقط */
+.header .navbar a.active {
+    color: #a5ff58 !important;
+    background: linear-gradient(
+        135deg,
+        rgba(145,245,44,.25),
+        rgba(75,150,35,.14)
+    ) !important;
+
+    border: 1px solid rgba(145,245,44,.5) !important;
+
+    box-shadow:
+        0 0 18px rgba(145,245,44,.2),
+        inset 0 0 12px rgba(145,245,44,.1) !important;
+}
+
+/* الخط الأخضر أسفل الرابط النشط */
+.header .navbar a.active::after {
+    content: "";
+    display: block !important;
+
+    position: absolute;
+    bottom: 5px;
+    left: 25%;
+    width: 50%;
+    height: 4px;
+
+    background: #a5ff58;
+    border-radius: 10px;
+    box-shadow: 0 0 12px #a5ff58;
+}
+
+/* منع بقاء تأثير الضغط على رابط غير نشط */
+.header .navbar a:focus:not(.active) {
+    color: #e4eee3 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none;
+}
