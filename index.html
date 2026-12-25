@@ -13,8 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./style.css?v=12">
-
+    <link rel="stylesheet" href="./style.css?v=13">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
@@ -23,7 +22,7 @@
 <header class="header">
     <a href="#home" class="logo">🌍 مناخك</a>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="القائمة الرئيسية">
         <a href="#home">الرئيسية</a>
         <a href="#live">الطقس الحقيقي</a>
         <a href="#lab">المختبر</a>
@@ -36,7 +35,6 @@
 <main>
 
 <section class="hero" id="home">
-
     <div class="hero-content">
 
         <span class="tag">● التكنولوجيا من أجل كوكب أفضل</span>
@@ -49,9 +47,10 @@
             وحلل درجات الحرارة، وتعرف على حلول مبتكرة
             تساعدنا في حماية كوكب الأرض.
         </p>
+
         <div class="hero-buttons">
-    <a href="#live" class="main-button">ابدأ الاستكشاف ←</a>
-    <a href="#about" class="outline-button">اكتشف المشروع</a>
+            <a href="#live" class="main-button">ابدأ الاستكشاف ←</a>
+            <a href="#about" class="outline-button">اكتشف المشروع</a>
         </div>
 
         <div class="hero-stats">
@@ -73,7 +72,6 @@
                 <small>حياة أفضل</small>
             </div>
         </div>
-
     </div>
 
     <div class="hero-art">
@@ -86,7 +84,6 @@
             <p>Climate Awareness & Sustainability</p>
         </div>
     </div>
-
 </section>
 
 <section class="section live-section" id="live">
@@ -98,7 +95,6 @@
     </div>
 
     <div class="panel">
-
         <h3>🌍 البحث عن منطقة</h3>
 
         <div class="search-row">
@@ -158,7 +154,6 @@
             </h3>
 
             <div class="forecast-grid" id="forecastGrid"></div>
-
         </div>
 
         <p class="source-note">
@@ -166,9 +161,7 @@
             <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
             — بيانات الطقس تعتمد على نماذج الأرصاد الجوية.
         </p>
-
     </div>
-
 </section>
 
 <section class="section lab-section" id="lab">
@@ -180,11 +173,9 @@
     </div>
 
     <div class="panel">
-
         <h3>🧪 تسجيل قراءة جديدة</h3>
 
         <div class="form-grid">
-
             <div>
                 <label for="city">اسم المنطقة</label>
                 <input id="city" type="text" placeholder="مثال: دمنهور">
@@ -194,7 +185,6 @@
                 <label for="temperature">درجة الحرارة °C</label>
                 <input id="temperature" type="number" step="0.1" placeholder="مثال: 28">
             </div>
-
         </div>
 
         <button class="main-button" id="addReading">
@@ -202,11 +192,9 @@
         </button>
 
         <p id="result" class="status"></p>
-
     </div>
 
     <div class="stats-grid">
-
         <div class="stat-card">
             <span>📊</span>
             <small>عدد القراءات</small>
@@ -230,11 +218,9 @@
             <small>أقل قراءة</small>
             <strong id="minTemp">--</strong>
         </div>
-
     </div>
 
     <div class="panel">
-
         <h3>📈 الرسم البياني للقراءات التجريبية</h3>
 
         <div class="chart-box">
@@ -244,11 +230,9 @@
         <p class="note">
             الرسم البياني يعرض آخر القراءات التي سجلتها بنفسك.
         </p>
-
     </div>
 
     <div class="panel">
-
         <div class="panel-heading">
             <h3>📋 سجل القراءات</h3>
             <button class="danger-button" id="clearReadings">
@@ -257,9 +241,7 @@
         </div>
 
         <div id="records">لا توجد قراءات حتى الآن.</div>
-
     </div>
-
 </section>
 
 <section class="section analysis-section" id="analysis">
@@ -271,11 +253,9 @@
     </div>
 
     <div class="panel">
-
         <h3>📍 مقارنة المناطق</h3>
 
         <div class="form-grid">
-
             <div>
                 <label for="cityOne">المنطقة الأولى</label>
                 <select id="cityOne">
@@ -289,7 +269,6 @@
                     <option value="">اختر المنطقة</option>
                 </select>
             </div>
-
         </div>
 
         <button class="main-button" id="compareButton">
@@ -297,11 +276,9 @@
         </button>
 
         <div id="comparisonResult" class="comparison-result"></div>
-
     </div>
 
     <div class="panel advice-panel">
-
         <h3>🧠 التوصيات البيئية</h3>
 
         <p id="adviceText">
@@ -312,9 +289,7 @@
             التوصيات إرشادية وتعتمد على القراءات المسجلة،
             وليست تنبؤًا مناخيًا.
         </p>
-
     </div>
-
 </section>
 
 <section class="section solutions" id="solutions">
@@ -325,7 +300,6 @@
     </div>
 
     <div class="cards">
-
         <article class="card">
             <div class="card-icon">🌳</div>
             <h3>زراعة الأشجار</h3>
@@ -343,9 +317,7 @@
             <h3>ترشيد المياه</h3>
             <p>تقليل استهلاك المياه والحفاظ عليها.</p>
         </article>
-
     </div>
-
 </section>
 
 <section class="section about" id="about">
@@ -356,7 +328,6 @@
     </div>
 
     <div class="panel">
-
         <p>
             مناخك منصة تعليمية تكنولوجية تهدف إلى نشر الوعي
             بالتغيرات المناخية باستخدام البيانات والتحليل.
@@ -372,9 +343,7 @@
             <span>🧪 التجارب العلمية</span>
             <span>🌱 الاستدامة</span>
         </div>
-
     </div>
-
 </section>
 
 </main>
