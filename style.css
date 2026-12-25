@@ -1341,88 +1341,7 @@ footer {
         padding: 6px;
     }
 }
-/* =========================================
-   MANAKH - PREMIUM NAVIGATION DESIGN
-========================================= */
 
-.header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(3, 12, 6, 0.94);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(145, 245, 44, 0.15);
-    padding: 15px 5%;
-    gap: 25px;
-}
-
-.navbar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 9px;
-    background: linear-gradient(
-        135deg,
-        rgba(20, 55, 28, 0.8),
-        rgba(5, 20, 10, 0.9)
-    );
-    border: 1px solid rgba(145, 245, 44, 0.28);
-    border-radius: 50px;
-    box-shadow:
-        0 5px 25px rgba(0, 0, 0, 0.25),
-        inset 0 0 15px rgba(145, 245, 44, 0.04);
-}
-
-.navbar a {
-    position: relative;
-    padding: 10px 16px;
-    border-radius: 30px;
-    color: #dce8dc;
-    font-size: 15px;
-    font-weight: 700;
-    transition: all 0.3s ease;
-}
-
-.navbar a::after {
-    display: none;
-}
-
-.navbar a:hover {
-    color: #91f52c;
-    background: rgba(145, 245, 44, 0.10);
-    box-shadow: 0 0 15px rgba(145, 245, 44, 0.10);
-    transform: translateY(-2px);
-}
-
-/* الصفحة النشطة */
-.navbar a.active,
-.navbar a[aria-current="page"],
-.navbar a:first-child {
-    color: #91f52c;
-    background: rgba(145, 245, 44, 0.13);
-    border: 1px solid rgba(145, 245, 44, 0.35);
-    box-shadow: 0 0 15px rgba(145, 245, 44, 0.10);
-}
-
-/* الموبايل */
-@media (max-width: 600px) {
-
-    .header {
-        padding: 12px 10px;
-        gap: 12px;
-    }
-
-    .navbar {
-        width: 100%;
-        justify-content: flex-start;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        gap: 7px;
-        padding: 8px;
-        border-radius: 20px;
-        scrollbar-width: none;
-    }
 
     .navbar::-webkit-scrollbar {
         display: none;
@@ -1432,5 +1351,119 @@ footer {
         flex-shrink: 0;
         padding: 9px 13px;
         font-size: 13px;
+    }
+}
+
+/* =========================================
+   MANAKH - GLASS NAVIGATION V2
+========================================= */
+
+.header {
+    background: rgba(3, 10, 6, 0.82) !important;
+    backdrop-filter: blur(25px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(160%) !important;
+    border-bottom: 1px solid rgba(145,245,44,.18) !important;
+}
+
+/* الكبسولة الزجاجية */
+.header .navbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+
+    padding: 10px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(145,245,44,.13),
+            rgba(15,45,24,.38),
+            rgba(145,245,44,.06)
+        ) !important;
+
+    border: 1px solid rgba(145,245,44,.38) !important;
+    border-radius: 24px !important;
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.28),
+        0 0 25px rgba(145,245,44,.09),
+        inset 0 1px 1px rgba(255,255,255,.12) !important;
+
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+}
+
+/* الروابط */
+.header .navbar a {
+    padding: 11px 17px !important;
+    color: #e4eee3 !important;
+    border-radius: 16px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    transition: all .3s ease !important;
+    border: 1px solid transparent !important;
+}
+
+/* إلغاء الخط القديم */
+.header .navbar a::after {
+    display: none !important;
+}
+
+/* عند المرور */
+.header .navbar a:hover {
+    color: #a5ff58 !important;
+    background: rgba(145,245,44,.12) !important;
+    border-color: rgba(145,245,44,.25) !important;
+    box-shadow: 0 0 18px rgba(145,245,44,.12) !important;
+    transform: translateY(-2px);
+}
+
+/* الرابط النشط */
+.header .navbar a.active,
+.header .navbar a[aria-current="page"] {
+    color: #a5ff58 !important;
+    background: linear-gradient(
+        135deg,
+        rgba(145,245,44,.23),
+        rgba(75,150,35,.12)
+    ) !important;
+    border: 1px solid rgba(145,245,44,.48) !important;
+    box-shadow:
+        0 0 18px rgba(145,245,44,.15),
+        inset 0 0 12px rgba(145,245,44,.08) !important;
+}
+
+/* الموبايل */
+@media (max-width: 600px) {
+
+    .header .navbar {
+        width: calc(100% - 12px) !important;
+        max-width: 100% !important;
+        margin: 8px auto !important;
+
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        gap: 5px !important;
+
+        padding: 8px !important;
+        border-radius: 19px !important;
+
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+
+        scrollbar-width: none !important;
+    }
+
+    .header .navbar::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .header .navbar a {
+        flex-shrink: 0 !important;
+        padding: 10px 13px !important;
+        font-size: 13px !important;
     }
 }
