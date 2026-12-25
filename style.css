@@ -757,20 +757,43 @@ footer p {
         font-size: 12px;
     }
 }
-.hero-buttons a,
-.hero-buttons .main-button,
-.hero-buttons .outline-button {
-    width: 145px !important;
-    max-width: 145px !important;
-    min-height: 35px !important;
-    height: 35px !important;
-    padding: 3px 8px !important;
-    font-size: 11px !important;
-    border-radius: 25px !important;
-    margin: 0 !important;
+
+/* وضع الكلام أسفل الصورة */
+.hero-art {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
 }
 
+.hero-art img {
+    display: block;
+    width: 100%;
+    border-radius: 20px 20px 0 0 !important;
+}
+
+.image-caption {
+    position: static !important;
+    width: 100%;
+    background: #10271a !important;
+    border: 1px solid rgba(140,255,50,.2);
+    border-radius: 0 0 18px 18px !important;
+    padding: 12px 15px !important;
+    text-align: center;
+    backdrop-filter: none !important;
+}
+
+/* حجم الزرارين */
 .hero-buttons {
-    gap: 8px !important;
-    margin: 15px auto !important;
+    gap: 13px !important;
+    margin: 25px auto !important;
+}
+
+.hero-buttons a {
+    width: 275px !important;
+    max-width: 85% !important;
+    min-height: 58px !important;
+    height: 58px !important;
+    padding: 8px 15px !important;
+    font-size: 17px !important;
+    border-radius: 35px !important;
 }
