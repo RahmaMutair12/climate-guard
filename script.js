@@ -1,40 +1,37 @@
 
-/* ==========================================
-   MANAKH - CLIMATE GUARD
-   COMPLETE JAVASCRIPT
-========================================== */
-
 document.addEventListener("DOMContentLoaded", () => {
 
     /* =====================================
-       1. SMART NAVIGATION
+       1. NAVIGATION
     ===================================== */
 
     const navLinks = [...document.querySelectorAll(".navbar a")];
+    const navbar = document.querySelector(".navbar");
     const header = document.querySelector(".header");
+
     const sections = navLinks
         .map(link => document.querySelector(link.getAttribute("href")))
         .filter(Boolean);
 
     function setActiveLink(id) {
-
         navLinks.forEach(link => {
-
-            const active =
-                link.getAttribute("href") === "#" + id;
-
-            const wasActive = link.classList.contains("active");
+            const active = link.getAttribute("href") === `#${id}`;
 
             link.classList.toggle("active", active);
 
             if (active) {
                 link.setAttribute("aria-current", "page");
 
-                if (!wasActive) {
-                    link.scrollIntoView({
-                        behavior: "smooth",
-                        block: "nearest",
-                        inline: "center"
+                // تحريك الشريط أفقيًا فقط دون التأثير على الصفحة
+                if (navbar && window.innerWidth <= 700) {
+                    const left =
+                        link.offsetLeft -
+                        navbar.offsetLeft -
+                        (navbar.clientWidth - link.clientWidth) / 2;
+
+                    navbar.scrollTo({
+                        left: left,
+                        behavior: "smooth"
                     });
                 }
 
@@ -44,89 +41,83 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    function updateActiveSection() {
+    function goToSection(id) {
+        const target = document.getElementById(id);
 
+        if (!target) return;
+
+        const headerHeight = header
+            ? header.offsetHeight
+            : 0;
+
+        const targetPosition =
+            target.getBoundingClientRect().top +
+            window.scrollY -
+            headerHeight -
+            12;
+
+        window.scrollTo({
+            top: Math.max(0, targetPosition),
+            behavior: "smooth"
+        });
+
+        setActiveLink(id);
+        history.replaceState(null, "", `#${id}`);
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener("click", event => {
+            event.preventDefault();
+
+            const id = link.getAttribute("href").substring(1);
+
+            goToSection(id);
+        });
+    });
+
+    function updateActiveSection() {
         if (!sections.length) return;
 
         const headerHeight = header
             ? header.getBoundingClientRect().height
             : 0;
 
-        const activationPoint = headerHeight + 100;
-
         let current = sections[0];
 
         sections.forEach(section => {
-
             if (
-                section.getBoundingClientRect().top
-                <= activationPoint
+                section.getBoundingClientRect().top <=
+                headerHeight + 100
             ) {
                 current = section;
             }
         });
 
-        if (
-            window.innerHeight + window.scrollY
-            >= document.documentElement.scrollHeight - 5
-        ) {
-            current = sections[sections.length - 1];
-        }
-
         setActiveLink(current.id);
     }
 
-    // جميع روابط الانتقال داخل الموقع
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-
-        link.addEventListener("click", event => {
-
-            const id = link.getAttribute("href").slice(1);
-            const target = document.getElementById(id);
-
-            if (!target) return;
-
-            event.preventDefault();
-
-            setActiveLink(id);
-
-            target.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
-            history.replaceState(null, "", "#" + id);
-        });
-    });
-
-    let scrollScheduled = false;
+    let scrollLock = false;
 
     window.addEventListener("scroll", () => {
+        if (scrollLock) return;
 
-        if (scrollScheduled) return;
-
-        scrollScheduled = true;
+        scrollLock = true;
 
         requestAnimationFrame(() => {
             updateActiveSection();
-            scrollScheduled = false;
+            scrollLock = false;
         });
-
     }, { passive: true });
 
     window.addEventListener("resize", updateActiveSection);
 
-    const initialSection = location.hash
-        ? location.hash.slice(1)
-        : "home";
+    const initialId = location.hash.substring(1);
 
-    if (sections.some(section => section.id === initialSection)) {
-        setActiveLink(initialSection);
+    if (sections.some(section => section.id === initialId)) {
+        setTimeout(() => goToSection(initialId), 200);
     } else {
         setActiveLink("home");
     }
-
-    setTimeout(updateActiveSection, 300);
 
 
     /* =====================================
@@ -139,9 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const weatherResult = document.getElementById("weatherResult");
 
     function showWeatherStatus(message, error = false) {
-
         weatherStatus.textContent = message;
-
         weatherStatus.style.color = error
             ? "#ff7777"
             : "var(--green)";
@@ -158,7 +147,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         weatherSearch.disabled = true;
         weatherSearch.textContent = "جاري البحث...";
-
         weatherResult.classList.add("hidden");
 
         try {
@@ -261,6 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             weatherSearch.disabled = false;
             weatherSearch.textContent = "ابحث الآن";
+
         }
     }
 
@@ -272,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       3. EXPERIMENTAL LAB - STORAGE
+       3. EXPERIMENTAL LAB
     ===================================== */
 
     const cityInput = document.getElementById("city");
@@ -290,7 +279,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let readings = [];
 
     try {
-
         readings = JSON.parse(
             localStorage.getItem("manakhReadings") || "[]"
         );
@@ -316,16 +304,12 @@ document.addEventListener("DOMContentLoaded", () => {
     let climateChart = null;
 
     function saveReadings() {
-
         try {
-
             localStorage.setItem(
                 "manakhReadings",
                 JSON.stringify(readings)
             );
-
         } catch (error) {
-
             console.error("تعذر حفظ القراءات:", error);
         }
     }
@@ -350,11 +334,9 @@ document.addEventListener("DOMContentLoaded", () => {
             type: "line",
 
             data: {
-
                 labels: readings.map(item => item.city),
 
                 datasets: [{
-
                     label: "درجة الحرارة",
 
                     data: readings.map(item => item.temperature),
@@ -372,18 +354,13 @@ document.addEventListener("DOMContentLoaded", () => {
             },
 
             options: {
-
                 responsive: true,
                 maintainAspectRatio: false,
 
                 plugins: {
-
                     legend: {
-
                         labels: {
-
                             color: "#f4fff5",
-
                             font: {
                                 family: "Cairo"
                             }
@@ -392,13 +369,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
 
                 scales: {
-
                     x: {
-
                         ticks: {
-
                             color: "#b4c6b8",
-
                             font: {
                                 family: "Cairo"
                             }
@@ -410,7 +383,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     },
 
                     y: {
-
                         ticks: {
                             color: "#b4c6b8"
                         },
@@ -426,7 +398,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       5. UPDATE STATISTICS
+       5. STATISTICS
     ===================================== */
 
     function updateStatistics() {
@@ -436,11 +408,9 @@ document.addEventListener("DOMContentLoaded", () => {
         totalReadings.textContent = count;
 
         if (count === 0) {
-
             averageTemp.textContent = "--";
             maxTemp.textContent = "--";
             minTemp.textContent = "--";
-
             return;
         }
 
@@ -450,12 +420,8 @@ document.addEventListener("DOMContentLoaded", () => {
             values.reduce((sum, value) => sum + value, 0) / count;
 
         averageTemp.textContent = average.toFixed(1) + "°";
-
-        maxTemp.textContent =
-            Math.max(...values).toFixed(1) + "°";
-
-        minTemp.textContent =
-            Math.min(...values).toFixed(1) + "°";
+        maxTemp.textContent = Math.max(...values).toFixed(1) + "°";
+        minTemp.textContent = Math.min(...values).toFixed(1) + "°";
     }
 
 
@@ -468,9 +434,7 @@ document.addEventListener("DOMContentLoaded", () => {
         records.innerHTML = "";
 
         if (!readings.length) {
-
             records.textContent = "لا توجد قراءات حتى الآن.";
-
             return;
         }
 
@@ -480,11 +444,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const headerRow = document.createElement("tr");
 
         ["المنطقة", "درجة الحرارة", "التاريخ", "حذف"].forEach(text => {
-
             const th = document.createElement("th");
-
             th.textContent = text;
-
             headerRow.appendChild(th);
         });
 
@@ -508,31 +469,22 @@ document.addEventListener("DOMContentLoaded", () => {
             const actionCell = document.createElement("td");
 
             const deleteButton = document.createElement("button");
-
             deleteButton.textContent = "حذف";
             deleteButton.className = "delete-btn";
 
             deleteButton.addEventListener("click", () => {
-
                 readings.splice(index, 1);
-
                 refreshLab();
             });
 
             actionCell.appendChild(deleteButton);
 
-            tr.append(
-                cityCell,
-                tempCell,
-                dateCell,
-                actionCell
-            );
+            tr.append(cityCell, tempCell, dateCell, actionCell);
 
             tbody.appendChild(tr);
         });
 
         table.append(thead, tbody);
-
         records.appendChild(table);
     }
 
@@ -543,11 +495,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const cityOne = document.getElementById("cityOne");
     const cityTwo = document.getElementById("cityTwo");
-
     const compareButton = document.getElementById("compareButton");
-
-    const comparisonResult =
-        document.getElementById("comparisonResult");
+    const comparisonResult = document.getElementById("comparisonResult");
 
     function updateComparisonOptions() {
 
@@ -558,16 +507,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const oldOne = cityOne.value;
         const oldTwo = cityTwo.value;
 
-        cityOne.innerHTML =
-            '<option value="">اختر المنطقة</option>';
-
-        cityTwo.innerHTML =
-            '<option value="">اختر المنطقة</option>';
+        cityOne.innerHTML = '<option value="">اختر المنطقة</option>';
+        cityTwo.innerHTML = '<option value="">اختر المنطقة</option>';
 
         cities.forEach(city => {
 
             const optionOne = document.createElement("option");
-
             optionOne.value = city;
             optionOne.textContent = city;
 
@@ -578,211 +523,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (cities.includes(oldOne)) cityOne.value = oldOne;
-
         if (cities.includes(oldTwo)) cityTwo.value = oldTwo;
     }
 
 
     /* =====================================
-       8. CITY AVERAGE
-    ===================================== */
-
-    function getCityAverage(city) {
-
-        const cityReadings = readings.filter(item =>
-            item.city === city
-        );
-
-        if (!cityReadings.length) return null;
-
-        return cityReadings.reduce(
-            (sum, item) => sum + item.temperature,
-            0
-        ) / cityReadings.length;
-    }
-
-
-    /* =====================================
-       9. ADD NEW READING
-    ===================================== */
-
-    addReading.addEventListener("click", () => {
-
-        const city = cityInput.value.trim();
-
-        const temperature = Number(temperatureInput.value);
-
-        if (!city) {
-
-            resultMessage.textContent = "اكتبي اسم المنطقة.";
-
-            return;
-        }
-
-        if (
-            temperatureInput.value.trim() === "" ||
-            !Number.isFinite(temperature)
-        ) {
-
-            resultMessage.textContent = "أدخلي درجة حرارة صحيحة.";
-
-            return;
-        }
-
-        if (temperature < -100 || temperature > 100) {
-
-            resultMessage.textContent = "راجعي قيمة درجة الحرارة.";
-
-            return;
-        }
-
-        readings.push({
-
-            city: city,
-
-            temperature: temperature,
-
-            date: new Date().toLocaleDateString("ar-EG")
-        });
-
-        cityInput.value = "";
-        temperatureInput.value = "";
-
-        resultMessage.textContent = "تم تسجيل القراءة بنجاح.";
-
-        refreshLab();
-    });
-
-
-    /* =====================================
-       10. CLEAR READINGS
-    ===================================== */
-
-    clearReadings.addEventListener("click", () => {
-
-        if (!readings.length) {
-
-            resultMessage.textContent =
-                "لا توجد بيانات لمسحها.";
-
-            return;
-        }
-
-        const confirmed = confirm(
-            "هل أنتِ متأكدة من مسح جميع القراءات؟"
-        );
-
-        if (!confirmed) return;
-
-        readings = [];
-
-        resultMessage.textContent = "تم مسح القراءات.";
-
-        comparisonResult.innerHTML = "";
-
-        refreshLab();
-    });
-
-
-    /* =====================================
-       11. COMPARE CITIES
-    ===================================== */
-
-    compareButton.addEventListener("click", () => {
-
-        const first = cityOne.value;
-        const second = cityTwo.value;
-
-        if (!first || !second) {
-
-            comparisonResult.textContent =
-                "اختاري منطقتين لإجراء المقارنة.";
-
-            return;
-        }
-
-        if (first === second) {
-
-            comparisonResult.textContent =
-                "اختاري منطقتين مختلفتين.";
-
-            return;
-        }
-
-        const firstAverage = getCityAverage(first);
-        const secondAverage = getCityAverage(second);
-
-        if (
-            firstAverage === null ||
-            secondAverage === null
-        ) {
-
-            comparisonResult.textContent =
-                "لا توجد قراءات كافية للمقارنة.";
-
-            return;
-        }
-
-        const difference = Math.abs(
-            firstAverage - secondAverage
-        );
-
-        const grid = document.createElement("div");
-
-        grid.className = "comparison-grid";
-
-        function makeCard(title, value) {
-
-            const card = document.createElement("div");
-
-            card.className = "comparison-card";
-
-            const heading = document.createElement("h3");
-
-            heading.textContent = title;
-
-            const strong = document.createElement("strong");
-
-            strong.textContent = value.toFixed(1) + "°";
-
-            card.append(heading, strong);
-
-            return card;
-        }
-
-        grid.append(
-            makeCard(first, firstAverage),
-            makeCard(second, secondAverage)
-        );
-
-        const differenceBox = document.createElement("div");
-
-        differenceBox.className = "difference";
-
-        const differenceTitle = document.createElement("h3");
-
-        differenceTitle.textContent = "الفرق بين المتوسطين";
-
-        const differenceValue = document.createElement("strong");
-
-        differenceValue.textContent = difference.toFixed(1) + "°";
-
-        differenceBox.append(
-            differenceTitle,
-            differenceValue
-        );
-
-        comparisonResult.innerHTML = "";
-
-        comparisonResult.append(
-            grid,
-            differenceBox
-        );
-    });
-
-
-    /* =====================================
-       12. ENVIRONMENTAL ADVICE
+       8. ENVIRONMENTAL ADVICE
     ===================================== */
 
     const adviceText = document.getElementById("adviceText");
@@ -790,10 +536,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateAdvice() {
 
         if (!readings.length) {
-
             adviceText.textContent =
                 "سجل بعض القراءات لتظهر التوصيات المناسبة لبياناتك.";
-
             return;
         }
 
@@ -822,38 +566,184 @@ document.addEventListener("DOMContentLoaded", () => {
 
             adviceText.textContent =
                 "متوسط درجات الحرارة منخفض نسبيًا. قارني القراءات بين الأيام والمناطق لفهم الاختلافات.";
+
         }
     }
 
 
     /* =====================================
-       13. REFRESH LAB
+       9. REFRESH LAB
     ===================================== */
 
     function refreshLab() {
-
         saveReadings();
-
         updateStatistics();
-
         displayRecords();
-
         updateComparisonOptions();
-
         createChart();
-
         updateAdvice();
     }
 
 
     /* =====================================
-       14. INITIALIZE WEBSITE
+       10. ADD READING
+    ===================================== */
+
+    addReading.addEventListener("click", () => {
+
+        const city = cityInput.value.trim();
+        const temperature = Number(temperatureInput.value);
+
+        if (!city) {
+            resultMessage.textContent = "اكتبي اسم المنطقة.";
+            return;
+        }
+
+        if (
+            temperatureInput.value.trim() === "" ||
+            !Number.isFinite(temperature)
+        ) {
+            resultMessage.textContent = "أدخلي درجة حرارة صحيحة.";
+            return;
+        }
+
+        if (temperature < -100 || temperature > 100) {
+            resultMessage.textContent = "راجعي قيمة درجة الحرارة.";
+            return;
+        }
+
+        readings.push({
+            city,
+            temperature,
+            date: new Date().toLocaleDateString("ar-EG")
+        });
+
+        cityInput.value = "";
+        temperatureInput.value = "";
+
+        resultMessage.textContent = "تم تسجيل القراءة بنجاح.";
+
+        refreshLab();
+    });
+
+
+    /* =====================================
+       11. CLEAR READINGS
+    ===================================== */
+
+    clearReadings.addEventListener("click", () => {
+
+        if (!readings.length) {
+            resultMessage.textContent = "لا توجد بيانات لمسحها.";
+            return;
+        }
+
+        const confirmed = confirm(
+            "هل أنتِ متأكدة من مسح جميع القراءات؟"
+        );
+
+        if (!confirmed) return;
+
+        readings = [];
+
+        resultMessage.textContent = "تم مسح القراءات.";
+
+        refreshLab();
+    });
+
+
+    /* =====================================
+       12. COMPARE CITIES
+    ===================================== */
+
+    function getCityAverage(city) {
+
+        const cityReadings = readings.filter(item =>
+            item.city === city
+        );
+
+        if (!cityReadings.length) return null;
+
+        return cityReadings.reduce(
+            (sum, item) => sum + item.temperature,
+            0
+        ) / cityReadings.length;
+    }
+
+    compareButton.addEventListener("click", () => {
+
+        const first = cityOne.value;
+        const second = cityTwo.value;
+
+        if (!first || !second) {
+            comparisonResult.textContent =
+                "اختاري منطقتين لإجراء المقارنة.";
+            return;
+        }
+
+        if (first === second) {
+            comparisonResult.textContent =
+                "اختاري منطقتين مختلفتين.";
+            return;
+        }
+
+        const firstAverage = getCityAverage(first);
+        const secondAverage = getCityAverage(second);
+
+        if (firstAverage === null || secondAverage === null) {
+            comparisonResult.textContent =
+                "لا توجد قراءات كافية للمقارنة.";
+            return;
+        }
+
+        const difference = Math.abs(
+            firstAverage - secondAverage
+        );
+
+        const grid = document.createElement("div");
+        grid.className = "comparison-grid";
+
+        function makeCard(title, value) {
+
+            const card = document.createElement("div");
+            card.className = "comparison-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = title;
+
+            const strong = document.createElement("strong");
+            strong.textContent = value.toFixed(1) + "°";
+
+            card.append(heading, strong);
+
+            return card;
+        }
+
+        grid.append(
+            makeCard(first, firstAverage),
+            makeCard(second, secondAverage)
+        );
+
+        const differenceBox = document.createElement("div");
+        differenceBox.className = "difference";
+
+        const differenceTitle = document.createElement("h3");
+        differenceTitle.textContent = "الفرق بين المتوسطين";
+
+        const differenceValue = document.createElement("strong");
+        differenceValue.textContent = difference.toFixed(1) + "°";
+
+        differenceBox.append(differenceTitle, differenceValue);
+
+        comparisonResult.innerHTML = "";
+        comparisonResult.append(grid, differenceBox);
+    });
+
+
+    /* =====================================
+       13. INITIALIZE
     ===================================== */
 
     refreshLab();
-
-    updateActiveSection();
-
-    console.log("🌍 MANAKH - CLIMATE GUARD READY");
 
 });
