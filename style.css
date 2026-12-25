@@ -1,13 +1,7 @@
-
 /* =====================================================
    MANAKH - CLIMATE GUARD
-   DESIGN 03 - NEON BOTANICAL GLASS
-   COMPLETE CSS FILE
+   COMPLETE CSS
 ===================================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
-
-/* ================= ROOT ================= */
 
 :root {
     --bg: #020b05;
@@ -39,7 +33,6 @@ body {
     min-height: 100vh;
     width: 100%;
     overflow-x: hidden;
-
     font-family: 'Cairo', sans-serif;
     color: var(--white);
     line-height: 1.9;
@@ -58,10 +51,7 @@ a {
     text-decoration: none;
 }
 
-button,
-input,
-select,
-textarea {
+button, input, select, textarea {
     font-family: inherit;
 }
 
@@ -70,16 +60,14 @@ button {
 }
 
 /* =====================================================
-   HEADER - DESIGN 03
+   HEADER
 ===================================================== */
 
 .header {
     position: sticky;
     top: 0;
     z-index: 1000;
-
     width: 100%;
-    min-height: auto;
     padding: 12px 3% 18px;
 
     display: flex;
@@ -89,74 +77,20 @@ button {
     gap: 10px;
 
     background:
-        radial-gradient(ellipse at 50% 100%,
-            rgba(90, 255, 0, .17),
-            transparent 65%),
-        linear-gradient(180deg,
-            rgba(0, 15, 4, .98),
-            rgba(0, 20, 6, .96));
+        radial-gradient(ellipse at 50% 100%, rgba(90, 255, 0, .12), transparent 65%),
+        linear-gradient(180deg, rgba(0, 15, 4, .98), rgba(0, 20, 6, .96));
 
-    border-bottom: 1px solid rgba(120, 255, 40, .35);
+    border-bottom: 1px solid rgba(120, 255, 40, .25);
 
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, .45),
-        0 5px 25px rgba(80, 255, 0, .12);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .35);
 
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
 }
 
-/* إضاءة الهيدر */
-
-.header::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 8%;
-    width: 84%;
-    height: 2px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #65ff00,
-        #d8ff9b,
-        #65ff00,
-        transparent
-    );
-
-    box-shadow: 0 0 18px #70ff00;
-}
-
-/* توهج أسفل الهيدر */
-
-.header::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 10%;
-    width: 80%;
-    height: 1px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #6aff00,
-        transparent
-    );
-
-    box-shadow: 0 0 15px #6aff00;
-}
-
-/* الشعار */
-
 .logo {
-    position: relative;
-    z-index: 2;
-
     display: block;
     width: fit-content;
-
     margin: 0 auto 5px;
 
     color: var(--green);
@@ -166,12 +100,12 @@ button {
     white-space: nowrap;
 
     text-shadow:
-        0 0 8px rgba(130, 255, 0, .85),
-        0 0 22px rgba(100, 255, 0, .55);
+        0 0 8px rgba(130, 255, 0, .65),
+        0 0 22px rgba(100, 255, 0, .35);
 }
 
 /* =====================================================
-   NAVBAR - GLASS NEON BAR
+   NAVBAR - MOBILE STYLE LIKE THE IMAGE
 ===================================================== */
 
 .navbar {
@@ -180,7 +114,7 @@ button {
 
     width: 100%;
     max-width: 1500px;
-    min-height: 88px;
+    min-height: 70px;
 
     display: flex;
     flex-direction: row;
@@ -188,136 +122,106 @@ button {
     align-items: center;
     justify-content: space-around;
 
-    gap: 0;
-    padding: 7px 10px;
+    gap: 5px;
+    padding: 5px 10px;
 
-    border: 2px solid #72ff20;
-    border-radius: 60px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
 
-    background:
-        linear-gradient(
-            180deg,
-            rgba(10, 65, 15, .96),
-            rgba(0, 25, 7, .98)
-        );
+    overflow-x: auto;
+    overflow-y: hidden;
 
-    box-shadow:
-        0 0 7px #78ff00,
-        0 0 18px rgba(100, 255, 0, .85),
-        0 0 40px rgba(100, 255, 0, .30),
-        inset 0 0 20px rgba(100, 255, 0, .13),
-        inset 0 2px 5px rgba(255, 255, 255, .10);
-
-    overflow: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
 }
 
-/* لمعة داخل الشريط */
-
-.navbar::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 5%;
-    width: 90%;
-    height: 1px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(220, 255, 190, .95),
-        transparent
-    );
-
-    box-shadow: 0 0 12px #aaff00;
+.navbar::-webkit-scrollbar {
+    display: none;
 }
-
-/* روابط القائمة */
 
 .navbar a {
     position: relative;
-    z-index: 2;
-
-    flex: 1 1 0;
-    min-width: 0;
+    flex: 0 0 auto;
+    min-width: max-content;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    padding: 15px 9px;
+    padding: 12px 16px;
 
     color: #f3fff0;
-    font-size: clamp(13px, 1.5vw, 19px);
+    font-size: clamp(14px, 1.5vw, 19px);
     font-weight: 700;
     text-align: center;
     white-space: nowrap;
 
-    border-radius: 45px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
 
-    transition: .3s ease;
+    text-shadow: none;
+    box-shadow: none;
+
+    transition: color .3s ease, text-shadow .3s ease;
 }
 
-/* الفواصل الرأسية */
-
-.navbar a + a {
-    border-right: 1px solid rgba(170, 255, 110, .75);
-}
-
-/* الرئيسية */
+/* إلغاء أي تمييز ثابت للرئيسية */
 
 .navbar a[href="#home"] {
-    color: #aaff19;
-
-    border: 2px solid #a2ff28;
-    border-radius: 45px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(120, 255, 0, .27),
-            rgba(40, 140, 0, .13)
-        );
-
-    box-shadow:
-        0 0 8px #8cff00,
-        0 0 18px rgba(100, 255, 0, .8),
-        inset 0 0 15px rgba(100, 255, 0, .22);
-
-    text-shadow: 0 0 12px #aaff00;
+    color: #f3fff0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
 }
 
-/* الخط المضيء تحت الرئيسية */
-
 .navbar a[href="#home"]::after {
+    display: none;
+}
+
+/* الرابط النشط فقط */
+
+.navbar a.active {
+    color: #a5ff58;
+
+    background: transparent;
+    border: none;
+
+    text-shadow:
+        0 0 8px rgba(145, 245, 44, .55),
+        0 0 18px rgba(145, 245, 44, .25);
+
+    box-shadow: none;
+}
+
+/* الخط المضيء تحت الرابط النشط */
+
+.navbar a.active::after {
     content: "";
     position: absolute;
 
-    bottom: 5px;
-    left: 22%;
-
-    width: 56%;
+    bottom: 2px;
+    left: 15%;
+    width: 70%;
     height: 4px;
 
+    display: block;
+
+    background: #a5ff58;
     border-radius: 10px;
 
-    background: #aaff00;
-
     box-shadow:
-        0 0 8px #aaff00,
-        0 0 18px #72ff00;
+        0 0 7px rgba(165, 255, 88, .8),
+        0 0 16px rgba(145, 245, 44, .45);
 }
 
-/* حركة الروابط */
-
 .navbar a:hover {
-    color: #baff35;
-
-    background: rgba(100, 255, 0, .15);
-
-    text-shadow: 0 0 12px #aaff00;
-
-    box-shadow:
-        inset 0 0 15px rgba(100, 255, 0, .16);
+    color: #a5ff58;
+    background: transparent;
+    box-shadow: none;
 }
 
 /* =====================================================
@@ -356,7 +260,6 @@ button {
     font-size: clamp(65px, 10vw, 105px);
     font-weight: 900;
     line-height: 1.35;
-
     color: var(--green);
 
     text-shadow:
@@ -374,7 +277,6 @@ button {
 .hero-content > p {
     max-width: 800px;
     margin: 20px auto 30px;
-
     color: var(--muted);
     font-size: 19px;
     line-height: 2.2;
@@ -385,7 +287,6 @@ button {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-
     gap: 17px;
     margin: 30px 0;
 }
@@ -406,18 +307,12 @@ button {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-
     padding: 15px 32px;
     min-height: 55px;
 
     color: #071207;
 
-    background: linear-gradient(
-        135deg,
-        #b9ff69,
-        #72d92e
-    );
-
+    background: linear-gradient(135deg, #b9ff69, #72d92e);
     border: 1px solid rgba(255, 255, 255, .22);
 
     box-shadow: 0 8px 28px rgba(120, 225, 45, .19);
@@ -432,7 +327,6 @@ button {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-
     padding: 15px 32px;
     min-height: 55px;
 
@@ -459,7 +353,6 @@ button {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-
     gap: 45px;
     margin: 45px auto;
 }
@@ -489,7 +382,6 @@ button {
 .hero-art {
     width: 100%;
     max-width: 1150px;
-
     margin: 40px auto 0;
     padding: 10px;
 
@@ -510,9 +402,21 @@ button {
     display: block;
     width: 100%;
     height: auto;
-
     object-fit: contain;
     border-radius: 20px;
+}
+
+.image-caption {
+    padding: 15px;
+    text-align: center;
+}
+
+.image-caption h3 {
+    color: var(--green);
+}
+
+.image-caption p {
+    color: var(--muted);
 }
 
 /* =====================================================
@@ -522,10 +426,8 @@ button {
 .section {
     width: 100%;
     max-width: 1400px;
-
     margin: auto;
     padding: 85px 5%;
-
     scroll-margin-top: 130px;
 }
 
@@ -536,7 +438,6 @@ button {
 
 .section-heading > span {
     display: block;
-
     color: var(--green);
     font-size: 13px;
     letter-spacing: 3px;
@@ -607,7 +508,6 @@ button {
 .search-row input {
     flex: 1;
     min-width: 0;
-
     padding: 16px 20px;
 
     color: white;
@@ -647,7 +547,6 @@ button {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-
     gap: 12px;
     margin: 30px 0;
 }
@@ -703,7 +602,6 @@ button {
     display: block;
     color: var(--green);
     font-size: 34px;
-
     margin: 10px 0;
     direction: ltr;
 }
@@ -857,14 +755,9 @@ button {
 
 button {
     padding: 13px 24px;
-
     color: #071207;
 
-    background: linear-gradient(
-        135deg,
-        #b9ff69,
-        #72d92e
-    );
+    background: linear-gradient(135deg, #b9ff69, #72d92e);
 
     border: none;
     border-radius: 14px;
@@ -898,15 +791,12 @@ button:disabled {
 
 .chart-box {
     position: relative;
-
     width: 100%;
     height: 350px;
-
     padding: 15px;
     margin: 20px 0;
 
     background: rgba(0, 0, 0, .22);
-
     border: 1px solid rgba(255, 255, 255, .07);
     border-radius: 20px;
 }
@@ -924,7 +814,6 @@ button:disabled {
 #records table {
     width: 100%;
     min-width: 550px;
-
     border-collapse: collapse;
     text-align: center;
 }
@@ -944,13 +833,11 @@ button:disabled {
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-
     gap: 12px;
     padding: 15px;
     margin: 10px 0;
 
     background: rgba(255, 255, 255, .045);
-
     border: 1px solid var(--border);
     border-radius: 13px;
 }
@@ -1076,14 +963,12 @@ button:disabled {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-
     gap: 13px;
     margin-top: 28px;
 }
 
 .project-points span {
     padding: 10px 18px;
-
     color: var(--green);
 
     background: rgba(145, 245, 44, .07);
@@ -1104,7 +989,6 @@ footer {
     text-align: center;
 
     background: rgba(0, 0, 0, .40);
-
     border-top: 1px solid var(--border);
 
     backdrop-filter: blur(18px);
@@ -1126,8 +1010,7 @@ footer p {
    TABLET
 ===================================================== */
 
-@media(max-width: 1000px) {
-
+@media (max-width: 1000px) {
     .weather-grid,
     .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1135,8 +1018,8 @@ footer p {
 
     .navbar a {
         font-size: 15px;
-        padding-left: 7px;
-        padding-right: 7px;
+        padding-left: 10px;
+        padding-right: 10px;
     }
 }
 
@@ -1144,14 +1027,11 @@ footer p {
    MOBILE
 ===================================================== */
 
-@media(max-width: 700px) {
-
+@media (max-width: 700px) {
     body {
         font-size: 14px;
         background-attachment: scroll;
     }
-
-    /* الهيدر */
 
     .header {
         padding: 10px 10px 14px;
@@ -1162,49 +1042,27 @@ footer p {
         font-size: 34px;
     }
 
-    /* شريط التنقل */
-
     .navbar {
         width: 100%;
         min-height: 70px;
-
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-
         justify-content: flex-start;
-        align-items: center;
-
         gap: 0;
         padding: 5px;
-
         overflow-x: auto;
         overflow-y: hidden;
-
-        border-radius: 30px;
-
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .navbar::-webkit-scrollbar {
-        display: none;
     }
 
     .navbar a {
         flex: 0 0 auto;
         min-width: max-content;
-
         padding: 12px 17px;
         font-size: 14px;
     }
 
-    .navbar a[href="#home"]::after {
+    .navbar a.active::after {
         bottom: 3px;
-        height: 3px;
+        height: 4px;
     }
-
-    /* الهيرو */
 
     .hero {
         padding: 55px 5% 40px;
@@ -1250,8 +1108,6 @@ footer p {
         border-radius: 14px;
     }
 
-    /* الأقسام */
-
     .section {
         padding: 55px 5%;
     }
@@ -1273,8 +1129,6 @@ footer p {
         font-size: 19px;
     }
 
-    /* البحث */
-
     .search-row {
         flex-direction: column;
     }
@@ -1282,8 +1136,6 @@ footer p {
     .search-row button {
         width: 100%;
     }
-
-    /* الطقس والإحصائيات */
 
     .weather-grid,
     .stats-grid {
@@ -1307,8 +1159,6 @@ footer p {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* النماذج */
-
     .form-grid {
         grid-template-columns: 1fr;
     }
@@ -1320,8 +1170,6 @@ footer p {
     .stat-card strong {
         font-size: 25px;
     }
-
-    /* المقارنة والحلول */
 
     .comparison-grid,
     .cards {
@@ -1356,8 +1204,7 @@ footer p {
    SMALL PHONES
 ===================================================== */
 
-@media(max-width: 380px) {
-
+@media (max-width: 380px) {
     .logo {
         font-size: 29px;
     }
@@ -1395,53 +1242,4 @@ select:focus-visible {
 ::selection {
     background: var(--green);
     color: #061006;
-}
-/* =========================================
-   FIX ACTIVE NAVIGATION - MANAKH
-========================================= */
-
-.header .navbar a {
-    position: relative;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* الرابط المحدد حاليًا فقط */
-.header .navbar a.active {
-    color: #a5ff58 !important;
-    background: linear-gradient(
-        135deg,
-        rgba(145,245,44,.25),
-        rgba(75,150,35,.14)
-    ) !important;
-
-    border: 1px solid rgba(145,245,44,.5) !important;
-
-    box-shadow:
-        0 0 18px rgba(145,245,44,.2),
-        inset 0 0 12px rgba(145,245,44,.1) !important;
-}
-
-/* الخط الأخضر أسفل الرابط النشط */
-.header .navbar a.active::after {
-    content: "";
-    display: block !important;
-
-    position: absolute;
-    bottom: 5px;
-    left: 25%;
-    width: 50%;
-    height: 4px;
-
-    background: #a5ff58;
-    border-radius: 10px;
-    box-shadow: 0 0 12px #a5ff58;
-}
-
-/* منع بقاء تأثير الضغط على رابط غير نشط */
-.header .navbar a:focus:not(.active) {
-    color: #e4eee3 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    outline: none;
 }
