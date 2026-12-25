@@ -1,630 +1,753 @@
-/* =========================================
-   CLIMATE GUARD - SCIENTIFIC PLATFORM
-========================================= */
+/* =====================================
+   MANAKH - CLIMATE GUARD
+   Real Weather + Experimental Lab
+===================================== */
 
-// عناصر الطقس
-const cityInput = document.getElementById("cityInput");
-const weatherStatus = document.getElementById("weatherStatus");
-
-let currentWeather = null;
+let readings = [];
 let climateChart = null;
 
-// تخزين القراءات التجريبية
-let experiments = JSON.parse(
-    localStorage.getItem("climateExperiments") || "[]"
-);
+// =====================================
+// 1. LOAD SAVED EXPERIMENTAL READINGS
+// =====================================
+
+try {
+  readings = JSON.parse(
+    localStorage.getItem("climateReadings")
+  ) || [];
+
+  if (!Array.isArray(readings)) readings = [];
+
+} catch (error) {
+  readings = [];
+}
+
+function saveReadings() {
+  localStorage.setItem(
+    "climateReadings",
+    JSON.stringify(readings)
+  );
+}
 
 
-// =========================================
-// 1. SEARCH FOR CITY
-// =========================================
+// =====================================
+// 2. REAL WEATHER DATA
+// =====================================
 
-async function searchWeather() {
+async function getWeather() {
 
-    const city = cityInput.value.trim();
+  const cityInput = document.getElementById("weatherCity");
+  const status = document.getElementById("weatherStatus");
+  const result = document.getElementById("weatherResult");
 
-    if (!city) {
-        weatherStatus.textContent = "من فضلك اكتبي اسم المدينة.";
-        return;
+  const city = cityInput.value.trim();
+
+  if (!city) {
+    status.textContent = "من فضلك اكتبي اسم المدينة.";
+    return;
+  }
+
+  status.textContent = "جاري البحث عن بيانات المنطقة...";
+  result.classList.add("hidden");
+
+  try {
+
+    // Search for city coordinates
+
+    const geoURL =
+      "https://geocoding-api.open-meteo.com/v1/search" +
+      "?name=" + encodeURIComponent(city) +
+      "&count=1&language=ar&format=json";
+
+    const geoResponse = await fetch(geoURL);
+
+    if (!geoResponse.ok) {
+      throw new Error("تعذر الوصول إلى خدمة تحديد المنطقة.");
     }
 
-    weatherStatus.textContent = "جاري البحث وتحميل البيانات...";
+    const geoData = await geoResponse.json();
 
-    try {
-
-        const geoURL =
-            `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=ar&format=json`;
-
-        const geoResponse = await fetch(geoURL);
-
-        if (!geoResponse.ok) {
-            throw new Error("تعذر الاتصال بخدمة تحديد الموقع.");
-        }
-
-        const geoData = await geoResponse.json();
-
-        if (!geoData.results || geoData.results.length === 0) {
-            throw new Error("لم يتم العثور على المدينة.");
-        }
-
-        const place = geoData.results[0];
-
-        await getWeather(place);
-
-    } catch (error) {
-
-        weatherStatus.textContent = error.message;
-
+    if (!geoData.results || geoData.results.length === 0) {
+      throw new Error("لم يتم العثور على المنطقة.");
     }
 
-}
+    const place = geoData.results[0];
 
+    // Get weather data
 
-// =========================================
-// 2. GET REAL WEATHER DATA
-// =========================================
+    const weatherURL =
+      "https://api.open-meteo.com/v1/forecast" +
+      "?latitude=" + place.latitude +
+      "&longitude=" + place.longitude +
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m" +
+      "&daily=temperature_2m_max,temperature_2m_min" +
+      "&forecast_days=5" +
+      "&timezone=auto";
 
-async function getWeather(place) {
+    const weatherResponse = await fetch(weatherURL);
 
-    weatherStatus.textContent = "جاري تحميل بيانات الطقس الحقيقية...";
-
-    try {
-
-        const url =
-            `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=5&timezone=auto`;
-
-        const response = await fetch(url);
-
-        if (!response.ok) {
-            throw new Error("تعذر تحميل بيانات الطقس.");
-        }
-
-        const data = await response.json();
-
-        const current = data.current;
-
-        currentWeather = {
-            city: place.name,
-            temperature: current.temperature_2m,
-            humidity: current.relative_humidity_2m,
-            wind: current.wind_speed_10m,
-            feels: current.apparent_temperature,
-            unit: data.current_units
-        };
-
-        displayWeather(data, place);
-
-        weatherStatus.textContent =
-            "تم تحميل البيانات الحقيقية بنجاح ✓";
-
-        updateAnalysis();
-
-    } catch (error) {
-
-        currentWeather = null;
-        weatherStatus.textContent = error.message;
-
-        document.getElementById("temperature").textContent = "--";
-        document.getElementById("humidity").textContent = "--";
-        document.getElementById("wind").textContent = "--";
-        document.getElementById("feelsLike").textContent = "--";
-
-        updateAnalysis();
-
+    if (!weatherResponse.ok) {
+      throw new Error("تعذر تحميل بيانات الطقس.");
     }
 
+    const data = await weatherResponse.json();
+
+    displayWeather(place, data);
+
+    status.textContent = "تم تحميل البيانات بنجاح.";
+
+    result.classList.remove("hidden");
+
+  } catch (error) {
+
+    status.textContent =
+      error.message ||
+      "حدث خطأ أثناء تحميل البيانات. حاولي مرة أخرى.";
+
+  }
 }
 
 
-// =========================================
-// 3. DISPLAY WEATHER
-// =========================================
+// =====================================
+// 3. DISPLAY REAL WEATHER
+// =====================================
 
-function displayWeather(data, place) {
+function displayWeather(place, data) {
 
-    const current = data.current;
+  const current = data.current;
 
-    document.getElementById("cityName").textContent =
-        `${place.name} - ${place.country}`;
+  document.getElementById("weatherLocation").textContent =
+    place.name + " - " + (place.country || " ");
 
-    document.getElementById("lastUpdate").textContent =
-        "آخر تحديث: " + current.time.replace("T", " ");
+  document.getElementById("weatherTime").textContent =
+    "آخر تحديث: " + current.time.replace("T", " ");
 
-    document.getElementById("temperature").textContent =
-        current.temperature_2m + "°";
+  document.getElementById("liveTemp").textContent =
+    current.temperature_2m + "°";
 
-    document.getElementById("humidity").textContent =
-        current.relative_humidity_2m;
+  document.getElementById("liveHumidity").textContent =
+    current.relative_humidity_2m;
 
-    document.getElementById("wind").textContent =
-        current.wind_speed_10m;
+  document.getElementById("liveWind").textContent =
+    current.wind_speed_10m;
 
-    document.getElementById("feelsLike").textContent =
-        current.apparent_temperature + "°";
+  document.getElementById("liveFeels").textContent =
+    current.apparent_temperature + "°";
 
-    displayForecast(data.daily);
+  // Five-day forecast
 
-}
+  const forecast = document.getElementById("forecastGrid");
 
+  forecast.replaceChildren();
 
-// =========================================
-// 4. FIVE DAYS FORECAST
-// =========================================
+  data.daily.time.forEach((date, index) => {
 
-function displayForecast(daily) {
+    const card = document.createElement("div");
 
-    const container = document.getElementById("forecast");
+    card.className = "forecast-card";
 
-    container.innerHTML = "";
+    const day = document.createElement("small");
+    day.textContent = date;
 
-    daily.time.forEach((date, index) => {
+    const icon = document.createElement("span");
+    icon.textContent = "🌤️";
 
-        const max = daily.temperature_2m_max[index];
-        const min = daily.temperature_2m_min[index];
-        const code = daily.weather_code[index];
+    const max = document.createElement("strong");
+    max.textContent =
+      data.daily.temperature_2m_max[index] + "°";
 
-        const card = document.createElement("div");
+    const min = document.createElement("small");
+    min.textContent =
+      "الصغرى: " +
+      data.daily.temperature_2m_min[index] + "°";
 
-        card.className = "forecast-card";
+    card.append(day, icon, max, min);
 
-        const dateText = document.createElement("p");
-        dateText.textContent = date;
+    forecast.appendChild(card);
 
-        const icon = document.createElement("div");
-        icon.style.fontSize = "35px";
-        icon.textContent = getWeatherIcon(code);
-
-        const temperature = document.createElement("strong");
-        temperature.textContent = max + "°";
-
-        const minimum = document.createElement("p");
-        minimum.textContent = "الصغرى: " + min + "°";
-
-        card.append(
-            dateText,
-            icon,
-            temperature,
-            minimum
-        );
-
-        container.appendChild(card);
-
-    });
-
-}
-
-
-// =========================================
-// 5. WEATHER ICONS
-// =========================================
-
-function getWeatherIcon(code) {
-
-    if (code === 0) return "☀️";
-
-    if ([1, 2].includes(code)) return "🌤️";
-
-    if (code === 3) return "☁️";
-
-    if ([45, 48].includes(code)) return "🌫️";
-
-    if ([51, 53, 55, 61, 63, 65].includes(code))
-        return "🌧️";
-
-    if ([71, 73, 75].includes(code))
-        return "❄️";
-
-    if ([80, 81, 82].includes(code))
-        return "🌦️";
-
-    if ([95, 96, 99].includes(code))
-        return "⛈️";
-
-    return "🌍";
-}
-
-
-// =========================================
-// 6. SAVE EXPERIMENTAL DATA
-// =========================================
-
-const experimentForm =
-    document.getElementById("experimentForm");
-
-experimentForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const city =
-        document.getElementById("experimentCity").value.trim();
-
-    const temperature = Number(
-        document.getElementById("experimentTemp").value
-    );
-
-    const humidity = Number(
-        document.getElementById("experimentHumidity").value
-    );
-
-    const wind = Number(
-        document.getElementById("experimentWind").value
-    );
-
-    const date =
-        document.getElementById("experimentDate").value;
-
-    const method =
-        document.getElementById("experimentMethod").value;
-
-    if (
-        !city ||
-        !date ||
-        !Number.isFinite(temperature) ||
-        !Number.isFinite(humidity) ||
-        !Number.isFinite(wind) ||
-        humidity < 0 ||
-        humidity > 100 ||
-        wind < 0
-    ) {
-
-        document.getElementById("experimentStatus").textContent =
-            "تأكدي من صحة جميع القراءات.";
-
-        return;
-
-    }
-
-    const record = {
-
-        id: Date.now(),
-
-        city: city,
-
-        temperature: temperature,
-
-        humidity: humidity,
-
-        wind: wind,
-
-        date: date,
-
-        method: method
-
-    };
-
-    experiments.push(record);
-
-    saveExperiments();
-
-    displayExperiments();
-
-    updateAnalysis();
-
-    experimentForm.reset();
-
-    document.getElementById("experimentStatus").textContent =
-        "تم حفظ القراءة التجريبية بنجاح ✓";
-
-});
-
-
-// =========================================
-// 7. SAVE DATA IN BROWSER
-// =========================================
-
-function saveExperiments() {
-
-    localStorage.setItem(
-        "climateExperiments",
-        JSON.stringify(experiments)
-    );
+  });
 
 }
 
 
-// =========================================
-// 8. DISPLAY EXPERIMENTS
-// =========================================
+// =====================================
+// 4. ADD EXPERIMENTAL READING
+// =====================================
 
-function displayExperiments() {
+function addReading() {
 
-    const table =
-        document.getElementById("experimentTable");
+  const cityInput = document.getElementById("city");
+  const tempInput = document.getElementById("temperature");
+  const result = document.getElementById("result");
 
-    table.innerHTML = "";
+  const city = cityInput.value.trim();
+  const temperature = Number(tempInput.value);
 
-    if (experiments.length === 0) {
+  if (!city || tempInput.value.trim() === "") {
 
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
+    result.textContent =
+      "من فضلك أدخلي اسم المنطقة ودرجة الحرارة.";
 
-        cell.colSpan = 6;
-        cell.textContent = "لا توجد قراءات مسجلة حتى الآن.";
+    return;
+  }
 
-        row.appendChild(cell);
-        table.appendChild(row);
+  if (
+    !Number.isFinite(temperature) ||
+    temperature < -90 ||
+    temperature > 65
+  ) {
 
-        return;
+    result.textContent =
+      "درجة الحرارة المدخلة غير صحيحة.";
 
-    }
+    return;
+  }
 
-    experiments.forEach(record => {
+  readings.push({
 
-        const row = document.createElement("tr");
+    id: Date.now(),
 
-        const values = [
-            record.city,
-            record.temperature + "°",
-            record.humidity + "%",
-            record.date,
-            record.method
-        ];
+    city: city,
 
-        values.forEach(value => {
+    temperature: temperature,
 
-            const cell = document.createElement("td");
+    date: new Date().toLocaleString("ar-EG")
 
-            cell.textContent = value;
+  });
 
-            row.appendChild(cell);
+  saveReadings();
 
-        });
+  cityInput.value = "";
+  tempInput.value = "";
 
-        const deleteCell = document.createElement("td");
+  result.textContent =
+    "تم تسجيل القراءة التجريبية بنجاح.";
 
-        const deleteButton = document.createElement("button");
-
-        deleteButton.textContent = "حذف";
-        deleteButton.className = "delete-btn";
-
-        deleteButton.addEventListener("click", () => {
-
-            deleteExperiment(record.id);
-
-        });
-
-        deleteCell.appendChild(deleteButton);
-
-        row.appendChild(deleteCell);
-
-        table.appendChild(row);
-
-    });
+  updateDashboard();
 
 }
 
 
-// =========================================
-// 9. DELETE EXPERIMENT
-// =========================================
+// =====================================
+// 5. CALCULATE STATISTICS
+// =====================================
 
-function deleteExperiment(id) {
+function calculateStatistics() {
 
-    experiments = experiments.filter(
-        record => record.id !== id
-    );
+  const total = readings.length;
 
-    saveExperiments();
+  document.getElementById("totalReadings").textContent =
+    total;
 
-    displayExperiments();
+  if (total === 0) {
 
-    updateAnalysis();
+    document.getElementById("averageTemp").textContent = "--";
+    document.getElementById("maxTemp").textContent = "--";
+    document.getElementById("minTemp").textContent = "--";
 
-}
+    return;
 
+  }
 
-// =========================================
-// 10. DATA ANALYSIS
-// =========================================
+  const values = readings.map(
+    item => item.temperature
+  );
 
-function updateAnalysis() {
+  const sum = values.reduce(
+    (total, value) => total + value,
+    0
+  );
 
-    const realElement =
-        document.getElementById("realAnalysis");
+  const average = sum / total;
 
-    const labElement =
-        document.getElementById("labAnalysis");
+  const max = Math.max(...values);
+  const min = Math.min(...values);
 
-    const differenceElement =
-        document.getElementById("differenceValue");
+  document.getElementById("averageTemp").textContent =
+    average.toFixed(1) + "°";
 
-    const explanationElement =
-        document.getElementById("differenceExplanation");
+  document.getElementById("maxTemp").textContent =
+    max + "°";
 
-    if (currentWeather) {
-
-        realElement.textContent =
-            currentWeather.temperature + "°";
-
-    } else {
-
-        realElement.textContent = "--";
-
-    }
-
-    if (experiments.length === 0) {
-
-        labElement.textContent = "--";
-        differenceElement.textContent = "--";
-
-        explanationElement.textContent =
-            "أضيفي قراءة تجريبية لبدء التحليل.";
-
-        drawChart();
-
-        return;
-
-    }
-
-    const average =
-        experiments.reduce(
-            (sum, item) => sum + item.temperature,
-            0
-        ) / experiments.length;
-
-    labElement.textContent = average.toFixed(1) + "°";
-
-    if (currentWeather) {
-
-        const difference =
-            Math.abs(currentWeather.temperature - average);
-
-        differenceElement.textContent =
-            difference.toFixed(1) + "°";
-
-        explanationElement.textContent =
-            difference < 1
-                ? "القراءتان متقاربتان."
-                : "يوجد اختلاف بين القراءة الحقيقية ومتوسط القراءات التجريبية.";
-
-    } else {
-
-        differenceElement.textContent = "--";
-
-        explanationElement.textContent =
-            "ابحثي عن مدينة لتحصلي على مقارنة بين البيانات.";
-
-    }
-
-    drawChart();
+  document.getElementById("minTemp").textContent =
+    min + "°";
 
 }
 
 
-// =========================================
-// 11. SCIENTIFIC CHART
-// =========================================
+// =====================================
+// 6. DISPLAY EXPERIMENTAL RECORDS
+// =====================================
+
+function showReadings() {
+
+  const records = document.getElementById("records");
+
+  records.replaceChildren();
+
+  if (readings.length === 0) {
+
+    records.textContent =
+      "لا توجد قراءات مسجلة حتى الآن.";
+
+    return;
+  }
+
+  readings.slice().reverse().forEach(item => {
+
+    const record = document.createElement("div");
+
+    record.className = "record";
+
+    const info = document.createElement("span");
+
+    info.textContent =
+      item.city + " — " + item.date;
+
+    const temperature = document.createElement("strong");
+
+    temperature.textContent =
+      item.temperature + "°C";
+
+    record.append(info, temperature);
+
+    records.appendChild(record);
+
+  });
+
+}
+
+
+// =====================================
+// 7. DRAW CHART
+// =====================================
 
 function drawChart() {
 
-    const canvas =
-        document.getElementById("climateChart");
+  const canvas = document.getElementById("climateChart");
 
-    if (!canvas) return;
+  const labels = readings.map(
+    item => item.city
+  );
 
-    if (climateChart) {
+  const values = readings.map(
+    item => item.temperature
+  );
 
-        climateChart.destroy();
+  if (climateChart) {
+    climateChart.destroy();
+  }
 
-    }
+  climateChart = new Chart(canvas, {
 
-    climateChart = new Chart(canvas, {
+    type: "line",
 
-        type: "line",
+    data: {
 
-        data: {
+      labels: labels,
 
-            labels: experiments.map(item => item.date),
+      datasets: [{
 
-            datasets: [
+        label: "درجة الحرارة °C",
 
-                {
+        data: values,
 
-                    label: "درجة الحرارة التجريبية",
+        borderColor: "#91ed35",
 
-                    data: experiments.map(
-                        item => item.temperature
-                    ),
+        backgroundColor: "rgba(145,237,53,0.15)",
 
-                    borderColor: "#91f52c",
+        borderWidth: 3,
 
-                    backgroundColor: "rgba(145,245,44,.15)",
+        fill: true,
 
-                    borderWidth: 3,
+        tension: 0.4,
 
-                    tension: .3,
+        pointRadius: 5,
 
-                    fill: true
+        pointBackgroundColor: "#b4f36b"
 
-                }
+      }]
 
-            ]
+    },
 
-        },
+    options: {
 
-        options: {
+      responsive: true,
 
-            responsive: true,
+      maintainAspectRatio: false,
 
-            maintainAspectRatio: false,
+      plugins: {
 
-            plugins: {
+        legend: {
 
-                legend: {
+          labels: {
 
-                    labels: {
+            color: "#ffffff"
 
-                        color: "#ffffff",
-
-                        font: {
-
-                            family: "Cairo"
-
-                        }
-
-                    }
-
-                }
-
-            },
-
-            scales: {
-
-                x: {
-
-                    ticks: {
-
-                        color: "#b6c5b9"
-
-                    },
-
-                    grid: {
-
-                        color: "#28422e"
-
-                    }
-
-                },
-
-                y: {
-
-                    title: {
-
-                        display: true,
-
-                        text: "درجة الحرارة °C",
-
-                        color: "#91f52c"
-
-                    },
-
-                    ticks: {
-
-                        color: "#b6c5b9"
-
-                    },
-
-                    grid: {
-
-                        color: "#28422e"
-
-                    }
-
-                }
-
-            }
+          }
 
         }
 
-    });
+      },
+
+      scales: {
+
+        x: {
+
+          ticks: {
+            color: "#c0c9c1"
+          },
+
+          grid: {
+            color: "#26392a"
+          }
+
+        },
+
+        y: {
+
+          ticks: {
+            color: "#c0c9c1"
+          },
+
+          grid: {
+            color: "#26392a"
+          },
+
+          title: {
+
+            display: true,
+
+            text: "درجة الحرارة °C",
+
+            color: "#91ed35"
+
+          }
+
+        }
+
+      }
+
+    }
+
+  });
 
 }
 
 
-// =========================================
-// 12. INITIALIZE PLATFORM
-// =========================================
+// =====================================
+// 8. GROUP DATA BY CITY
+// =====================================
 
-displayExperiments();
+function getCityAverages() {
 
-updateAnalysis();
+  const groups = {};
+
+  readings.forEach(item => {
+
+    const key = item.city.trim().toLowerCase();
+
+    if (!groups[key]) {
+
+      groups[key] = {
+
+        name: item.city.trim(),
+
+        total: 0,
+
+        count: 0
+
+      };
+
+    }
+
+    groups[key].total += item.temperature;
+
+    groups[key].count++;
+
+  });
+
+  return Object.values(groups).map(group => ({
+
+    name: group.name,
+
+    average: group.total / group.count,
+
+    count: group.count
+
+  }));
+
+}
+
+
+// =====================================
+// 9. UPDATE CITY SELECT BOXES
+// =====================================
+
+function updateCityOptions() {
+
+  const first = document.getElementById("cityOne");
+
+  const second = document.getElementById("cityTwo");
+
+  const oldFirst = first.value;
+
+  const oldSecond = second.value;
+
+  [first, second].forEach(select => {
+
+    select.replaceChildren();
+
+    const option = document.createElement("option");
+
+    option.value = "";
+
+    option.textContent = "اختر المنطقة";
+
+    select.appendChild(option);
+
+  });
+
+  getCityAverages().forEach(city => {
+
+    [first, second].forEach(select => {
+
+      const option = document.createElement("option");
+
+      option.value = city.name;
+
+      option.textContent = city.name;
+
+      select.appendChild(option);
+
+    });
+
+  });
+
+  first.value = oldFirst;
+  second.value = oldSecond;
+
+}
+
+
+// =====================================
+// 10. COMPARE TWO CITIES
+// =====================================
+
+function compareCities() {
+
+  const firstName = document.getElementById("cityOne").value;
+
+  const secondName = document.getElementById("cityTwo").value;
+
+  const output = document.getElementById("comparisonResult");
+
+  output.replaceChildren();
+
+  if (!firstName || !secondName) {
+
+    output.textContent =
+      "اختاري منطقتين لإجراء المقارنة.";
+
+    return;
+
+  }
+
+  if (firstName === secondName) {
+
+    output.textContent =
+      "اختاري منطقتين مختلفتين.";
+
+    return;
+
+  }
+
+  const averages = getCityAverages();
+
+  const first = averages.find(
+    item => item.name === firstName
+  );
+
+  const second = averages.find(
+    item => item.name === secondName
+  );
+
+  if (!first || !second) return;
+
+  const difference = Math.abs(
+    first.average - second.average
+  );
+
+  const warmer =
+    first.average > second.average
+      ? first.name
+      : second.name;
+
+  const heading = document.createElement("h3");
+
+  heading.textContent = "نتيجة التحليل";
+
+  output.appendChild(heading);
+
+  [first, second].forEach(city => {
+
+    const card = document.createElement("div");
+
+    card.className = "compare-card";
+
+    card.textContent =
+      city.name +
+      " — متوسط الحرارة: " +
+      city.average.toFixed(1) +
+      "°C — عدد القراءات: " +
+      city.count;
+
+    output.appendChild(card);
+
+  });
+
+  const summary = document.createElement("p");
+
+  summary.innerHTML =
+    "الفرق بين المتوسطين: <strong>" +
+    difference.toFixed(1) +
+    "°C</strong><br>" +
+    "المنطقة ذات المتوسط الأعلى: <strong>" +
+    warmer +
+    "</strong>";
+
+  output.appendChild(summary);
+
+}
+
+
+// =====================================
+// 11. ENVIRONMENTAL ADVICE
+// =====================================
+
+function updateAdvice() {
+
+  const advice = document.getElementById("adviceText");
+
+  if (readings.length === 0) {
+
+    advice.textContent =
+      "سجلي قراءات تجريبية لعرض توصيات مبنية على نتائجك.";
+
+    return;
+
+  }
+
+  const latest = readings[readings.length - 1];
+
+  if (latest.temperature >= 35) {
+
+    advice.textContent =
+      "آخر قراءة في " + latest.city +
+      " بلغت " + latest.temperature +
+      "°C. يمكن دعم التكيف مع الحرارة من خلال زيادة الظل " +
+      "والمساحات الخضراء وترشيد الطاقة والمياه.";
+
+  } else if (latest.temperature >= 25) {
+
+    advice.textContent =
+      "آخر قراءة في " + latest.city +
+      " بلغت " + latest.temperature +
+      "°C. استمري في متابعة القراءات، " +
+      "مع الاهتمام بزراعة الأشجار وترشيد استهلاك الكهرباء.";
+
+  } else {
+
+    advice.textContent =
+      "آخر قراءة في " + latest.city +
+      " بلغت " + latest.temperature +
+      "°C. استمري في تسجيل البيانات ومقارنتها " +
+      "لفهم تغير درجات الحرارة.";
+
+  }
+
+}
+
+
+// =====================================
+// 12. CLEAR EXPERIMENTAL DATA
+// =====================================
+
+function clearReadings() {
+
+  if (readings.length === 0) {
+
+    document.getElementById("result").textContent =
+      "لا توجد بيانات لمسحها.";
+
+    return;
+
+  }
+
+  if (!confirm("هل تريدين مسح جميع القراءات التجريبية؟")) {
+    return;
+  }
+
+  readings = [];
+
+  saveReadings();
+
+  document.getElementById("result").textContent =
+    "تم مسح القراءات بنجاح.";
+
+  document.getElementById("comparisonResult").replaceChildren();
+
+  updateDashboard();
+
+}
+
+
+// =====================================
+// 13. UPDATE ALL DASHBOARD ELEMENTS
+// =====================================
+
+function updateDashboard() {
+
+  calculateStatistics();
+
+  showReadings();
+
+  drawChart();
+
+  updateCityOptions();
+
+  updateAdvice();
+
+}
+
+
+// =====================================
+// 14. CONNECT BUTTONS
+// =====================================
+
+document.getElementById("weatherSearch")
+  .addEventListener("click", getWeather);
+
+document.getElementById("weatherCity")
+  .addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+      getWeather();
+    }
+
+  });
+
+document.getElementById("addReading")
+  .addEventListener("click", addReading);
+
+document.getElementById("compareButton")
+  .addEventListener("click", compareCities);
+
+document.getElementById("clearReadings")
+  .addEventListener("click", clearReadings);
+
+
+// =====================================
+// 15. START
+// =====================================
+
+updateDashboard();
