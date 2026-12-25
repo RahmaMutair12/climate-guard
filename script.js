@@ -1132,3 +1132,31 @@ if (document.readyState === "loading") {
   startManakh();
 
 }
+/* =====================================
+   MANAKH - ACTIVE NAVIGATION
+   تغيير الزر النشط عند الضغط عليه
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navLinks = document.querySelectorAll(".header .navbar a");
+
+    navLinks.forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            // إزالة التحديد من كل الروابط
+            navLinks.forEach(function (item) {
+                item.classList.remove("active");
+                item.removeAttribute("aria-current");
+            });
+
+            // تحديد الرابط الذي تم الضغط عليه
+            this.classList.add("active");
+            this.setAttribute("aria-current", "page");
+
+        });
+
+    });
+
+});
