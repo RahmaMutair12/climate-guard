@@ -1243,3 +1243,129 @@ select:focus-visible {
     background: var(--green);
     color: #061006;
 }
+
+/* =====================================
+   FINAL NAVIGATION & HERO IMPROVEMENTS
+===================================== */
+
+/* شريط الأقسام */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+}
+
+.navbar a {
+    scroll-snap-align: center;
+    transition: color .25s ease, text-shadow .25s ease;
+}
+
+/* القسم المختار فقط */
+.navbar a.active {
+    color: #a5ff58 !important;
+    text-shadow: 0 0 12px rgba(165,255,88,.6);
+}
+
+.navbar a.active::after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: 3px;
+    left: 15%;
+    width: 70%;
+    height: 4px;
+    background: #a5ff58;
+    border-radius: 20px;
+    box-shadow: 0 0 12px #8cff32;
+}
+
+/* انتقال ناعم للأقسام */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 145px;
+}
+
+.section,
+.hero {
+    scroll-margin-top: 145px;
+}
+
+/* أزرار الرئيسية */
+.hero-buttons {
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.hero-buttons .main-button,
+.hero-buttons .outline-button {
+    width: 100%;
+    max-width: 620px;
+    min-height: 76px;
+    border-radius: 35px;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.hero-buttons .main-button {
+    background: linear-gradient(110deg, #b5ff65, #68df16);
+    color: #061006;
+    box-shadow: 0 0 25px rgba(110,255,20,.24);
+}
+
+.hero-buttons .outline-button {
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(165,255,88,.35);
+}
+
+/* تأثير الوصول للقسم */
+.section {
+    animation: sectionAppear .6s ease;
+}
+
+@keyframes sectionAppear {
+    from {
+        opacity: .75;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* الموبايل */
+@media (max-width: 700px) {
+    .header {
+        padding: 10px 5px 14px;
+    }
+
+    .navbar {
+        justify-content: flex-start;
+        padding: 5px 8px;
+        gap: 0;
+    }
+
+    .navbar a {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .hero-buttons .main-button,
+    .hero-buttons .outline-button {
+        min-height: 75px;
+        font-size: 19px;
+        border-radius: 35px;
+    }
+
+    .hero {
+        padding-top: 55px;
+    }
+}
