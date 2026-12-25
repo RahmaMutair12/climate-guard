@@ -51,35 +51,41 @@ button {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(5,13,9,.97);
-    border-bottom: 1px solid var(--border);
+    width: 100%;
     padding: 12px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
     flex-wrap: wrap;
+    background: rgba(5,13,9,.97);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
 }
 
 .logo {
     color: var(--green);
     font-size: 24px;
     font-weight: 900;
+    white-space: nowrap;
 }
 
 .navbar {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     flex-wrap: wrap;
 }
 
 .navbar a {
+    color: #e5eee3;
     font-size: 13px;
     font-weight: 700;
     padding: 7px 12px;
     border-radius: 30px;
     white-space: nowrap;
+    transition: .3s;
 }
 
 .navbar a:hover {
@@ -125,9 +131,10 @@ button {
 }
 
 .hero-content h2 {
+    color: #e5f3df;
     font-size: clamp(24px,4vw,36px);
-    direction: ltr;
     margin-bottom: 18px;
+    direction: ltr;
 }
 
 .hero-content > p {
@@ -137,27 +144,28 @@ button {
     font-size: 17px;
 }
 
-/* الأزرار - حجم صغير */
+/* HERO BUTTONS */
 
 .hero-buttons {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    margin: 25px auto;
+    gap: 13px;
     width: 100%;
+    margin: 25px auto;
 }
 
 .hero-buttons a {
     display: flex;
-    justify-content: center;
     align-items: center;
-    width: 190px;
-    max-width: 75%;
-    min-height: 43px;
-    padding: 7px 12px;
-    border-radius: 30px;
-    font-size: 14px;
+    justify-content: center;
+    width: 275px;
+    max-width: 85%;
+    height: 58px;
+    min-height: 58px;
+    padding: 8px 15px;
+    border-radius: 35px;
+    font-size: 17px;
     font-weight: 800;
     text-align: center;
     transition: .3s;
@@ -171,6 +179,7 @@ button {
     border-radius: 30px;
     font-size: 14px;
     font-weight: 800;
+    transition: .3s;
 }
 
 .outline-button {
@@ -185,9 +194,12 @@ button {
     box-shadow: 0 5px 15px rgba(140,255,50,.15);
 }
 
+/* HERO STATS */
+
 .hero-stats {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 30px;
     flex-wrap: wrap;
     margin-top: 30px;
@@ -197,10 +209,11 @@ button {
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 3px;
 }
 
 .hero-stats span {
-    font-size: 25px;
+    font-size: 27px;
 }
 
 .hero-stats strong {
@@ -213,44 +226,53 @@ button {
     font-size: 12px;
 }
 
-/* HERO IMAGE */
+/* HERO IMAGE AND CAPTION */
 
 .hero-art {
     position: relative;
     width: 100%;
     max-width: 520px;
     margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
 }
 
 .hero-art img {
+    display: block;
     width: 100%;
     height: 380px;
     object-fit: cover;
-    border-radius: 22px;
+    border-radius: 20px 20px 0 0;
     border: 1px solid var(--border);
 }
 
 .image-caption {
-    position: absolute;
-    bottom: 15px;
-    right: 15px;
-    left: 15px;
-    padding: 12px;
-    border-radius: 14px;
-    background: rgba(3,15,8,.88);
+    position: static !important;
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    background: #10271a !important;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 20px 20px;
+    text-align: center;
+    backdrop-filter: none !important;
 }
 
 .image-caption h3 {
     color: var(--green);
-    font-size: 17px;
+    font-size: 18px;
+    margin-bottom: 3px;
 }
 
 .image-caption p {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
-/* SECTIONS */
+/* GENERAL SECTIONS */
 
 .section {
     padding: 75px 7%;
@@ -274,6 +296,7 @@ button {
 }
 
 .section-heading h2 {
+    color: white;
     font-size: clamp(24px,4vw,36px);
     margin: 8px 0;
 }
@@ -296,9 +319,11 @@ button {
     background: linear-gradient(145deg,#0d2115,#09170f);
     border: 1px solid var(--border);
     border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
 }
 
 .panel h3 {
+    color: #e9f6e4;
     font-size: 19px;
     margin-bottom: 18px;
 }
@@ -315,7 +340,7 @@ button {
     flex-wrap: wrap;
 }
 
-/* INPUTS */
+/* INPUTS AND FORMS */
 
 .search-row {
     display: flex;
@@ -337,6 +362,7 @@ input, select {
 
 input:focus, select:focus {
     border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(140,255,50,.08);
 }
 
 input::placeholder {
@@ -345,6 +371,7 @@ input::placeholder {
 
 select option {
     background: #09170f;
+    color: white;
 }
 
 label {
@@ -381,6 +408,7 @@ label {
 
 .weather-title {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
@@ -440,7 +468,7 @@ label {
     margin-top: 18px;
 }
 
-/* LAB */
+/* LAB AND STATISTICS */
 
 .stats-grid {
     display: grid;
@@ -597,6 +625,7 @@ footer p {
 
     .hero {
         grid-template-columns: 1fr;
+        padding: 55px 6%;
     }
 
     .hero-art {
@@ -623,13 +652,18 @@ footer p {
         padding: 10px 12px;
     }
 
+    .logo {
+        font-size: 23px;
+    }
+
     .navbar {
         flex-wrap: nowrap;
         justify-content: flex-start;
         overflow-x: auto;
         width: 100%;
-        scrollbar-width: none;
         padding-bottom: 7px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
     }
 
     .navbar::-webkit-scrollbar {
@@ -659,27 +693,53 @@ footer p {
         font-size: 14px;
     }
 
-    /* الزراران الصغيران جدًا */
+    /* الزراران بالحجم المتوسط */
     .hero-buttons {
-        gap: 10px;
-        margin: 22px auto;
+        gap: 12px;
+        margin: 23px auto;
     }
 
     .hero-buttons a {
-        width: 175px;
-        max-width: 70%;
-        min-height: 40px;
-        padding: 5px 10px;
-        font-size: 13px;
-        border-radius: 25px;
+        width: 245px;
+        max-width: 82%;
+        min-height: 54px;
+        height: 54px;
+        padding: 7px 12px;
+        font-size: 16px;
     }
 
     .hero-stats {
         gap: 20px;
     }
 
+    /* الصورة والكلام أسفلها */
+    .hero-art {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
     .hero-art img {
-        height: 240px;
+        width: 100%;
+        height: 250px;
+        border-radius: 18px 18px 0 0;
+    }
+
+    .image-caption {
+        position: static !important;
+        width: 100%;
+        padding: 12px 10px;
+        border-radius: 0 0 18px 18px;
+        background: #10271a !important;
+        text-align: center;
+    }
+
+    .image-caption h3 {
+        font-size: 16px;
+    }
+
+    .image-caption p {
+        font-size: 12px;
     }
 
     .section {
@@ -747,53 +807,18 @@ footer p {
         font-size: 11px;
         padding: 6px 10px;
     }
+
+    footer {
+        padding: 30px 15px;
+    }
 }
 
 @media (max-width:360px) {
     .hero-buttons a {
-        width: 160px;
-        max-width: 68%;
-        min-height: 38px;
-        font-size: 12px;
+        width: 220px;
+        max-width: 85%;
+        min-height: 50px;
+        height: 50px;
+        font-size: 15px;
     }
-}
-
-/* وضع الكلام أسفل الصورة */
-.hero-art {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 0 !important;
-}
-
-.hero-art img {
-    display: block;
-    width: 100%;
-    border-radius: 20px 20px 0 0 !important;
-}
-
-.image-caption {
-    position: static !important;
-    width: 100%;
-    background: #10271a !important;
-    border: 1px solid rgba(140,255,50,.2);
-    border-radius: 0 0 18px 18px !important;
-    padding: 12px 15px !important;
-    text-align: center;
-    backdrop-filter: none !important;
-}
-
-/* حجم الزرارين */
-.hero-buttons {
-    gap: 13px !important;
-    margin: 25px auto !important;
-}
-
-.hero-buttons a {
-    width: 275px !important;
-    max-width: 85% !important;
-    min-height: 58px !important;
-    height: 58px !important;
-    padding: 8px 15px !important;
-    font-size: 17px !important;
-    border-radius: 35px !important;
 }
