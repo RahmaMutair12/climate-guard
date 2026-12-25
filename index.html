@@ -532,6 +532,50 @@
 <!-- JAVASCRIPT -->
 
 <script src="./script.js?v=3"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const links = document.querySelectorAll(".navbar a");
+    const sections = document.querySelectorAll("main section[id]");
+
+    function activate(id) {
+        links.forEach(link => {
+            const active = link.getAttribute("href") === "#" + id;
+
+            link.classList.toggle("active", active);
+
+            if (active) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    }
+
+    links.forEach(link => {
+        link.addEventListener("click", function () {
+            activate(this.getAttribute("href").replace("#", ""));
+        });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+        const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length) {
+            activate(visible[0].target.id);
+        }
+    }, {
+        rootMargin: "-20% 0px -60% 0px",
+        threshold: [0, 0.2, 0.5]
+    });
+
+    sections.forEach(section => observer.observe(section));
+
+    activate("home");
+});
+    </script>
 
 </body>
 </html>
