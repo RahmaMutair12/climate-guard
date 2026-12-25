@@ -1133,3 +1133,95 @@ select:focus-visible {
     background: var(--green);
     color: #061006;
 }
+/* =====================================
+   FIX - FULL WIDTH RESPONSIVE LAYOUT
+===================================== */
+
+html,
+body {
+    width: 100% !important;
+    min-width: 320px;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+}
+
+body,
+main {
+    display: block;
+    width: 100% !important;
+}
+
+main > section {
+    width: 100% !important;
+}
+
+.hero {
+    width: 100% !important;
+    display: block !important;
+}
+
+.hero-content {
+    display: block !important;
+    width: 100% !important;
+    max-width: 950px !important;
+    margin: 0 auto !important;
+}
+
+.hero-art {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1150px !important;
+    margin: 40px auto !important;
+}
+
+.hero-art img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+}
+
+.section {
+    width: 100% !important;
+    max-width: 1350px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.section-heading,
+.panel {
+    width: 100% !important;
+}
+
+.weather-grid,
+.stats-grid,
+.forecast-grid,
+.cards {
+    width: 100% !important;
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 55px 5% 40px !important;
+    }
+
+    .hero-content {
+        width: 100% !important;
+    }
+
+    .hero-art {
+        width: 100% !important;
+        padding: 6px !important;
+    }
+
+    .section {
+        width: 100% !important;
+        padding: 55px 5% !important;
+    }
+
+    .panel {
+        width: 100% !important;
+    }
+}
+
