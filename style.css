@@ -1,8 +1,4 @@
 
-/* =========================
-   CLIMATE GUARD - MAIN STYLE
-========================= */
-
 :root {
     --bg: #050d09;
     --bg-light: #09170f;
@@ -55,9 +51,7 @@ button {
     display: none !important;
 }
 
-/* =========================
-   HEADER & NAVIGATION
-========================= */
+/* HEADER */
 
 .header {
     width: 100%;
@@ -104,9 +98,7 @@ button {
     color: var(--green);
 }
 
-/* =========================
-   HERO SECTION
-========================= */
+/* HERO */
 
 .hero {
     min-height: 650px;
@@ -163,24 +155,42 @@ button {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 24px;
     width: 100%;
-    margin: 35px auto;
+    margin: 38px auto;
 }
 
 .hero-buttons a {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 90%;
-    max-width: 420px;
-    min-height: 68px;
-    padding: 12px 20px;
-    border-radius: 50px;
-    font-size: 20px;
+    width: 80%;
+    max-width: 560px;
+    min-height: 90px;
+    padding: 15px 22px;
+    border-radius: 48px;
+    font-size: 23px;
     font-weight: 800;
     text-align: center;
+    box-sizing: border-box;
     transition: 0.3s;
+}
+
+.hero-buttons .main-button {
+    background: linear-gradient(100deg, #a5ff55, #50df00);
+    color: #071b05;
+    border: none;
+}
+
+.hero-buttons .outline-button {
+    background: rgba(10, 35, 15, 0.5);
+    color: #8cff00;
+    border: 2px solid #416b2c;
+}
+
+.hero-buttons a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(140, 255, 50, 0.13);
 }
 
 .main-button {
@@ -199,26 +209,10 @@ button {
     box-shadow: 0 8px 25px rgba(140, 255, 50, 0.2);
 }
 
-.hero-buttons .main-button {
-    background: linear-gradient(100deg, #a5ff55, #50df00);
-    color: #071b05;
-}
-
 .outline-button {
     background: rgba(10, 35, 15, 0.5);
     color: var(--green);
     border: 2px solid #416b2c;
-}
-
-.hero-buttons .outline-button {
-    background: rgba(10, 35, 15, 0.5);
-    color: #8cff00;
-    border: 2px solid #416b2c;
-}
-
-.hero-buttons a:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 22px rgba(140, 255, 50, 0.13);
 }
 
 .hero-stats {
@@ -289,9 +283,7 @@ button {
     font-size: 12px;
 }
 
-/* =========================
-   GENERAL SECTIONS
-========================= */
+/* GENERAL SECTIONS */
 
 .section {
     padding: 85px 8%;
@@ -329,9 +321,7 @@ button {
     font-size: 15px;
 }
 
-/* =========================
-   PANELS
-========================= */
+/* PANELS */
 
 .panel {
     width: 100%;
@@ -361,9 +351,7 @@ button {
     flex-wrap: wrap;
 }
 
-/* =========================
-   INPUTS & FORMS
-========================= */
+/* INPUTS */
 
 .search-row {
     display: flex;
@@ -434,9 +422,7 @@ label {
     text-decoration: underline;
 }
 
-/* =========================
-   WEATHER
-========================= */
+/* WEATHER */
 
 .weather-title {
     display: flex;
@@ -500,9 +486,7 @@ label {
     margin-top: 20px;
 }
 
-/* =========================
-   LAB & STATISTICS
-========================= */
+/* LAB & STATISTICS */
 
 .stats-grid {
     display: grid;
@@ -556,9 +540,7 @@ label {
     background: rgba(255, 80, 80, 0.2);
 }
 
-/* =========================
-   ANALYSIS
-========================= */
+/* ANALYSIS */
 
 .comparison-result {
     margin-top: 25px;
@@ -569,9 +551,7 @@ label {
     border-right: 4px solid var(--green);
 }
 
-/* =========================
-   SOLUTIONS CARDS
-========================= */
+/* SOLUTIONS */
 
 .cards {
     display: grid;
@@ -610,9 +590,7 @@ label {
     font-size: 14px;
 }
 
-/* =========================
-   ABOUT
-========================= */
+/* ABOUT */
 
 .about .panel {
     max-width: 950px;
@@ -637,9 +615,7 @@ label {
     font-size: 13px;
 }
 
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 footer {
     padding: 40px 20px;
@@ -660,12 +636,9 @@ footer p {
     margin: 5px 0;
 }
 
-/* =========================
-   RESPONSIVE - TABLETS
-========================= */
+/* TABLETS */
 
 @media (max-width: 900px) {
-
     .header {
         flex-direction: column;
         padding: 12px 4%;
@@ -710,12 +683,9 @@ footer p {
     }
 }
 
-/* =========================
-   RESPONSIVE - MOBILE
-========================= */
+/* MOBILE */
 
 @media (max-width: 600px) {
-
     html {
         scroll-padding-top: 125px;
     }
@@ -772,17 +742,17 @@ footer p {
     }
 
     .hero-buttons {
-        gap: 16px;
-        margin: 28px auto;
+        gap: 20px;
+        margin: 32px auto;
     }
 
     .hero-buttons a {
-        width: 90%;
-        max-width: 320px;
-        min-height: 58px;
-        padding: 10px 15px;
-        font-size: 17px;
-        border-radius: 50px;
+        width: 80%;
+        max-width: 560px;
+        min-height: 90px;
+        padding: 14px 12px;
+        font-size: 21px;
+        border-radius: 48px;
     }
 
     .hero-stats {
@@ -895,17 +865,14 @@ footer p {
     }
 }
 
-/* =========================
-   SMALL MOBILE
-========================= */
+/* SMALL MOBILE */
 
 @media (max-width: 360px) {
-
     .hero-buttons a {
-        width: 95%;
-        max-width: 290px;
-        font-size: 16px;
-        min-height: 55px;
+        width: 86%;
+        max-width: 560px;
+        min-height: 82px;
+        font-size: 19px;
     }
 
     .hero-content h1 {
@@ -916,29 +883,4 @@ footer p {
     .stats-grid {
         gap: 7px;
     }
-
-}
-.hero-buttons {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 26px !important;
-    width: 100% !important;
-    margin: 45px auto !important;
-}
-
-.hero-buttons a {
-    width: 80% !important;
-    max-width: 320px !important;
-    min-height: 98px !important;
-    box-sizing: border-box !important;
-    padding: 18px 15px !important;
-    border-radius: 40px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    font-size: 24px !important;
-    font-weight: bold !important;
-    text-align: center !important;
-    text-decoration: none !important;
 }
