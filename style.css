@@ -298,3 +298,249 @@
         font-size: 28px;
     }
 }
+
+/* ==========================================
+   MANAKH - DESIGN 3
+   NEON GLASS NAVIGATION
+========================================== */
+
+.header {
+    position: sticky !important;
+    top: 0;
+    z-index: 1000;
+
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 12px 3% 20px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+
+    background:
+        radial-gradient(ellipse at 50% 100%,
+            rgba(75,255,0,.17), transparent 65%),
+        linear-gradient(180deg,
+            rgba(0,15,4,.98),
+            rgba(0,22,7,.96)) !important;
+
+    border-bottom: 1px solid rgba(120,255,35,.4) !important;
+
+    box-shadow:
+        0 5px 30px rgba(0,0,0,.5),
+        0 5px 25px rgba(80,255,0,.12) !important;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* إضاءة أعلى التصميم */
+.header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #74ff00,
+        #d4ff8b,
+        #74ff00,
+        transparent
+    );
+
+    box-shadow: 0 0 18px #75ff00;
+}
+
+/* الشعار */
+.header .logo {
+    display: block !important;
+    margin: 0 auto 5px !important;
+
+    color: #8cff00 !important;
+    font-size: clamp(32px, 4vw, 48px) !important;
+    font-weight: 900 !important;
+    text-align: center !important;
+    text-shadow:
+        0 0 10px #69ff00,
+        0 0 25px rgba(100,255,0,.55);
+}
+
+/* الشريط الزجاجي */
+.header .navbar {
+    position: relative;
+    width: 100% !important;
+    max-width: 1500px;
+    min-height: 88px;
+
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+
+    gap: 0 !important;
+    padding: 7px 10px !important;
+
+    border: 2px solid #6dff19 !important;
+    border-radius: 55px !important;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(8,60,14,.94),
+            rgba(0,25,7,.97)
+        ) !important;
+
+    box-shadow:
+        0 0 8px #65ff00,
+        0 0 20px rgba(90,255,0,.75),
+        0 0 45px rgba(70,255,0,.3),
+        inset 0 0 20px rgba(100,255,0,.13) !important;
+
+    overflow: hidden !important;
+}
+
+/* لمعة الشريط */
+.header .navbar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 5%;
+    width: 90%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d5ffb0,
+        transparent
+    );
+
+    box-shadow: 0 0 12px #aaff00;
+}
+
+/* الروابط */
+.header .navbar a {
+    position: relative;
+    z-index: 2;
+
+    flex: 1 1 0;
+    min-width: 0;
+
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    padding: 15px 8px !important;
+
+    color: #f5fff0 !important;
+    font-size: clamp(13px, 1.5vw, 19px) !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+
+    border-radius: 40px !important;
+    transition: .3s ease;
+}
+
+/* الفواصل */
+.header .navbar a:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 22%;
+    width: 1px;
+    height: 56%;
+
+    background: rgba(170,255,120,.85);
+    box-shadow: 0 0 5px #70ff00;
+}
+
+/* الرئيسية المضيئة */
+.header .navbar a[href="#home"] {
+    color: #aaff18 !important;
+
+    background: linear-gradient(
+        135deg,
+        rgba(100,255,0,.23),
+        rgba(40,150,0,.12)
+    ) !important;
+
+    border: 1px solid #a3ff31 !important;
+
+    box-shadow:
+        0 0 8px #80ff00,
+        0 0 20px rgba(100,255,0,.75),
+        inset 0 0 12px rgba(100,255,0,.2) !important;
+
+    text-shadow: 0 0 10px #9aff00;
+}
+
+/* الخط الأخضر تحت الرئيسية */
+.header .navbar a[href="#home"]::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 22%;
+    width: 56%;
+    height: 4px;
+
+    background: #aaff00;
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 8px #aaff00,
+        0 0 18px #72ff00;
+}
+
+/* المرور على الروابط */
+.header .navbar a:hover {
+    color: #aaff00 !important;
+    background: rgba(100,255,0,.15);
+    text-shadow: 0 0 12px #aaff00;
+}
+
+/* الموبايل */
+@media(max-width:700px) {
+    .header {
+        padding: 10px 10px 15px !important;
+        gap: 10px !important;
+    }
+
+    .header .logo {
+        font-size: 32px !important;
+    }
+
+    .header .navbar {
+        min-height: 70px;
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 30px !important;
+    }
+
+    .header .navbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .header .navbar a {
+        flex: 0 0 auto;
+        min-width: max-content;
+        padding: 12px 15px !important;
+        font-size: 13px !important;
+    }
+}
+
+@media(max-width:380px) {
+    .header .navbar a {
+        padding: 10px 12px !important;
+        font-size: 12px !important;
+    }
+}
