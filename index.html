@@ -1,22 +1,19 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#050d09">
-
     <meta name="description" content="مناخك منصة ذكية لمتابعة التغيرات المناخية وتحليل بيانات الطقس ونشر الاستدامة.">
 
     <title>مناخك | Climate Guard</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./style.css?v=10">
+    <link rel="stylesheet" href="./style.css?v=11">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -28,19 +25,42 @@
     <a href="#home" class="logo">🌍 مناخك</a>
 
     <nav class="navbar">
-        <a href="#home">الرئيسية</a>
-        <a href="#live">الطقس الحقيقي</a>
-        <a href="#lab">المختبر</a>
-        <a href="#analysis">تحليل البيانات</a>
-        <a href="#solutions">الحلول</a>
-        <a href="#about">عن المشروع</a>
+
+        <a href="#home"
+           onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'}); return false;">
+           الرئيسية
+        </a>
+
+        <a href="#live"
+           onclick="document.getElementById('live').scrollIntoView({behavior:'smooth'}); return false;">
+           الطقس الحقيقي
+        </a>
+
+        <a href="#lab"
+           onclick="document.getElementById('lab').scrollIntoView({behavior:'smooth'}); return false;">
+           المختبر
+        </a>
+
+        <a href="#analysis"
+           onclick="document.getElementById('analysis').scrollIntoView({behavior:'smooth'}); return false;">
+           تحليل البيانات
+        </a>
+
+        <a href="#solutions"
+           onclick="document.getElementById('solutions').scrollIntoView({behavior:'smooth'}); return false;">
+           الحلول
+        </a>
+
+        <a href="#about"
+           onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">
+           عن المشروع
+        </a>
+
     </nav>
 
 </header>
 
 <main>
-
-<!-- HERO -->
 
 <section class="hero" id="home">
 
@@ -49,7 +69,6 @@
         <span class="tag">● التكنولوجيا من أجل كوكب أفضل</span>
 
         <h1>مناخك</h1>
-
         <h2>Climate Guard</h2>
 
         <p>
@@ -59,19 +78,18 @@
         </p>
 
         <div class="hero-buttons">
-
-            <a href="#live" class="main-button">
-                ابدأ الاستكشاف ←
+            <a href="#live" class="main-button"
+               onclick="document.getElementById('live').scrollIntoView({behavior:'smooth'}); return false;">
+               ابدأ الاستكشاف ←
             </a>
 
-            <a href="#about" class="outline-button">
-                اكتشف المشروع
+            <a href="#about" class="outline-button"
+               onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'}); return false;">
+               اكتشف المشروع
             </a>
-
         </div>
 
         <div class="hero-stats">
-
             <div>
                 <span>🌍</span>
                 <strong>كوكبنا</strong>
@@ -89,40 +107,29 @@
                 <strong>الاستدامة</strong>
                 <small>حياة أفضل</small>
             </div>
-
         </div>
 
     </div>
 
-    <!-- HERO IMAGE - FIXED IMAGE PATH -->
-<div class="hero-art">
-    <img
-        src="./hero-climate.jpg"
-        alt="كوكب الأرض والتغير المناخي"
-        onerror="this.style.display='none'; console.log('Image not found:', this.src);"
-    >
-    <div class="image-caption">
-        <h3>🌍 معًا لحماية كوكبنا</h3>
-        <p>Climate Awareness & Sustainability</p>
+    <div class="hero-art">
+        <img src="./hero-climate.jpg"
+             alt="كوكب الأرض والتغير المناخي"
+             onerror="this.style.display='none';">
+
+        <div class="image-caption">
+            <h3>🌍 معًا لحماية كوكبنا</h3>
+            <p>Climate Awareness & Sustainability</p>
+        </div>
     </div>
-</div>
+
 </section>
-
-
-<!-- LIVE WEATHER -->
 
 <section class="section live-section" id="live">
 
     <div class="section-heading">
-
         <span>LIVE CLIMATE DATA</span>
-
         <h2>بيانات الطقس <strong>الحقيقية</strong></h2>
-
-        <p>
-            ابحث عن منطقة واعرض بيانات الطقس المتاحة لها.
-        </p>
-
+        <p>ابحث عن منطقة واعرض بيانات الطقس المتاحة لها.</p>
     </div>
 
     <div class="panel">
@@ -130,17 +137,12 @@
         <h3>🌍 البحث عن منطقة</h3>
 
         <div class="search-row">
-
-            <input
-                type="text"
-                id="weatherCity"
-                placeholder="اكتب اسم المدينة مثل دمنهور أو القاهرة"
-            >
+            <input type="text" id="weatherCity"
+                   placeholder="اكتب اسم المدينة مثل دمنهور أو القاهرة">
 
             <button class="main-button" id="weatherSearch">
                 ابحث الآن
             </button>
-
         </div>
 
         <p id="weatherStatus" class="status">
@@ -150,11 +152,8 @@
         <div id="weatherResult" class="hidden">
 
             <div class="weather-title">
-
                 <h3 id="weatherLocation">المنطقة</h3>
-
                 <span id="weatherTime"></span>
-
             </div>
 
             <div class="weather-grid">
@@ -198,38 +197,21 @@
         </div>
 
         <p class="source-note">
-
             مصدر البيانات:
-
-            <a href="https://open-meteo.com/"
-               target="_blank"
-               rel="noopener">
-                Open-Meteo
-            </a>
-
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
             — بيانات الطقس تعتمد على نماذج الأرصاد الجوية.
-
         </p>
 
     </div>
 
 </section>
 
-
-<!-- EXPERIMENTAL LAB -->
-
 <section class="section lab-section" id="lab">
 
     <div class="section-heading">
-
         <span>EXPERIMENTAL LAB</span>
-
         <h2>المختبر <strong>التجريبي</strong></h2>
-
-        <p>
-            سجل قراءاتك بنفسك وراقب الاختلافات بين المناطق.
-        </p>
-
+        <p>سجل قراءاتك بنفسك وراقب الاختلافات بين المناطق.</p>
     </div>
 
     <div class="panel">
@@ -240,23 +222,12 @@
 
             <div>
                 <label for="city">اسم المنطقة</label>
-
-                <input
-                    id="city"
-                    type="text"
-                    placeholder="مثال: دمنهور"
-                >
+                <input id="city" type="text" placeholder="مثال: دمنهور">
             </div>
 
             <div>
                 <label for="temperature">درجة الحرارة °C</label>
-
-                <input
-                    id="temperature"
-                    type="number"
-                    step="0.1"
-                    placeholder="مثال: 28"
-                >
+                <input id="temperature" type="number" step="0.1" placeholder="مثال: 28">
             </div>
 
         </div>
@@ -268,9 +239,6 @@
         <p id="result" class="status"></p>
 
     </div>
-
-
-    <!-- STATISTICS -->
 
     <div class="stats-grid">
 
@@ -300,9 +268,6 @@
 
     </div>
 
-
-    <!-- CHART -->
-
     <div class="panel">
 
         <h3>📈 الرسم البياني للقراءات التجريبية</h3>
@@ -317,44 +282,27 @@
 
     </div>
 
-
-    <!-- RECORDS -->
-
     <div class="panel">
 
         <div class="panel-heading">
-
             <h3>📋 سجل القراءات</h3>
-
             <button class="danger-button" id="clearReadings">
                 مسح البيانات
             </button>
-
         </div>
 
-        <div id="records">
-            لا توجد قراءات حتى الآن.
-        </div>
+        <div id="records">لا توجد قراءات حتى الآن.</div>
 
     </div>
 
 </section>
 
-
-<!-- COMPARISON -->
-
 <section class="section analysis-section" id="analysis">
 
     <div class="section-heading">
-
         <span>DATA ANALYSIS</span>
-
         <h2>تحليل و<strong>مقارنة البيانات</strong></h2>
-
-        <p>
-            قارن متوسط درجات الحرارة بين منطقتين.
-        </p>
-
+        <p>قارن متوسط درجات الحرارة بين منطقتين.</p>
     </div>
 
     <div class="panel">
@@ -364,23 +312,17 @@
         <div class="form-grid">
 
             <div>
-
                 <label for="cityOne">المنطقة الأولى</label>
-
                 <select id="cityOne">
                     <option value="">اختر المنطقة</option>
                 </select>
-
             </div>
 
             <div>
-
                 <label for="cityTwo">المنطقة الثانية</label>
-
                 <select id="cityTwo">
                     <option value="">اختر المنطقة</option>
                 </select>
-
             </div>
 
         </div>
@@ -392,7 +334,6 @@
         <div id="comparisonResult" class="comparison-result"></div>
 
     </div>
-
 
     <div class="panel advice-panel">
 
@@ -411,74 +352,42 @@
 
 </section>
 
-
-<!-- SOLUTIONS -->
-
 <section class="section solutions" id="solutions">
 
     <div class="section-heading">
-
         <span>GREEN FUTURE</span>
-
         <h2>حلول بيئية <strong>مستدامة</strong></h2>
-
     </div>
 
     <div class="cards">
 
         <article class="card">
-
             <div class="card-icon">🌳</div>
-
             <h3>زراعة الأشجار</h3>
-
-            <p>
-                زيادة المساحات الخضراء والمحافظة عليها.
-            </p>
-
+            <p>زيادة المساحات الخضراء والمحافظة عليها.</p>
         </article>
 
-
         <article class="card">
-
             <div class="card-icon">☀️</div>
-
             <h3>الطاقة المتجددة</h3>
-
-            <p>
-                الاعتماد على مصادر الطاقة النظيفة.
-            </p>
-
+            <p>الاعتماد على مصادر الطاقة النظيفة.</p>
         </article>
 
-
         <article class="card">
-
             <div class="card-icon">💧</div>
-
             <h3>ترشيد المياه</h3>
-
-            <p>
-                تقليل استهلاك المياه والحفاظ عليها.
-            </p>
-
+            <p>تقليل استهلاك المياه والحفاظ عليها.</p>
         </article>
 
     </div>
 
 </section>
 
-
-<!-- ABOUT -->
-
 <section class="section about" id="about">
 
     <div class="section-heading">
-
         <span>ABOUT THE PROJECT</span>
-
         <h2>عن مشروع <strong>مناخك</strong></h2>
-
     </div>
 
     <div class="panel">
@@ -486,7 +395,6 @@
         <p>
             مناخك منصة تعليمية تكنولوجية تهدف إلى نشر الوعي
             بالتغيرات المناخية باستخدام البيانات والتحليل.
-
             تجمع المنصة بين بيانات الطقس من مصادر خارجية
             والقراءات التجريبية التي يسجلها المستخدم،
             بهدف دراسة الاختلافات ومساعدة الطلاب على فهم
@@ -494,15 +402,10 @@
         </p>
 
         <div class="project-points">
-
             <span>🌍 التوعية المناخية</span>
-
             <span>📊 تحليل البيانات</span>
-
             <span>🧪 التجارب العلمية</span>
-
             <span>🌱 الاستدامة</span>
-
         </div>
 
     </div>
@@ -511,71 +414,13 @@
 
 </main>
 
-
-<!-- FOOTER -->
-
 <footer>
-
     <h3>🌍 مناخك | Climate Guard</h3>
-
-    <p>
-        التكنولوجيا من أجل مستقبل أفضل لكوكبنا
-    </p>
-
-    <p>
-        Weather data by Open-Meteo.com
-    </p>
-
+    <p>التكنولوجيا من أجل مستقبل أفضل لكوكبنا</p>
+    <p>Weather data by Open-Meteo.com</p>
 </footer>
 
-
-<!-- JAVASCRIPT -->
-
-<script src="./script.js?v=5"></script>
-    <script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const links = document.querySelectorAll(".navbar a");
-    const sections = document.querySelectorAll("main section[id]");
-
-    function activate(id) {
-        links.forEach(link => {
-            const active = link.getAttribute("href") === "#" + id;
-
-            link.classList.toggle("active", active);
-
-            if (active) {
-                link.setAttribute("aria-current", "page");
-            } else {
-                link.removeAttribute("aria-current");
-            }
-        });
-    }
-
-    links.forEach(link => {
-        link.addEventListener("click", function () {
-            activate(this.getAttribute("href").replace("#", ""));
-        });
-    });
-
-    const observer = new IntersectionObserver(entries => {
-        const visible = entries
-            .filter(entry => entry.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length) {
-            activate(visible[0].target.id);
-        }
-    }, {
-        rootMargin: "-20% 0px -60% 0px",
-        threshold: [0, 0.2, 0.5]
-    });
-
-    sections.forEach(section => observer.observe(section));
-
-    activate("home");
-});
-    </script>
+<script src="./script.js?v=4"></script>
 
 </body>
 </html>
