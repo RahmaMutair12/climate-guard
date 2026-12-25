@@ -1,4 +1,3 @@
-
 /* ==========================================
    MANAKH - CLIMATE GUARD
    COMPLETE JAVASCRIPT
@@ -8,9 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* =====================================
        1. NAVIGATION - ACTIVE SECTION
+       تحديد القسم النشط أثناء التمرير
     ===================================== */
 
     const navLinks = [...document.querySelectorAll(".navbar a")];
+    const header = document.querySelector(".header");
 
     const sections = navLinks
         .map(link => document.querySelector(link.getAttribute("href")))
@@ -28,34 +29,90 @@ document.addEventListener("DOMContentLoaded", () => {
                 link.removeAttribute("aria-current");
             }
         });
+
+        const activeLink = navLinks.find(
+            link => link.getAttribute("href") === `#${id}`
+        );
+
+        if (activeLink && window.innerWidth <= 700) {
+            activeLink.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest",
+                inline: "center"
+            });
+        }
+    }
+
+    function updateActiveSection() {
+        if (!sections.length) return;
+
+        const headerHeight = header
+            ? header.getBoundingClientRect().height
+            : 0;
+
+        const activationPoint = headerHeight + 80;
+
+        let currentSection = sections[0];
+
+        sections.forEach(section => {
+            const top = section.getBoundingClientRect().top;
+
+            if (top <= activationPoint) {
+                currentSection = section;
+            }
+        });
+
+        setActiveLink(currentSection.id);
     }
 
     navLinks.forEach(link => {
-        link.addEventListener("click", () => {
+        link.addEventListener("click", event => {
             const id = link.getAttribute("href").replace("#", "");
+            const target = document.getElementById(id);
+
+            if (!target) return;
+
+            event.preventDefault();
+
             setActiveLink(id);
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+            history.replaceState(null, "", `#${id}`);
         });
     });
 
-    const observer = new IntersectionObserver(entries => {
-        const visibleSections = entries
-            .filter(entry => entry.isIntersecting)
-            .sort((a, b) =>
-                b.intersectionRatio - a.intersectionRatio
-            );
+    let scrollScheduled = false;
 
-        if (visibleSections.length) {
-            setActiveLink(visibleSections[0].target.id);
-        }
-    }, {
-        root: null,
-        rootMargin: "-20% 0px -60% 0px",
-        threshold: [0, 0.15, 0.3, 0.5]
-    });
+    window.addEventListener("scroll", () => {
+        if (scrollScheduled) return;
 
-    sections.forEach(section => observer.observe(section));
+        scrollScheduled = true;
 
-    setActiveLink("home");
+        requestAnimationFrame(() => {
+            updateActiveSection();
+            scrollScheduled = false;
+        });
+    }, { passive: true });
+
+    window.addEventListener("resize", updateActiveSection);
+
+    window.addEventListener("load", updateActiveSection);
+
+    const initialSection = location.hash
+        ? location.hash.replace("#", "")
+        : "home";
+
+    if (sections.some(section => section.id === initialSection)) {
+        setActiveLink(initialSection);
+    } else {
+        setActiveLink("home");
+    }
+
+    setTimeout(updateActiveSection, 100);
 
 
     /* =====================================
@@ -67,11 +124,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const weatherStatus = document.getElementById("weatherStatus");
     const weatherResult = document.getElementById("weatherResult");
 
-    let weatherChartData = null;
-
     function showWeatherStatus(message, error = false) {
         weatherStatus.textContent = message;
-        weatherStatus.style.color = error ? "#ff7777" : "var(--green)";
+        weatherStatus.style.color = error
+            ? "#ff7777"
+            : "var(--green)";
     }
 
     async function getWeather() {
@@ -119,7 +176,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const data = await response.json();
-
             const current = data.current;
 
             document.getElementById("weatherLocation").textContent =
@@ -175,7 +231,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             weatherResult.classList.remove("hidden");
-
             showWeatherStatus("تم تحميل بيانات الطقس بنجاح.");
 
         } catch (error) {
@@ -220,7 +275,19 @@ document.addEventListener("DOMContentLoaded", () => {
             localStorage.getItem("manakhReadings") || "[]"
         );
 
-        if (!Array.isArray(readings)) readings = [];
+        if (!Array.isArray(readings)) {
+            readings = [];
+        }
+
+        readings = readings.filter(item =>
+            item &&
+            typeof item.city === "string" &&
+            Number.isFinite(Number(item.temperature))
+        );
+
+        readings.forEach(item => {
+            item.temperature = Number(item.temperature);
+        });
 
     } catch {
         readings = [];
@@ -229,10 +296,14 @@ document.addEventListener("DOMContentLoaded", () => {
     let climateChart = null;
 
     function saveReadings() {
-        localStorage.setItem(
-            "manakhReadings",
-            JSON.stringify(readings)
-        );
+        try {
+            localStorage.setItem(
+                "manakhReadings",
+                JSON.stringify(readings)
+            );
+        } catch (error) {
+            console.error("تعذر حفظ القراءات:", error);
+        }
     }
 
     function createChart() {
@@ -320,11 +391,9 @@ document.addEventListener("DOMContentLoaded", () => {
         totalReadings.textContent = count;
 
         if (count === 0) {
-
             averageTemp.textContent = "--";
             maxTemp.textContent = "--";
             minTemp.textContent = "--";
-
             return;
         }
 
@@ -334,9 +403,7 @@ document.addEventListener("DOMContentLoaded", () => {
             values.reduce((sum, value) => sum + value, 0) / count;
 
         averageTemp.textContent = average.toFixed(1) + "°";
-
         maxTemp.textContent = Math.max(...values).toFixed(1) + "°";
-
         minTemp.textContent = Math.min(...values).toFixed(1) + "°";
     }
 
@@ -380,7 +447,7 @@ document.addEventListener("DOMContentLoaded", () => {
             tempCell.textContent = item.temperature + "°";
 
             const dateCell = document.createElement("td");
-            dateCell.textContent = item.date;
+            dateCell.textContent = item.date || "--";
 
             const actionCell = document.createElement("td");
 
@@ -396,7 +463,6 @@ document.addEventListener("DOMContentLoaded", () => {
             actionCell.appendChild(deleteButton);
 
             tr.append(cityCell, tempCell, dateCell, actionCell);
-
             tbody.appendChild(tr);
         });
 
@@ -433,9 +499,10 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        if (temperatureInput.value.trim() === "" ||
-            !Number.isFinite(temperature)) {
-
+        if (
+            temperatureInput.value.trim() === "" ||
+            !Number.isFinite(temperature)
+        ) {
             resultMessage.textContent = "أدخلي درجة حرارة صحيحة.";
             return;
         }
