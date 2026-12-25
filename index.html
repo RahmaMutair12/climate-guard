@@ -5,19 +5,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050d09">
+
   <title>مناخك | Climate Guard</title>
+
+  <meta name="description" content="منصة مناخك لتحليل البيانات المناخية والتوعية بالتغير المناخي وتقديم حلول بيئية مستدامة.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header class="header">
-  <a href="#home" class="logo">🌍 مناخك</a>
+  <a href="#home" class="logo">
+    <span class="logo-icon">🌍</span>
+    <span>مناخك</span>
+  </a>
 
   <nav class="navbar">
     <a href="#home" class="active">الرئيسية</a>
+    <a href="#features">مميزات المنصة</a>
     <a href="#data">البيانات</a>
-    <a href="#features">تحليل البيانات</a>
+    <a href="#comparison">تحليل البيانات</a>
     <a href="#solutions">الحلول</a>
     <a href="#about">عن المشروع</a>
   </nav>
@@ -25,173 +38,404 @@
 
 <main>
 
-  <section class="hero" id="home">
+<!-- HERO SECTION -->
+<section class="hero" id="home">
 
-    <div class="hero-content">
-      <span class="tag">التكنولوجيا من أجل كوكب أفضل</span>
+  <div class="hero-content">
 
-      <h1>مناخك</h1>
-      <h2>Climate Guard</h2>
+    <div class="tag">
+      <span class="tag-dot"></span>
+      التكنولوجيا من أجل كوكب أفضل
+    </div>
 
-      <p>
-        اكتشف التغيرات المناخية، وتابع البيانات،
-        وتعرّف على حلول عملية تساعد في حماية بيئتنا.
-      </p>
+    <h1>مناخك</h1>
 
+    <h2 class="english-title">Climate Guard</h2>
+
+    <p class="hero-description">
+      اكتشف التغيرات المناخية، وتابع البيانات،
+      وحلل درجات الحرارة، وتعرّف على حلول
+      مبتكرة تساعدنا في حماية كوكب الأرض.
+    </p>
+
+    <div class="hero-buttons">
       <a href="#data" class="main-button">
-        اكتشف المزيد ←
+        ابدأ الاستكشاف
+        <span>←</span>
+      </a>
+
+      <a href="#about" class="secondary-button">
+        اكتشف المشروع
       </a>
     </div>
 
-    <div class="hero-art">
-      <img
-        src="hero-climate.png"
-        alt="تصميم منصة مناخك لحماية البيئة"
-      >
-    </div>
+    <div class="hero-stats">
 
-  </section>
-
-  <section class="features" id="features">
-
-    <div class="section-heading">
-      <span>ماذا تقدم المنصة؟</span>
-      <h2>أدوات لفهم <strong>التغير المناخي</strong></h2>
-      <p>اكتشف البيانات وتعرّف على طرق حماية البيئة.</p>
-    </div>
-
-    <div class="cards">
-
-      <article class="card">
-        <div class="card-icon">🌡️</div>
-        <h3>تحليل درجات الحرارة</h3>
-        <p>سجل القراءات وشاهد تغيرها في رسم بياني واضح.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">📊</div>
-        <h3>مقارنة البيانات</h3>
-        <p>قارن القراءات المسجلة واكتشف الاختلافات.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">♻️</div>
-        <h3>حلول بيئية</h3>
-        <p>اكتشف أفكارًا عملية للمساعدة في حماية البيئة.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="data-section" id="data">
-
-    <div class="section-heading">
-      <span>مختبر البيانات</span>
-      <h2>تحليل القراءات المناخية</h2>
-      <p>أدخل قراءة تجريبية وشاهد نتائجها.</p>
-    </div>
-
-    <div class="data-area">
-
-      <h3>إضافة قراءة جديدة</h3>
-
-      <div class="form-grid">
-
+      <div class="stat">
+        <span class="stat-icon">🌍</span>
         <div>
-          <label for="city">اسم المنطقة</label>
-          <input
-            id="city"
-            type="text"
-            placeholder="مثال: دمنهور"
-          >
+          <strong>كوكبنا</strong>
+          <small>مستقبلنا</small>
         </div>
-
-        <div>
-          <label for="temperature">درجة الحرارة</label>
-          <input
-            id="temperature"
-            type="number"
-            placeholder="مثال: 28"
-          >
-        </div>
-
       </div>
 
-      <button class="main-button" onclick="addReading()">
-        إضافة القراءة
-      </button>
+      <div class="stat">
+        <span class="stat-icon">📊</span>
+        <div>
+          <strong>البيانات</strong>
+          <small>تحليل ذكي</small>
+        </div>
+      </div>
 
-      <p id="result"></p>
+      <div class="stat">
+        <span class="stat-icon">🌱</span>
+        <div>
+          <strong>الاستدامة</strong>
+          <small>حياة أفضل</small>
+        </div>
+      </div>
 
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="image-frame">
+      <img
+        src="hero-climate.jpg"
+        alt="كوكب الأرض وحماية المناخ"
+      >
+      <div class="image-caption">
+        <span class="caption-icon">🌿</span>
+        <div>
+          <strong>معًا لحماية كوكبنا</strong>
+          <small>Climate Awareness & Sustainability</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FEATURES -->
+<section class="features section" id="features">
+
+  <div class="section-heading">
+    <span class="section-tag">اكتشف إمكانيات مناخك</span>
+    <h2>أدوات لفهم <strong>التغير المناخي</strong></h2>
+    <p>التكنولوجيا والبيانات من أجل بيئة أفضل ومستقبل مستدام.</p>
+  </div>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-icon">🌡️</div>
+      <h3>تحليل درجات الحرارة</h3>
+      <p>
+        سجل درجات الحرارة وتابع التغيرات
+        من خلال الرسوم البيانية.
+      </p>
+      <a href="#data" class="card-link">استكشف الأداة ←</a>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">📊</div>
+      <h3>تحليل البيانات</h3>
+      <p>
+        افهم القراءات المسجلة واكتشف
+        الاختلافات بين المناطق.
+      </p>
+      <a href="#comparison" class="card-link">استكشف الأداة ←</a>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">🌍</div>
+      <h3>الوعي المناخي</h3>
+      <p>
+        تعرف على آثار التغيرات المناخية
+        وأهمية حماية كوكب الأرض.
+      </p>
+      <a href="#about" class="card-link">اعرف المزيد ←</a>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">♻️</div>
+      <h3>الحلول البيئية</h3>
+      <p>
+        اكتشف طرقًا عملية تساعد في
+        تقليل الأضرار البيئية.
+      </p>
+      <a href="#solutions" class="card-link">اكتشف الحلول ←</a>
+    </article>
+
+  </div>
+</section>
+
+<!-- DATA SECTION -->
+<section class="data-section section" id="data">
+
+  <div class="section-heading">
+    <span class="section-tag">Climate Data Lab</span>
+    <h2>مختبر <strong>البيانات المناخية</strong></h2>
+    <p>أدخل القراءات وسجل البيانات لمتابعة درجات الحرارة.</p>
+  </div>
+
+  <div class="data-area">
+
+    <div class="data-title">
+      <div class="data-icon">🌡️</div>
+      <div>
+        <h3>إضافة قراءة مناخية جديدة</h3>
+        <p>أدخل اسم المنطقة ودرجة حرارتها.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="input-group">
+        <label for="city">اسم المنطقة</label>
+        <input
+          id="city"
+          type="text"
+          placeholder="مثال: دمنهور"
+        >
+      </div>
+
+      <div class="input-group">
+        <label for="temperature">درجة الحرارة (°C)</label>
+        <input
+          id="temperature"
+          type="number"
+          placeholder="مثال: 28"
+          step="any"
+        >
+      </div>
+
+    </div>
+
+    <button class="main-button add-button" onclick="addReading()">
+      <span>＋</span>
+      إضافة القراءة
+    </button>
+
+    <p id="result" aria-live="polite"></p>
+
+    <div class="records-box">
+      <h3>📋 سجل القراءات</h3>
       <div id="records">
         لا توجد قراءات مسجلة حتى الآن.
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-heading">
+        <div>
+          <h3>📈 الرسم البياني</h3>
+          <p>متابعة درجات الحرارة المسجلة</p>
+        </div>
+        <span class="chart-label">آخر 10 قراءات</span>
       </div>
 
       <canvas
         id="climateChart"
         width="800"
-        height="250">
+        height="300">
       </canvas>
-
-      <p class="note">
-        ملاحظة: القراءات يتم إدخالها يدويًا لأغراض التجربة،
-        ولا تمثل بيانات طقس مباشرة.
-      </p>
-
-    </div>
-  </section>
-
-  <section class="solutions" id="solutions">
-
-    <div class="section-heading">
-      <span>خطوات نحو مستقبل أفضل</span>
-      <h2>حلول بيئية <strong>مستدامة</strong></h2>
     </div>
 
-    <div class="cards">
+    <div class="data-actions">
+      <button class="danger-button" onclick="clearReadings()">
+        مسح جميع القراءات
+      </button>
 
-      <article class="card">
-        <div class="card-icon">🌳</div>
-        <h3>زراعة الأشجار</h3>
-        <p>زيادة المساحات الخضراء والمحافظة عليها.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">☀️</div>
-        <h3>الطاقة المتجددة</h3>
-        <p>الاستفادة من مصادر الطاقة النظيفة.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon">💧</div>
-        <h3>ترشيد المياه</h3>
-        <p>الحفاظ على المياه وتقليل إهدارها.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="about" id="about">
-
-    <div class="section-heading">
-      <span>عن المشروع</span>
-      <h2>مناخك — <strong>Climate Guard</strong></h2>
+      <button class="secondary-button" onclick="printReport()">
+        طباعة التقرير
+      </button>
     </div>
 
-    <p>
-      منصة تعليمية تستخدم التكنولوجيا والبرمجة
-      لعرض وتحليل القراءات المناخية، ومساعدة الطلاب
-      على فهم آثار التغير المناخي والتعرف على حلول
-      مستدامة لحماية البيئة.
+    <p class="note">
+      ملاحظة: القراءات يتم إدخالها يدويًا لأغراض التجربة
+      والتحليل، ولا تمثل بيانات طقس مباشرة.
     </p>
 
-  </section>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="comparison-section section" id="comparison">
+
+  <div class="section-heading">
+    <span class="section-tag">Smart Climate Analysis</span>
+    <h2>مقارنة <strong>المناطق المناخية</strong></h2>
+    <p>قارن متوسط درجات الحرارة بين منطقتين مسجلتين.</p>
+  </div>
+
+  <div class="comparison-box">
+
+    <div class="comparison-icon">📊</div>
+
+    <h3>أداة المقارنة والتحليل</h3>
+
+    <p class="comparison-description">
+      اختر منطقتين من المناطق التي سجلت بياناتها
+      لمعرفة الفرق بين متوسط درجات الحرارة.
+    </p>
+
+    <div class="form-grid">
+
+      <div class="input-group">
+        <label for="cityOne">المنطقة الأولى</label>
+        <select id="cityOne">
+          <option value="">اختر المنطقة</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="cityTwo">المنطقة الثانية</label>
+        <select id="cityTwo">
+          <option value="">اختر المنطقة</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button class="main-button compare-button" onclick="compareCities()">
+      تحليل المقارنة
+      <span>←</span>
+    </button>
+
+    <div id="comparisonResult" class="comparison-result" aria-live="polite"></div>
+
+  </div>
+</section>
+
+<!-- ADVICE -->
+<section class="advice-section section" id="advice">
+
+  <div class="section-heading">
+    <span class="section-tag">Climate Recommendations</span>
+    <h2>التوصيات <strong>البيئية الذكية</strong></h2>
+    <p>اقتراحات بيئية تساعد على بناء مستقبل أكثر استدامة.</p>
+  </div>
+
+  <div class="advice-box">
+
+    <div class="advice-icon">💡</div>
+
+    <div>
+      <h3>التوصيات بناءً على القراءات</h3>
+
+      <p id="adviceText">
+        أضف قراءة لدرجة الحرارة لتحصل على اقتراح مناسب
+        بناءً على بياناتك.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions section" id="solutions">
+
+  <div class="section-heading">
+    <span class="section-tag">Towards a Greener Future</span>
+    <h2>حلول بيئية <strong>مستدامة</strong></h2>
+    <p>خطوات بسيطة يمكن أن تصنع فرقًا كبيرًا في حماية كوكبنا.</p>
+  </div>
+
+  <div class="cards">
+
+    <article class="card solution-card">
+      <div class="card-icon">🌳</div>
+      <h3>زراعة الأشجار</h3>
+      <p>
+        زيادة المساحات الخضراء والمساهمة
+        في تحسين جودة الهواء.
+      </p>
+    </article>
+
+    <article class="card solution-card">
+      <div class="card-icon">☀️</div>
+      <h3>الطاقة المتجددة</h3>
+      <p>
+        استخدام مصادر الطاقة النظيفة
+        مثل الطاقة الشمسية وطاقة الرياح.
+      </p>
+    </article>
+
+    <article class="card solution-card">
+      <div class="card-icon">💧</div>
+      <h3>ترشيد المياه</h3>
+      <p>
+        الحفاظ على الموارد المائية
+        وتقليل الاستهلاك والإهدار.
+      </p>
+    </article>
+
+    <article class="card solution-card">
+      <div class="card-icon">♻️</div>
+      <h3>إعادة التدوير</h3>
+      <p>
+        إعادة استخدام المواد وتقليل
+        النفايات للحفاظ على البيئة.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about section" id="about">
+
+  <div class="about-content">
+
+    <span class="section-tag">About Climate Guard</span>
+
+    <h2>مناخك — <strong>Climate Guard</strong></h2>
+
+    <p>
+      مناخك منصة تعليمية تهدف إلى استخدام التكنولوجيا
+      والبرمجة في تحليل البيانات المناخية والتوعية
+      بآثار التغير المناخي، من خلال تسجيل درجات الحرارة
+      ومقارنتها وعرض نتائجها في رسوم بيانية واضحة.
+    </p>
+
+    <p>
+      يسعى المشروع إلى نشر الوعي البيئي وتشجيع
+      استخدام الحلول المستدامة، والمساهمة في بناء
+      مستقبل أفضل وأكثر حفاظًا على كوكب الأرض.
+    </p>
+
+    <div class="about-highlight">
+      <span>🌍</span>
+      <strong>التكنولوجيا من أجل مستقبل أفضل لكوكبنا</strong>
+    </div>
+
+  </div>
+
+</section>
 
 </main>
 
-<footer>
-  <span>🌱 مناخك | Climate Guard</span>
-  <p>التكنولوجيا من أجل مستقبل أفضل لكوكبنا</p>
+<!-- FOOTER -->
+<footer class="footer">
+
+  <a href="#home" class="footer-logo">🌍 مناخك</a>
+
+  <p>Climate Guard | التكنولوجيا من أجل كوكب أفضل</p>
+
+  <div class="footer-links">
+    <a href="#home">الرئيسية</a>
+    <a href="#data">البيانات</a>
+    <a href="#solutions">الحلول</a>
+    <a href="#about">عن المشروع</a>
+  </div>
+
+  <div class="footer-line"></div>
+
+  <small>© 2026 مناخك | Climate Guard — جميع الحقوق محفوظة</small>
+
 </footer>
 
 <script src="script.js"></script>
