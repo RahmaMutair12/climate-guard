@@ -1,364 +1,541 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050d09">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050d09">
 
-  <title>مناخك | Climate Guard</title>
+    <meta name="description" content="مناخك منصة ذكية لمتابعة التغيرات المناخية وتحليل بيانات الطقس ونشر الاستدامة.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>مناخك | Climate Guard</title>
 
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css?v=3">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
 
 <header class="header">
-  <a href="#home" class="logo">🌍 مناخك</a>
 
-  <nav class="navbar">
-    <a href="#home">الرئيسية</a>
-    <a href="#live">الطقس الحقيقي</a>
-    <a href="#lab">المختبر</a>
-    <a href="#analysis">تحليل البيانات</a>
-    <a href="#solutions">الحلول</a>
-    <a href="#about">عن المشروع</a>
-  </nav>
+    <a href="#home" class="logo">🌍 مناخك</a>
+
+    <nav class="navbar">
+        <a href="#home">الرئيسية</a>
+        <a href="#live">الطقس الحقيقي</a>
+        <a href="#lab">المختبر</a>
+        <a href="#analysis">تحليل البيانات</a>
+        <a href="#solutions">الحلول</a>
+        <a href="#about">عن المشروع</a>
+    </nav>
+
 </header>
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
 
-  <div class="hero-content">
+    <div class="hero-content">
 
-    <span class="tag">● التكنولوجيا من أجل كوكب أفضل</span>
+        <span class="tag">● التكنولوجيا من أجل كوكب أفضل</span>
 
-    <h1>مناخك</h1>
-    <h2>Climate Guard</h2>
+        <h1>مناخك</h1>
 
-    <p>
-      اكتشف التغيرات المناخية، وتابع البيانات،
-      وحلل درجات الحرارة، وتعرف على حلول مبتكرة
-      تساعدنا في حماية كوكب الأرض.
-    </p>
+        <h2>Climate Guard</h2>
 
-    <div class="hero-buttons">
-      <a href="#live" class="main-button">ابدأ الاستكشاف ←</a>
-      <a href="#about" class="outline-button">اكتشف المشروع</a>
+        <p>
+            اكتشف التغيرات المناخية، وتابع البيانات،
+            وحلل درجات الحرارة، وتعرف على حلول مبتكرة
+            تساعدنا في حماية كوكب الأرض.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#live" class="main-button">
+                ابدأ الاستكشاف ←
+            </a>
+
+            <a href="#about" class="outline-button">
+                اكتشف المشروع
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+                <span>🌍</span>
+                <strong>كوكبنا</strong>
+                <small>مستقبلنا</small>
+            </div>
+
+            <div>
+                <span>📊</span>
+                <strong>البيانات</strong>
+                <small>تحليل ذكي</small>
+            </div>
+
+            <div>
+                <span>🌱</span>
+                <strong>الاستدامة</strong>
+                <small>حياة أفضل</small>
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="hero-stats">
-      <div>
-        <span>🌍</span>
-        <strong>كوكبنا</strong>
-        <small>مستقبلنا</small>
-      </div>
+    <!-- HERO IMAGE - FIXED IMAGE PATH -->
 
-      <div>
-        <span>📊</span>
-        <strong>البيانات</strong>
-        <small>تحليل ذكي</small>
-      </div>
+    <div class="hero-art">
 
-      <div>
-        <span>🌱</span>
-        <strong>الاستدامة</strong>
-        <small>حياة أفضل</small>
-      </div>
+        <img
+            src="https://rahmamutair12.github.io/climate-guard/hero-climate.jpg?v=3"
+            alt="كوكب الأرض والتغير المناخي"
+            width="1000"
+            height="563"
+            loading="eager"
+            fetchpriority="high"
+            style="display:block;width:100%;height:auto;"
+        >
+
     </div>
-
-  </div>
-
-  <div class="hero-art">
-    <img
-      src="https://rahmamutair12.github.io/climate-guard/hero-climate.jpg"
-      alt="كوكب الأرض والتغير المناخي"
-      loading="eager"
-      onerror="this.style.display='none'"
-      </div>
-    <div class="image-caption">
-      <h3>🌿 معًا لحماية كوكبنا</h3>
-      <span>Climate Awareness & Sustainability</span>
-    </div>
-  </div>
 
 </section>
+
+
+<!-- LIVE WEATHER -->
 
 <section class="section live-section" id="live">
 
-  <div class="section-heading">
-    <span>LIVE CLIMATE DATA</span>
-    <h2>بيانات الطقس <strong>الحقيقية</strong></h2>
-    <p>ابحث عن منطقة واعرض بيانات الطقس المتاحة لها.</p>
-  </div>
+    <div class="section-heading">
 
-  <div class="panel">
+        <span>LIVE CLIMATE DATA</span>
 
-    <h3>🌍 البحث عن منطقة</h3>
+        <h2>بيانات الطقس <strong>الحقيقية</strong></h2>
 
-    <div class="search-row">
-      <input type="text" id="weatherCity"
-        placeholder="اكتب اسم المدينة مثل دمنهور أو القاهرة">
-
-      <button class="main-button" id="weatherSearch">
-        ابحث الآن
-      </button>
-    </div>
-
-    <p id="weatherStatus" class="status">
-      اكتب اسم المدينة لعرض بيانات الطقس.
-    </p>
-
-    <div id="weatherResult" class="hidden">
-
-      <div class="weather-title">
-        <h3 id="weatherLocation">المنطقة</h3>
-        <span id="weatherTime"></span>
-      </div>
-
-      <div class="weather-grid">
-
-        <div class="weather-card">
-          <span>🌡️</span>
-          <small>درجة الحرارة</small>
-          <strong id="liveTemp">--</strong>
-          <small>درجة مئوية</small>
-        </div>
-
-        <div class="weather-card">
-          <span>💧</span>
-          <small>الرطوبة</small>
-          <strong id="liveHumidity">--</strong>
-          <small>%</small>
-        </div>
-
-        <div class="weather-card">
-          <span>🌬️</span>
-          <small>سرعة الرياح</small>
-          <strong id="liveWind">--</strong>
-          <small>كم/ساعة</small>
-        </div>
-
-        <div class="weather-card">
-          <span>🌡️</span>
-          <small>المحسوسة</small>
-          <strong id="liveFeels">--</strong>
-          <small>درجة مئوية</small>
-        </div>
-
-      </div>
-
-      <h3 class="subheading">
-        توقعات درجات الحرارة خلال الأيام القادمة
-      </h3>
-
-      <div class="forecast-grid" id="forecastGrid"></div>
+        <p>
+            ابحث عن منطقة واعرض بيانات الطقس المتاحة لها.
+        </p>
 
     </div>
 
-    <p class="source-note">
-      مصدر البيانات:
-      <a href="https://open-meteo.com/" target="_blank" rel="noopener">
-        Open-Meteo
-      </a>
-      — بيانات الطقس تعتمد على نماذج الأرصاد الجوية.
-    </p>
+    <div class="panel">
 
-  </div>
+        <h3>🌍 البحث عن منطقة</h3>
+
+        <div class="search-row">
+
+            <input
+                type="text"
+                id="weatherCity"
+                placeholder="اكتب اسم المدينة مثل دمنهور أو القاهرة"
+            >
+
+            <button class="main-button" id="weatherSearch">
+                ابحث الآن
+            </button>
+
+        </div>
+
+        <p id="weatherStatus" class="status">
+            اكتب اسم المدينة لعرض بيانات الطقس.
+        </p>
+
+        <div id="weatherResult" class="hidden">
+
+            <div class="weather-title">
+
+                <h3 id="weatherLocation">المنطقة</h3>
+
+                <span id="weatherTime"></span>
+
+            </div>
+
+            <div class="weather-grid">
+
+                <div class="weather-card">
+                    <span>🌡️</span>
+                    <small>درجة الحرارة</small>
+                    <strong id="liveTemp">--</strong>
+                    <small>درجة مئوية</small>
+                </div>
+
+                <div class="weather-card">
+                    <span>💧</span>
+                    <small>الرطوبة</small>
+                    <strong id="liveHumidity">--</strong>
+                    <small>%</small>
+                </div>
+
+                <div class="weather-card">
+                    <span>🌬️</span>
+                    <small>سرعة الرياح</small>
+                    <strong id="liveWind">--</strong>
+                    <small>كم/ساعة</small>
+                </div>
+
+                <div class="weather-card">
+                    <span>🌡️</span>
+                    <small>المحسوسة</small>
+                    <strong id="liveFeels">--</strong>
+                    <small>درجة مئوية</small>
+                </div>
+
+            </div>
+
+            <h3 class="subheading">
+                توقعات درجات الحرارة خلال الأيام القادمة
+            </h3>
+
+            <div class="forecast-grid" id="forecastGrid"></div>
+
+        </div>
+
+        <p class="source-note">
+
+            مصدر البيانات:
+
+            <a href="https://open-meteo.com/"
+               target="_blank"
+               rel="noopener">
+                Open-Meteo
+            </a>
+
+            — بيانات الطقس تعتمد على نماذج الأرصاد الجوية.
+
+        </p>
+
+    </div>
+
 </section>
+
+
+<!-- EXPERIMENTAL LAB -->
 
 <section class="section lab-section" id="lab">
 
-  <div class="section-heading">
-    <span>EXPERIMENTAL LAB</span>
-    <h2>المختبر <strong>التجريبي</strong></h2>
-    <p>سجل قراءاتك بنفسك وراقب الاختلافات بين المناطق.</p>
-  </div>
+    <div class="section-heading">
 
-  <div class="panel">
-    <h3>🧪 تسجيل قراءة جديدة</h3>
+        <span>EXPERIMENTAL LAB</span>
 
-    <div class="form-grid">
-      <div class="form-group">
-        <label for="city">اسم المنطقة</label>
-        <input id="city" type="text" placeholder="مثال: دمنهور">
-      </div>
+        <h2>المختبر <strong>التجريبي</strong></h2>
 
-      <div class="form-group">
-        <label for="temperature">درجة الحرارة °C</label>
-        <input id="temperature" type="number" step="0.1" placeholder="مثال: 28">
-      </div>
+        <p>
+            سجل قراءاتك بنفسك وراقب الاختلافات بين المناطق.
+        </p>
+
     </div>
 
-    <button class="main-button full-btn" id="addReading">
-      + تسجيل القراءة
-    </button>
+    <div class="panel">
 
-    <p id="result" class="status"></p>
-  </div>
+        <h3>🧪 تسجيل قراءة جديدة</h3>
 
-  <div class="stats-grid">
-    <div class="stat-card">
-      <span>📊</span>
-      <small>عدد القراءات</small>
-      <strong id="totalReadings">0</strong>
+        <div class="form-grid">
+
+            <div>
+                <label for="city">اسم المنطقة</label>
+
+                <input
+                    id="city"
+                    type="text"
+                    placeholder="مثال: دمنهور"
+                >
+            </div>
+
+            <div>
+                <label for="temperature">درجة الحرارة °C</label>
+
+                <input
+                    id="temperature"
+                    type="number"
+                    step="0.1"
+                    placeholder="مثال: 28"
+                >
+            </div>
+
+        </div>
+
+        <button class="main-button" id="addReading">
+            + تسجيل القراءة
+        </button>
+
+        <p id="result" class="status"></p>
+
     </div>
 
-    <div class="stat-card">
-      <span>🌡️</span>
-      <small>متوسط الحرارة</small>
-      <strong id="averageTemp">--</strong>
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>📊</span>
+            <small>عدد القراءات</small>
+            <strong id="totalReadings">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>🌡️</span>
+            <small>متوسط الحرارة</small>
+            <strong id="averageTemp">--</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>🔥</span>
+            <small>أعلى قراءة</small>
+            <strong id="maxTemp">--</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>❄️</span>
+            <small>أقل قراءة</small>
+            <strong id="minTemp">--</strong>
+        </div>
+
     </div>
 
-    <div class="stat-card">
-      <span>🔥</span>
-      <small>أعلى قراءة</small>
-      <strong id="maxTemp">--</strong>
+
+    <!-- CHART -->
+
+    <div class="panel">
+
+        <h3>📈 الرسم البياني للقراءات التجريبية</h3>
+
+        <div class="chart-box">
+            <canvas id="climateChart"></canvas>
+        </div>
+
+        <p class="note">
+            الرسم البياني يعرض آخر القراءات التي سجلتها بنفسك.
+        </p>
+
     </div>
 
-    <div class="stat-card">
-      <span>❄️</span>
-      <small>أقل قراءة</small>
-      <strong id="minTemp">--</strong>
-    </div>
-  </div>
 
-  <div class="panel">
-    <h3>📈 الرسم البياني للقراءات التجريبية</h3>
-    <div class="chart-box">
-      <canvas id="climateChart"></canvas>
-    </div>
-    <p class="note">الرسم البياني يعرض آخر القراءات التي سجلتها بنفسك.</p>
-  </div>
+    <!-- RECORDS -->
 
-  <div class="panel">
-    <div class="panel-heading">
-      <h3>📋 سجل القراءات</h3>
-      <button class="danger-button" id="clearReadings">مسح البيانات</button>
+    <div class="panel">
+
+        <div class="panel-heading">
+
+            <h3>📋 سجل القراءات</h3>
+
+            <button class="danger-button" id="clearReadings">
+                مسح البيانات
+            </button>
+
+        </div>
+
+        <div id="records">
+            لا توجد قراءات حتى الآن.
+        </div>
+
     </div>
-    <div id="records">لا توجد قراءات حتى الآن.</div>
-  </div>
 
 </section>
+
+
+<!-- COMPARISON -->
 
 <section class="section analysis-section" id="analysis">
 
-  <div class="section-heading">
-    <span>DATA ANALYSIS</span>
-    <h2>تحليل و<strong>مقارنة البيانات</strong></h2>
-    <p>قارن متوسط درجات الحرارة بين منطقتين.</p>
-  </div>
+    <div class="section-heading">
 
-  <div class="panel">
-    <h3>📍 مقارنة المناطق</h3>
+        <span>DATA ANALYSIS</span>
 
-    <div class="form-grid">
-      <div class="form-group">
-        <label for="cityOne">المنطقة الأولى</label>
-        <select id="cityOne">
-          <option value="">اختر المنطقة</option>
-        </select>
-      </div>
+        <h2>تحليل و<strong>مقارنة البيانات</strong></h2>
 
-      <div class="form-group">
-        <label for="cityTwo">المنطقة الثانية</label>
-        <select id="cityTwo">
-          <option value="">اختر المنطقة</option>
-        </select>
-      </div>
+        <p>
+            قارن متوسط درجات الحرارة بين منطقتين.
+        </p>
+
     </div>
 
-    <button class="main-button full-btn" id="compareButton">
-      تحليل المقارنة
-    </button>
+    <div class="panel">
 
-    <div id="comparisonResult" class="comparison-result"></div>
-  </div>
+        <h3>📍 مقارنة المناطق</h3>
 
-  <div class="panel advice-panel">
-    <h3>🧠 التوصيات البيئية</h3>
-    <p id="adviceText">
-      سجل بعض القراءات لتظهر التوصيات المناسبة لبياناتك.
-    </p>
-    <p class="note">
-      التوصيات إرشادية وتعتمد على القراءات المسجلة،
-      وليست تنبؤًا مناخيًا.
-    </p>
-  </div>
+        <div class="form-grid">
+
+            <div>
+
+                <label for="cityOne">المنطقة الأولى</label>
+
+                <select id="cityOne">
+                    <option value="">اختر المنطقة</option>
+                </select>
+
+            </div>
+
+            <div>
+
+                <label for="cityTwo">المنطقة الثانية</label>
+
+                <select id="cityTwo">
+                    <option value="">اختر المنطقة</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <button class="main-button" id="compareButton">
+            تحليل المقارنة
+        </button>
+
+        <div id="comparisonResult" class="comparison-result"></div>
+
+    </div>
+
+
+    <div class="panel advice-panel">
+
+        <h3>🧠 التوصيات البيئية</h3>
+
+        <p id="adviceText">
+            سجل بعض القراءات لتظهر التوصيات المناسبة لبياناتك.
+        </p>
+
+        <p class="note">
+            التوصيات إرشادية وتعتمد على القراءات المسجلة،
+            وليست تنبؤًا مناخيًا.
+        </p>
+
+    </div>
 
 </section>
+
+
+<!-- SOLUTIONS -->
 
 <section class="section solutions" id="solutions">
 
-  <div class="section-heading">
-    <span>GREEN FUTURE</span>
-    <h2>حلول بيئية <strong>مستدامة</strong></h2>
-  </div>
+    <div class="section-heading">
 
-  <div class="cards">
-    <article class="card">
-      <div class="card-icon">🌳</div>
-      <h3>زراعة الأشجار</h3>
-      <p>زيادة المساحات الخضراء والمحافظة عليها.</p>
-    </article>
+        <span>GREEN FUTURE</span>
 
-    <article class="card">
-      <div class="card-icon">☀️</div>
-      <h3>الطاقة المتجددة</h3>
-      <p>الاعتماد على مصادر الطاقة النظيفة.</p>
-    </article>
+        <h2>حلول بيئية <strong>مستدامة</strong></h2>
 
-    <article class="card">
-      <div class="card-icon">💧</div>
-      <h3>ترشيد المياه</h3>
-      <p>تقليل استهلاك المياه والحفاظ عليها.</p>
-    </article>
-  </div>
+    </div>
+
+    <div class="cards">
+
+        <article class="card">
+
+            <div class="card-icon">🌳</div>
+
+            <h3>زراعة الأشجار</h3>
+
+            <p>
+                زيادة المساحات الخضراء والمحافظة عليها.
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="card-icon">☀️</div>
+
+            <h3>الطاقة المتجددة</h3>
+
+            <p>
+                الاعتماد على مصادر الطاقة النظيفة.
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="card-icon">💧</div>
+
+            <h3>ترشيد المياه</h3>
+
+            <p>
+                تقليل استهلاك المياه والحفاظ عليها.
+            </p>
+
+        </article>
+
+    </div>
 
 </section>
 
+
+<!-- ABOUT -->
+
 <section class="section about" id="about">
 
-  <div class="section-heading">
-    <span>ABOUT THE PROJECT</span>
-    <h2>عن مشروع <strong>مناخك</strong></h2>
-  </div>
+    <div class="section-heading">
 
-  <div class="panel">
-    <p>
-      مناخك منصة تعليمية تكنولوجية تهدف إلى نشر الوعي
-      بالتغيرات المناخية باستخدام البيانات والتحليل.
-      تجمع المنصة بين بيانات الطقس من مصادر خارجية
-      والقراءات التجريبية التي يسجلها المستخدم،
-      بهدف دراسة الاختلافات ومساعدة الطلاب على فهم
-      الظواهر المناخية والتعرف على الحلول المستدامة.
-    </p>
+        <span>ABOUT THE PROJECT</span>
 
-    <div class="project-points">
-      <span>🌍 التوعية المناخية</span>
-      <span>📊 تحليل البيانات</span>
-      <span>🧪 التجارب العلمية</span>
-      <span>🌱 الاستدامة</span>
+        <h2>عن مشروع <strong>مناخك</strong></h2>
+
     </div>
-  </div>
+
+    <div class="panel">
+
+        <p>
+            مناخك منصة تعليمية تكنولوجية تهدف إلى نشر الوعي
+            بالتغيرات المناخية باستخدام البيانات والتحليل.
+
+            تجمع المنصة بين بيانات الطقس من مصادر خارجية
+            والقراءات التجريبية التي يسجلها المستخدم،
+            بهدف دراسة الاختلافات ومساعدة الطلاب على فهم
+            الظواهر المناخية والتعرف على الحلول المستدامة.
+        </p>
+
+        <div class="project-points">
+
+            <span>🌍 التوعية المناخية</span>
+
+            <span>📊 تحليل البيانات</span>
+
+            <span>🧪 التجارب العلمية</span>
+
+            <span>🌱 الاستدامة</span>
+
+        </div>
+
+    </div>
 
 </section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer>
-  <h3>🌍 مناخك | Climate Guard</h3>
-  <p>التكنولوجيا من أجل مستقبل أفضل لكوكبنا</p>
-  <p>Weather data by Open-Meteo.com</p>
+
+    <h3>🌍 مناخك | Climate Guard</h3>
+
+    <p>
+        التكنولوجيا من أجل مستقبل أفضل لكوكبنا
+    </p>
+
+    <p>
+        Weather data by Open-Meteo.com
+    </p>
+
 </footer>
 
-<script src="script.js"></script>
+
+<!-- JAVASCRIPT -->
+
+<script src="./script.js?v=3"></script>
 
 </body>
 </html>
