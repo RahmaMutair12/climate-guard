@@ -918,3 +918,27 @@ footer p {
     }
 
 }
+.hero-buttons {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 26px !important;
+    width: 100% !important;
+    margin: 45px auto !important;
+}
+
+.hero-buttons a {
+    width: 80% !important;
+    max-width: 320px !important;
+    min-height: 98px !important;
+    box-sizing: border-box !important;
+    padding: 18px 15px !important;
+    border-radius: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 24px !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    text-decoration: none !important;
+}
