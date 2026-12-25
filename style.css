@@ -1341,3 +1341,96 @@ footer {
         padding: 6px;
     }
 }
+/* =========================================
+   MANAKH - PREMIUM NAVIGATION DESIGN
+========================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(3, 12, 6, 0.94);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(145, 245, 44, 0.15);
+    padding: 15px 5%;
+    gap: 25px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px;
+    background: linear-gradient(
+        135deg,
+        rgba(20, 55, 28, 0.8),
+        rgba(5, 20, 10, 0.9)
+    );
+    border: 1px solid rgba(145, 245, 44, 0.28);
+    border-radius: 50px;
+    box-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.25),
+        inset 0 0 15px rgba(145, 245, 44, 0.04);
+}
+
+.navbar a {
+    position: relative;
+    padding: 10px 16px;
+    border-radius: 30px;
+    color: #dce8dc;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.navbar a::after {
+    display: none;
+}
+
+.navbar a:hover {
+    color: #91f52c;
+    background: rgba(145, 245, 44, 0.10);
+    box-shadow: 0 0 15px rgba(145, 245, 44, 0.10);
+    transform: translateY(-2px);
+}
+
+/* الصفحة النشطة */
+.navbar a.active,
+.navbar a[aria-current="page"],
+.navbar a:first-child {
+    color: #91f52c;
+    background: rgba(145, 245, 44, 0.13);
+    border: 1px solid rgba(145, 245, 44, 0.35);
+    box-shadow: 0 0 15px rgba(145, 245, 44, 0.10);
+}
+
+/* الموبايل */
+@media (max-width: 600px) {
+
+    .header {
+        padding: 12px 10px;
+        gap: 12px;
+    }
+
+    .navbar {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 7px;
+        padding: 8px;
+        border-radius: 20px;
+        scrollbar-width: none;
+    }
+
+    .navbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar a {
+        flex-shrink: 0;
+        padding: 9px 13px;
+        font-size: 13px;
+    }
+}
