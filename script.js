@@ -1,40 +1,29 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
-    /* =====================================
+    const $ = id => document.getElementById(id);
+
+    /* ==============================
        1. NAVIGATION
-    ===================================== */
+    ============================== */
 
     const navLinks = [...document.querySelectorAll(".navbar a")];
     const navbar = document.querySelector(".navbar");
     const header = document.querySelector(".header");
 
-    const sections = navLinks
-        .map(link => document.querySelector(link.getAttribute("href")))
-        .filter(Boolean);
+    const sections = navLinks.map(link => {
+        const href = link.getAttribute("href");
+        return href && href.startsWith("#")
+            ? $(href.substring(1))
+            : null;
+    }).filter(Boolean);
 
     function setActiveLink(id) {
         navLinks.forEach(link => {
-            const active = link.getAttribute("href") === `#${id}`;
-
+            const active = link.getAttribute("href") === "#" + id;
             link.classList.toggle("active", active);
 
             if (active) {
                 link.setAttribute("aria-current", "page");
-
-                // تحريك الشريط أفقيًا فقط دون التأثير على الصفحة
-                if (navbar && window.innerWidth <= 700) {
-                    const left =
-                        link.offsetLeft -
-                        navbar.offsetLeft -
-                        (navbar.clientWidth - link.clientWidth) / 2;
-
-                    navbar.scrollTo({
-                        left: left,
-                        behavior: "smooth"
-                    });
-                }
-
             } else {
                 link.removeAttribute("aria-current");
             }
@@ -42,53 +31,42 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function goToSection(id) {
-        const target = document.getElementById(id);
-
+        const target = $(id);
         if (!target) return;
 
-        const headerHeight = header
-            ? header.offsetHeight
-            : 0;
-
-        const targetPosition =
-            target.getBoundingClientRect().top +
-            window.scrollY -
-            headerHeight -
-            12;
-
         window.scrollTo({
-            top: Math.max(0, targetPosition),
+            top: Math.max(0,
+                target.getBoundingClientRect().top +
+                window.scrollY -
+                (header ? header.offsetHeight : 0) - 12
+            ),
             behavior: "smooth"
         });
 
         setActiveLink(id);
-        history.replaceState(null, "", `#${id}`);
+        history.replaceState(null, "", "#" + id);
     }
 
     navLinks.forEach(link => {
         link.addEventListener("click", event => {
+            const href = link.getAttribute("href");
+            if (!href || !href.startsWith("#")) return;
+
             event.preventDefault();
-
-            const id = link.getAttribute("href").substring(1);
-
-            goToSection(id);
+            goToSection(href.substring(1));
         });
     });
+
+    let scrollLock = false;
 
     function updateActiveSection() {
         if (!sections.length) return;
 
-        const headerHeight = header
-            ? header.getBoundingClientRect().height
-            : 0;
-
         let current = sections[0];
 
         sections.forEach(section => {
-            if (
-                section.getBoundingClientRect().top <=
-                headerHeight + 100
-            ) {
+            if (section.getBoundingClientRect().top <=
+                (header ? header.offsetHeight : 0) + 100) {
                 current = section;
             }
         });
@@ -96,11 +74,8 @@ document.addEventListener("DOMContentLoaded", () => {
         setActiveLink(current.id);
     }
 
-    let scrollLock = false;
-
     window.addEventListener("scroll", () => {
         if (scrollLock) return;
-
         scrollLock = true;
 
         requestAnimationFrame(() => {
@@ -120,105 +95,161 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       2. WEATHER SEARCH
-    ===================================== */
+    /* ==============================
+       2. REGIONS
+       المناطق المتاحة للمقارنة
+    ============================== */
 
-    const weatherCity = document.getElementById("weatherCity");
-    const weatherSearch = document.getElementById("weatherSearch");
-    const weatherStatus = document.getElementById("weatherStatus");
-    const weatherResult = document.getElementById("weatherResult");
+    const regions = [
+        { name: "شبراخيت", lat: 30.895, lon: 30.678 },
+        { name: "دمنهور", lat: 31.034, lon: 30.468 },
+        { name: "إيتاي البارود", lat: 30.882, lon: 30.643 },
+        { name: "كوم حمادة", lat: 30.766, lon: 30.694 },
+        { name: "أبو حمص", lat: 31.149, lon: 30.405 },
+        { name: "رشيد", lat: 31.401, lon: 30.416 },
+        { name: "إدكو", lat: 31.298, lon: 30.300 },
+        { name: "المحمودية", lat: 31.190, lon: 30.502 },
+        { name: "الدلنجات", lat: 30.825, lon: 30.447 },
+        { name: "الرحمانية", lat: 31.114, lon: 30.743 },
+        { name: "حوش عيسى", lat: 30.887, lon: 30.328 },
+        { name: "الإسكندرية", lat: 31.200, lon: 29.919 },
+        { name: "القاهرة", lat: 30.044, lon: 31.236 },
+        { name: "الجيزة", lat: 30.013, lon: 31.208 },
+        { name: "طنطا", lat: 30.787, lon: 31.000 },
+        { name: "المنصورة", lat: 31.040, lon: 31.378 },
+        { name: "كفر الشيخ", lat: 31.111, lon: 30.938 },
+        { name: "بورسعيد", lat: 31.266, lon: 32.301 },
+        { name: "الإسماعيلية", lat: 30.596, lon: 32.271 },
+        { name: "السويس", lat: 29.966, lon: 32.549 },
+        { name: "دمياط", lat: 31.417, lon: 31.814 },
+        { name: "الزقازيق", lat: 30.587, lon: 31.502 },
+        { name: "مطروح", lat: 31.355, lon: 27.238 },
+        { name: "أسوان", lat: 24.088, lon: 32.899 },
+        { name: "الأقصر", lat: 25.687, lon: 32.640 },
+        { name: "الغردقة", lat: 27.257, lon: 33.812 },
+        { name: "الفيوم", lat: 29.308, lon: 30.842 },
+        { name: "بني سويف", lat: 29.074, lon: 31.098 },
+        { name: "المنيا", lat: 28.109, lon: 30.750 },
+        { name: "أسيوط", lat: 27.180, lon: 31.183 }
+    ];
+
+
+    /* ==============================
+       3. WEATHER SEARCH
+    ============================== */
+
+    const weatherCity = $("weatherCity");
+    const weatherSearch = $("weatherSearch");
+    const weatherStatus = $("weatherStatus");
+    const weatherResult = $("weatherResult");
 
     function showWeatherStatus(message, error = false) {
+        if (!weatherStatus) return;
+
         weatherStatus.textContent = message;
         weatherStatus.style.color = error
             ? "#ff7777"
-            : "var(--green)";
+            : "var(--green, #91f52c)";
+    }
+
+    async function fetchWeather(lat, lon) {
+        const url =
+            "https://api.open-meteo.com/v1/forecast" +
+            "?latitude=" + lat +
+            "&longitude=" + lon +
+            "&current=temperature_2m,relative_humidity_2m" +
+            ",apparent_temperature,wind_speed_10m" +
+            "&daily=temperature_2m_max,temperature_2m_min" +
+            "&timezone=auto&forecast_days=7";
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("تعذر تحميل بيانات الطقس.");
+        }
+
+        return await response.json();
     }
 
     async function getWeather() {
+        if (!weatherCity || !weatherSearch) return;
 
         const city = weatherCity.value.trim();
 
         if (!city) {
-            showWeatherStatus("من فضلك اكتبي اسم المدينة أولًا.", true);
+            showWeatherStatus("اكتبي اسم المدينة أولًا.", true);
             return;
         }
 
         weatherSearch.disabled = true;
         weatherSearch.textContent = "جاري البحث...";
-        weatherResult.classList.add("hidden");
+
+        if (weatherResult) weatherResult.classList.add("hidden");
 
         try {
+            let place = regions.find(item => item.name === city);
 
-            const geoResponse = await fetch(
-                `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=ar&format=json`
-            );
+            if (!place) {
+                const response = await fetch(
+                    "https://geocoding-api.open-meteo.com/v1/search" +
+                    "?name=" + encodeURIComponent(city) +
+                    "&count=10&language=ar&format=json"
+                );
 
-            if (!geoResponse.ok) {
-                throw new Error("تعذر الاتصال بخدمة تحديد الموقع.");
+                if (!response.ok) throw new Error("تعذر البحث.");
+
+                const data = await response.json();
+
+                if (!data.results?.length) {
+                    throw new Error("لم يتم العثور على المدينة.");
+                }
+
+                const found = data.results.find(
+                    item => item.country_code === "EG"
+                ) || data.results[0];
+
+                place = {
+                    name: found.name,
+                    lat: found.latitude,
+                    lon: found.longitude,
+                    country: found.country
+                };
             }
 
-            const geoData = await geoResponse.json();
-
-            if (!geoData.results || !geoData.results.length) {
-                throw new Error("لم يتم العثور على المدينة.");
-            }
-
-            const place = geoData.results[0];
-
-            const url =
-                `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}` +
-                `&longitude=${place.longitude}` +
-                `&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m` +
-                `&daily=temperature_2m_max,temperature_2m_min` +
-                `&timezone=auto&forecast_days=7`;
-
-            const response = await fetch(url);
-
-            if (!response.ok) {
-                throw new Error("تعذر تحميل بيانات الطقس.");
-            }
-
-            const data = await response.json();
+            const data = await fetchWeather(place.lat, place.lon);
             const current = data.current;
 
-            document.getElementById("weatherLocation").textContent =
-                `${place.name}${place.country ? " - " + place.country : ""}`;
+            $("weatherLocation").textContent =
+                place.name + (place.country ? " - " + place.country : "");
 
-            document.getElementById("weatherTime").textContent =
+            $("weatherTime").textContent =
                 "آخر تحديث: " + current.time.replace("T", " ");
 
-            document.getElementById("liveTemp").textContent =
+            $("liveTemp").textContent =
                 Math.round(current.temperature_2m);
 
-            document.getElementById("liveHumidity").textContent =
+            $("liveHumidity").textContent =
                 current.relative_humidity_2m;
 
-            document.getElementById("liveWind").textContent =
+            $("liveWind").textContent =
                 current.wind_speed_10m;
 
-            document.getElementById("liveFeels").textContent =
+            $("liveFeels").textContent =
                 Math.round(current.apparent_temperature);
 
-            const forecastGrid =
-                document.getElementById("forecastGrid");
-
+            const forecastGrid = $("forecastGrid");
             forecastGrid.innerHTML = "";
 
             data.daily.time.forEach((day, index) => {
-
                 const date = new Date(day + "T12:00:00");
-
-                const dayName = date.toLocaleDateString("ar-EG", {
-                    weekday: "long"
-                });
 
                 const card = document.createElement("div");
                 card.className = "forecast-card";
 
                 const title = document.createElement("p");
-                title.textContent = dayName;
+                title.textContent = date.toLocaleDateString(
+                    "ar-EG", { weekday: "long" }
+                );
 
                 const icon = document.createElement("span");
                 icon.textContent = "🌤️";
@@ -229,79 +260,73 @@ document.addEventListener("DOMContentLoaded", () => {
                     Math.round(data.daily.temperature_2m_max[index]) + "°";
 
                 const low = document.createElement("small");
-                low.textContent =
-                    "الصغرى: " +
+                low.textContent = "الصغرى: " +
                     Math.round(data.daily.temperature_2m_min[index]) + "°";
 
                 card.append(title, icon, high, low);
                 forecastGrid.appendChild(card);
             });
 
-            weatherResult.classList.remove("hidden");
+            if (weatherResult) weatherResult.classList.remove("hidden");
 
             showWeatherStatus("تم تحميل بيانات الطقس بنجاح.");
 
         } catch (error) {
-
             showWeatherStatus(error.message, true);
-
         } finally {
-
             weatherSearch.disabled = false;
             weatherSearch.textContent = "ابحث الآن";
-
         }
     }
 
-    weatherSearch.addEventListener("click", getWeather);
+    weatherSearch?.addEventListener("click", getWeather);
 
-    weatherCity.addEventListener("keydown", event => {
-        if (event.key === "Enter") getWeather();
+    weatherCity?.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            getWeather();
+        }
     });
 
 
-    /* =====================================
-       3. EXPERIMENTAL LAB
-    ===================================== */
+    /* ==============================
+       4. EXPERIMENTAL LAB
+    ============================== */
 
-    const cityInput = document.getElementById("city");
-    const temperatureInput = document.getElementById("temperature");
-    const addReading = document.getElementById("addReading");
-    const resultMessage = document.getElementById("result");
-    const clearReadings = document.getElementById("clearReadings");
+    const cityInput = $("city");
+    const temperatureInput = $("temperature");
+    const addReading = $("addReading");
+    const resultMessage = $("result");
+    const clearReadings = $("clearReadings");
 
-    const totalReadings = document.getElementById("totalReadings");
-    const averageTemp = document.getElementById("averageTemp");
-    const maxTemp = document.getElementById("maxTemp");
-    const minTemp = document.getElementById("minTemp");
-    const records = document.getElementById("records");
+    const totalReadings = $("totalReadings");
+    const averageTemp = $("averageTemp");
+    const maxTemp = $("maxTemp");
+    const minTemp = $("minTemp");
+    const records = $("records");
 
     let readings = [];
+    let climateChart = null;
 
     try {
-        readings = JSON.parse(
+        const saved = JSON.parse(
             localStorage.getItem("manakhReadings") || "[]"
         );
 
-        if (!Array.isArray(readings)) {
-            readings = [];
+        if (Array.isArray(saved)) {
+            readings = saved.filter(item =>
+                item &&
+                typeof item.city === "string" &&
+                Number.isFinite(Number(item.temperature))
+            ).map(item => ({
+                ...item,
+                city: item.city.trim(),
+                temperature: Number(item.temperature)
+            }));
         }
-
-        readings = readings.filter(item =>
-            item &&
-            typeof item.city === "string" &&
-            Number.isFinite(Number(item.temperature))
-        );
-
-        readings.forEach(item => {
-            item.temperature = Number(item.temperature);
-        });
-
     } catch {
         readings = [];
     }
-
-    let climateChart = null;
 
     function saveReadings() {
         try {
@@ -315,22 +340,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       4. CHART
-    ===================================== */
+    /* ==============================
+       5. CHART
+    ============================== */
 
     function createChart() {
-
-        const canvas = document.getElementById("climateChart");
+        const canvas = $("climateChart");
 
         if (!canvas || typeof Chart === "undefined") return;
 
-        if (climateChart) {
-            climateChart.destroy();
-        }
+        if (climateChart) climateChart.destroy();
 
         climateChart = new Chart(canvas, {
-
             type: "line",
 
             data: {
@@ -338,16 +359,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 datasets: [{
                     label: "درجة الحرارة",
-
                     data: readings.map(item => item.temperature),
-
                     borderColor: "#91f52c",
                     backgroundColor: "rgba(145,245,44,0.13)",
-
                     borderWidth: 3,
                     tension: 0.35,
                     fill: true,
-
                     pointBackgroundColor: "#a5f348",
                     pointRadius: 5
                 }]
@@ -361,9 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     legend: {
                         labels: {
                             color: "#f4fff5",
-                            font: {
-                                family: "Cairo"
-                            }
+                            font: { family: "Cairo" }
                         }
                     }
                 },
@@ -372,21 +387,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     x: {
                         ticks: {
                             color: "#b4c6b8",
-                            font: {
-                                family: "Cairo"
-                            }
+                            font: { family: "Cairo" }
                         },
-
                         grid: {
                             color: "rgba(255,255,255,0.06)"
                         }
                     },
 
                     y: {
-                        ticks: {
-                            color: "#b4c6b8"
-                        },
-
+                        ticks: { color: "#b4c6b8" },
                         grid: {
                             color: "rgba(255,255,255,0.08)"
                         }
@@ -397,39 +406,37 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       5. STATISTICS
-    ===================================== */
+    /* ==============================
+       6. STATISTICS
+    ============================== */
 
     function updateStatistics() {
-
         const count = readings.length;
 
-        totalReadings.textContent = count;
+        if (totalReadings) totalReadings.textContent = count;
 
-        if (count === 0) {
-            averageTemp.textContent = "--";
-            maxTemp.textContent = "--";
-            minTemp.textContent = "--";
+        if (!count) {
+            if (averageTemp) averageTemp.textContent = "--";
+            if (maxTemp) maxTemp.textContent = "--";
+            if (minTemp) minTemp.textContent = "--";
             return;
         }
 
         const values = readings.map(item => item.temperature);
+        const average = values.reduce((a, b) => a + b, 0) / count;
 
-        const average =
-            values.reduce((sum, value) => sum + value, 0) / count;
-
-        averageTemp.textContent = average.toFixed(1) + "°";
-        maxTemp.textContent = Math.max(...values).toFixed(1) + "°";
-        minTemp.textContent = Math.min(...values).toFixed(1) + "°";
+        if (averageTemp) averageTemp.textContent = average.toFixed(1) + "°";
+        if (maxTemp) maxTemp.textContent = Math.max(...values).toFixed(1) + "°";
+        if (minTemp) minTemp.textContent = Math.min(...values).toFixed(1) + "°";
     }
 
 
-    /* =====================================
-       6. DISPLAY RECORDS
-    ===================================== */
+    /* ==============================
+       7. DISPLAY RECORDS
+    ============================== */
 
     function displayRecords() {
+        if (!records) return;
 
         records.innerHTML = "";
 
@@ -439,7 +446,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const table = document.createElement("table");
-
         const thead = document.createElement("thead");
         const headerRow = document.createElement("tr");
 
@@ -454,7 +460,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const tbody = document.createElement("tbody");
 
         readings.forEach((item, index) => {
-
             const tr = document.createElement("tr");
 
             const cityCell = document.createElement("td");
@@ -478,9 +483,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             actionCell.appendChild(deleteButton);
-
             tr.append(cityCell, tempCell, dateCell, actionCell);
-
             tbody.appendChild(tr);
         });
 
@@ -489,37 +492,40 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       7. COMPARISON OPTIONS
-    ===================================== */
+    /* ==============================
+       8. COMPARISON OPTIONS
+       إظهار جميع المناطق في القائمتين
+    ============================== */
 
-    const cityOne = document.getElementById("cityOne");
-    const cityTwo = document.getElementById("cityTwo");
-    const compareButton = document.getElementById("compareButton");
-    const comparisonResult = document.getElementById("comparisonResult");
+    const cityOne = $("cityOne");
+    const cityTwo = $("cityTwo");
+    const compareButton = $("compareButton");
+    const comparisonResult = $("comparisonResult");
 
     function updateComparisonOptions() {
+        if (!cityOne || !cityTwo) return;
 
-        const cities = [...new Set(
-            readings.map(item => item.city)
-        )];
+        const cities = [...new Set([
+            ...regions.map(item => item.name),
+            ...readings.map(item => item.city)
+        ])];
 
         const oldOne = cityOne.value;
         const oldTwo = cityTwo.value;
 
-        cityOne.innerHTML = '<option value="">اختر المنطقة</option>';
-        cityTwo.innerHTML = '<option value="">اختر المنطقة</option>';
+        cityOne.innerHTML =
+            '<option value="">اختاري المنطقة الأولى</option>';
+
+        cityTwo.innerHTML =
+            '<option value="">اختاري المنطقة الثانية</option>';
 
         cities.forEach(city => {
-
             const optionOne = document.createElement("option");
             optionOne.value = city;
             optionOne.textContent = city;
 
-            const optionTwo = optionOne.cloneNode(true);
-
             cityOne.appendChild(optionOne);
-            cityTwo.appendChild(optionTwo);
+            cityTwo.appendChild(optionOne.cloneNode(true));
         });
 
         if (cities.includes(oldOne)) cityOne.value = oldOne;
@@ -527,13 +533,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       8. ENVIRONMENTAL ADVICE
-    ===================================== */
+    /* ==============================
+       9. ENVIRONMENTAL ADVICE
+    ============================== */
 
-    const adviceText = document.getElementById("adviceText");
+    const adviceText = $("adviceText");
 
     function updateAdvice() {
+        if (!adviceText) return;
 
         if (!readings.length) {
             adviceText.textContent =
@@ -542,38 +549,30 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const values = readings.map(item => item.temperature);
-
-        const average =
-            values.reduce((sum, value) => sum + value, 0) /
-            values.length;
+        const average = values.reduce((a, b) => a + b, 0) / values.length;
 
         if (average >= 35) {
-
             adviceText.textContent =
-                "متوسط القراءات مرتفع. يمكن دراسة أثر الحرارة على البيئة، والاهتمام بالتشجير وترشيد استهلاك الطاقة والمياه.";
+                "متوسط القراءات مرتفع. يُنصح بالاهتمام بالتشجير وترشيد استهلاك الطاقة والمياه.";
 
         } else if (average >= 25) {
-
             adviceText.textContent =
                 "تشير القراءات إلى درجات حرارة دافئة. تابعي التغيرات بين المناطق واهتمي بالمساحات الخضراء.";
 
         } else if (average >= 15) {
-
             adviceText.textContent =
-                "متوسط درجات الحرارة معتدل نسبيًا. استمري في تسجيل البيانات لملاحظة التغيرات.";
+                "متوسط درجات الحرارة معتدل نسبيًا. استمري في تسجيل البيانات.";
 
         } else {
-
             adviceText.textContent =
-                "متوسط درجات الحرارة منخفض نسبيًا. قارني القراءات بين الأيام والمناطق لفهم الاختلافات.";
-
+                "متوسط درجات الحرارة منخفض نسبيًا. قارني القراءات بين الأيام والمناطق.";
         }
     }
 
 
-    /* =====================================
-       9. REFRESH LAB
-    ===================================== */
+    /* ==============================
+       10. REFRESH LAB
+    ============================== */
 
     function refreshLab() {
         saveReadings();
@@ -582,14 +581,19 @@ document.addEventListener("DOMContentLoaded", () => {
         updateComparisonOptions();
         createChart();
         updateAdvice();
+
+        if (comparisonResult) {
+            comparisonResult.innerHTML = "";
+        }
     }
 
 
-    /* =====================================
-       10. ADD READING
-    ===================================== */
+    /* ==============================
+       11. ADD READING
+    ============================== */
 
-    addReading.addEventListener("click", () => {
+    addReading?.addEventListener("click", event => {
+        event.preventDefault();
 
         const city = cityInput.value.trim();
         const temperature = Number(temperatureInput.value);
@@ -599,10 +603,8 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        if (
-            temperatureInput.value.trim() === "" ||
-            !Number.isFinite(temperature)
-        ) {
+        if (temperatureInput.value.trim() === "" ||
+            !Number.isFinite(temperature)) {
             resultMessage.textContent = "أدخلي درجة حرارة صحيحة.";
             return;
         }
@@ -627,50 +629,62 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    /* =====================================
-       11. CLEAR READINGS
-    ===================================== */
+    /* ==============================
+       12. CLEAR READINGS
+    ============================== */
 
-    clearReadings.addEventListener("click", () => {
+    clearReadings?.addEventListener("click", event => {
+        event.preventDefault();
 
         if (!readings.length) {
             resultMessage.textContent = "لا توجد بيانات لمسحها.";
             return;
         }
 
-        const confirmed = confirm(
-            "هل أنتِ متأكدة من مسح جميع القراءات؟"
-        );
-
-        if (!confirmed) return;
+        if (!confirm("هل أنتِ متأكدة من مسح جميع القراءات؟")) {
+            return;
+        }
 
         readings = [];
-
         resultMessage.textContent = "تم مسح القراءات.";
 
         refreshLab();
     });
 
 
-    /* =====================================
-       12. COMPARE CITIES
-    ===================================== */
+    /* ==============================
+       13. COMPARE REGIONS
+       مقارنة أي منطقتين مختلفتين
+    ============================== */
 
-    function getCityAverage(city) {
+    async function getCityAverage(city) {
+        const saved = readings.filter(item => item.city === city);
 
-        const cityReadings = readings.filter(item =>
-            item.city === city
-        );
+        if (saved.length) {
+            return saved.reduce(
+                (sum, item) => sum + item.temperature, 0
+            ) / saved.length;
+        }
 
-        if (!cityReadings.length) return null;
+        const place = regions.find(item => item.name === city);
 
-        return cityReadings.reduce(
-            (sum, item) => sum + item.temperature,
-            0
-        ) / cityReadings.length;
+        if (!place) {
+            throw new Error("لا توجد بيانات للمنطقة.");
+        }
+
+        const data = await fetchWeather(place.lat, place.lon);
+
+        const temperature = data.current?.temperature_2m;
+
+        if (!Number.isFinite(temperature)) {
+            throw new Error("تعذر جلب درجة حرارة " + city);
+        }
+
+        return temperature;
     }
 
-    compareButton.addEventListener("click", () => {
+    compareButton?.addEventListener("click", async event => {
+        event.preventDefault();
 
         const first = cityOne.value;
         const second = cityTwo.value;
@@ -687,62 +701,77 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const firstAverage = getCityAverage(first);
-        const secondAverage = getCityAverage(second);
+        compareButton.disabled = true;
+        comparisonResult.textContent = "جاري المقارنة...";
 
-        if (firstAverage === null || secondAverage === null) {
+        try {
+            const [a, b] = await Promise.all([
+                getCityAverage(first),
+                getCityAverage(second)
+            ]);
+
+            const grid = document.createElement("div");
+            grid.className = "comparison-grid";
+
+            function makeCard(name, temperature) {
+                const card = document.createElement("div");
+                card.className = "comparison-card";
+
+                const title = document.createElement("h3");
+                title.textContent = name;
+
+                const value = document.createElement("strong");
+                value.textContent = temperature.toFixed(1) + "°C";
+
+                const source = document.createElement("small");
+
+                source.textContent = readings.some(
+                    item => item.city === name
+                ) ? "متوسط القراءات المسجلة" : "درجة الحرارة الحالية";
+
+                card.append(title, value, source);
+
+                return card;
+            }
+
+            grid.append(
+                makeCard(first, a),
+                makeCard(second, b)
+            );
+
+            const difference = document.createElement("div");
+            difference.className = "difference";
+
+            const title = document.createElement("h3");
+            title.textContent = "الفرق بين درجتي الحرارة";
+
+            const value = document.createElement("strong");
+            value.textContent = Math.abs(a - b).toFixed(1) + "°C";
+
+            const result = document.createElement("p");
+
+            result.textContent = a === b
+                ? "المنطقتان لهما نفس درجة الحرارة."
+                : "المنطقة الأعلى حرارة هي " + (a > b ? first : second);
+
+            difference.append(title, value, result);
+
+            comparisonResult.innerHTML = "";
+            comparisonResult.append(grid, difference);
+
+        } catch (error) {
             comparisonResult.textContent =
-                "لا توجد قراءات كافية للمقارنة.";
-            return;
+                "تعذر إجراء المقارنة. تأكدي من اتصال الإنترنت وحاولي مرة أخرى.";
+
+        } finally {
+            compareButton.disabled = false;
         }
-
-        const difference = Math.abs(
-            firstAverage - secondAverage
-        );
-
-        const grid = document.createElement("div");
-        grid.className = "comparison-grid";
-
-        function makeCard(title, value) {
-
-            const card = document.createElement("div");
-            card.className = "comparison-card";
-
-            const heading = document.createElement("h3");
-            heading.textContent = title;
-
-            const strong = document.createElement("strong");
-            strong.textContent = value.toFixed(1) + "°";
-
-            card.append(heading, strong);
-
-            return card;
-        }
-
-        grid.append(
-            makeCard(first, firstAverage),
-            makeCard(second, secondAverage)
-        );
-
-        const differenceBox = document.createElement("div");
-        differenceBox.className = "difference";
-
-        const differenceTitle = document.createElement("h3");
-        differenceTitle.textContent = "الفرق بين المتوسطين";
-
-        const differenceValue = document.createElement("strong");
-        differenceValue.textContent = difference.toFixed(1) + "°";
-
-        differenceBox.append(differenceTitle, differenceValue);
-
-        comparisonResult.innerHTML = "";
-        comparisonResult.append(grid, differenceBox);
     });
 
 
-    /* =====================================
-       13. INITIALIZE
-    ===================================== */
+    /* ==============================
+       14. INITIALIZE
+    ============================== */
 
     refreshLab();
 
