@@ -1,5 +1,9 @@
 const $ = id => document.getElementById(id);
 
+// =========================
+// المناطق والمدن المصرية
+// =========================
+
 const cities = [
     ["شبراخيت", 31.026, 30.681],
     ["دمنهور", 31.034, 30.469],
@@ -15,6 +19,9 @@ const cities = [
     ["أبو حمص", 31.100, 30.450],
     ["حوش عيسى", 30.850, 30.300],
     ["كوم حمادة", 30.883, 30.816],
+    ["وادي النطرون", 30.407, 30.334],
+    ["بدر", 30.966, 30.500],
+    ["الرحمانية", 31.199, 30.649],
     ["طنطا", 30.787, 31.000],
     ["المنصورة", 31.040, 31.380],
     ["الزقازيق", 30.588, 31.502],
@@ -27,7 +34,7 @@ const cities = [
     ["أسيوط", 27.180, 31.183],
     ["المنيا", 28.087, 30.761],
     ["الفيوم", 29.309, 30.842],
-    ["مطروح", 31.354, 27.237],
+    ["مرسى مطروح", 31.354, 27.237],
     ["الغردقة", 27.257, 33.812],
     ["شرم الشيخ", 27.915, 34.330],
     ["بنها", 30.466, 31.184],
@@ -36,85 +43,139 @@ const cities = [
     ["بني سويف", 29.074, 31.097],
     ["سوهاج", 26.556, 31.694],
     ["قنا", 26.164, 32.716],
-    ["البحيرة", 30.900, 30.400],
     ["المحلة الكبرى", 30.968, 31.166],
     ["بلطيم", 31.554, 31.091],
     ["العلمين", 30.825, 28.950],
-    ["دهب", 28.496, 34.512]
+    ["دهب", 28.496, 34.512],
+    ["العريش", 31.131, 33.798],
+    ["رأس البر", 31.510, 31.820],
+    ["مرسى علم", 25.069, 34.890],
+    ["الواحات الخارجة", 25.439, 30.558],
+    ["سيوة", 29.203, 25.519],
+    ["السلوم", 31.560, 25.155],
+    ["الطور", 28.236, 33.622],
+    ["الشيخ زايد", 30.045, 30.982],
+    ["6 أكتوبر", 29.934, 30.912],
+    ["العاشر من رمضان", 30.305, 31.741],
+    ["العبور", 30.224, 31.460],
+    ["السادات", 30.358, 30.515],
+    ["دسوق", 31.130, 30.646],
+    ["فوه", 31.207, 30.556],
+    ["ميت غمر", 30.716, 31.264],
+    ["زفتى", 30.716, 31.242],
+    ["أبو كبير", 30.722, 31.737],
+    ["فاقوس", 30.725, 31.804],
+    ["أشمون", 30.298, 31.054],
+    ["ملوي", 27.732, 30.842],
+    ["جرجا", 26.338, 31.896],
+    ["إدفو", 24.978, 32.873],
+    ["أبو سمبل", 22.337, 31.625],
+    ["المنيا الجديدة", 28.110, 30.807],
+    ["القاهرة الجديدة", 30.030, 31.470]
 ];
+
+// =========================
+// المتغيرات الأساسية
+// =========================
 
 let readings = [];
 let climateChart = null;
 
 try {
-    readings = JSON.parse(
+    const saved = JSON.parse(
         localStorage.getItem("monakhakReadings") || "[]"
     );
-    if (!Array.isArray(readings)) readings = [];
+
+    if (Array.isArray(saved)) {
+        readings = saved.filter(r =>
+            r && typeof r.city === "string" &&
+            Number.isFinite(r.temperature)
+        );
+    }
 } catch (error) {
     readings = [];
 }
 
-// إضافة المناطق إلى القائمتين
+// =========================
+// تحميل المناطق في القائمتين
+// =========================
+
 function loadCities() {
     const first = $("cityOne");
     const second = $("cityTwo");
 
-    first.innerHTML = '<option value="">اختر المنطقة الأولى</option>';
-    second.innerHTML = '<option value="">اختر المنطقة الثانية</option>';
+    first.innerHTML = "";
+    second.innerHTML = "";
+
+    first.add(new Option("اختر المنطقة الأولى", ""));
+    second.add(new Option("اختر المنطقة الثانية", ""));
 
     cities.forEach((city, index) => {
-        const option1 = document.createElement("option");
-        option1.value = String(index);
-        option1.textContent = city[0];
-
-        const option2 = option1.cloneNode(true);
-
-        first.appendChild(option1);
-        second.appendChild(option2);
+        first.add(new Option(city[0], String(index)));
+        second.add(new Option(city[0], String(index)));
     });
 }
 
-// جلب بيانات الطقس
-async function getWeather(lat, lon) {
-    const url =
-        "https://api.open-meteo.com/v1/forecast" +
-        "?latitude=" + lat +
-        "&longitude=" + lon +
-        "&current=temperature_2m,relative_humidity_2m," +
-        "apparent_temperature,wind_speed_10m" +
-        "&daily=temperature_2m_max,temperature_2m_min" +
-        "&timezone=auto&forecast_days=7";
+// =========================
+// الاتصال بمصدر بيانات الطقس
+// =========================
 
-    const response = await fetch(url);
+async function getWeather(lat, lon) {
+    const params = new URLSearchParams({
+        latitude: lat,
+        longitude: lon,
+        current: [
+            "temperature_2m",
+            "relative_humidity_2m",
+            "apparent_temperature",
+            "wind_speed_10m"
+        ].join(","),
+        daily: [
+            "temperature_2m_max",
+            "temperature_2m_min",
+            "temperature_2m_mean"
+        ].join(","),
+        timezone: "auto",
+        forecast_days: "7"
+    });
+
+    const response = await fetch(
+        "https://api.open-meteo.com/v1/forecast?" + params
+    );
 
     if (!response.ok) {
-        throw new Error("تعذر تحميل بيانات الطقس");
+        throw new Error("فشل تحميل بيانات الطقس");
     }
 
-    return await response.json();
+    const data = await response.json();
+
+    if (!data.current || !data.daily) {
+        throw new Error("بيانات الطقس غير متاحة");
+    }
+
+    return data;
 }
 
-// البحث عن الطقس
+// =========================
+// البحث عن منطقة
+// =========================
+
 async function searchWeather() {
     const name = $("weatherCity").value.trim();
+    const status = $("weatherStatus");
+    const button = $("weatherSearch");
 
     if (!name) {
-        $("weatherStatus").textContent = "اكتبي اسم المنطقة الأول.";
+        status.textContent = "اكتبي اسم المنطقة الأول.";
         return;
     }
 
-    $("weatherStatus").textContent = "جاري تحميل البيانات...";
+    status.textContent = "جاري تحميل بيانات الطقس...";
+    button.disabled = true;
+
+    $("weatherResult").classList.add("hidden");
 
     try {
-        const geoURL =
-            "https://geocoding-api.open-meteo.com/v1/search" +
-            "?name=" + encodeURIComponent(name) +
-            "&count=10&language=ar&format=json";
-
-        const response = await fetch(geoURL);
-        const data = await response.json();
-
         let lat, lon, cityName;
 
         const localCity = cities.find(c => c[0] === name);
@@ -122,6 +183,19 @@ async function searchWeather() {
         if (localCity) {
             [cityName, lat, lon] = localCity;
         } else {
+            const url =
+                "https://geocoding-api.open-meteo.com/v1/search" +
+                "?name=" + encodeURIComponent(name) +
+                "&count=10&language=ar&format=json";
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("فشل البحث");
+            }
+
+            const data = await response.json();
+
             if (!data.results || !data.results.length) {
                 throw new Error("المنطقة غير موجودة");
             }
@@ -139,13 +213,21 @@ async function searchWeather() {
         const current = weather.current;
 
         $("weatherLocation").textContent = cityName;
-        $("weatherTime").textContent = current.time.replace("T", " ");
-        $("liveTemp").textContent = current.temperature_2m;
-        $("liveHumidity").textContent = current.relative_humidity_2m;
-        $("liveWind").textContent = current.wind_speed_10m;
-        $("liveFeels").textContent = current.apparent_temperature;
 
-        $("weatherResult").classList.remove("hidden");
+        $("weatherTime").textContent =
+            current.time.replace("T", " ");
+
+        $("liveTemp").textContent =
+            current.temperature_2m ?? "--";
+
+        $("liveHumidity").textContent =
+            current.relative_humidity_2m ?? "--";
+
+        $("liveWind").textContent =
+            current.wind_speed_10m ?? "--";
+
+        $("liveFeels").textContent =
+            current.apparent_temperature ?? "--";
 
         const grid = $("forecastGrid");
         grid.innerHTML = "";
@@ -154,28 +236,50 @@ async function searchWeather() {
             const card = document.createElement("div");
             card.className = "weather-card";
 
+            const date = new Date(day + "T12:00:00");
+
+            const dayName = date.toLocaleDateString(
+                "ar-EG",
+                { weekday: "long" }
+            );
+
             card.innerHTML = `
+                <small>${dayName}</small>
                 <small>${day}</small>
-                <strong>🌡️ ${weather.daily.temperature_2m_max[i]}°</strong>
-                <small>الصغرى: ${weather.daily.temperature_2m_min[i]}°</small>
+                <strong>
+                    🌡️ ${weather.daily.temperature_2m_max[i]}°
+                </strong>
+                <small>
+                    الصغرى:
+                    ${weather.daily.temperature_2m_min[i]}°
+                </small>
             `;
 
             grid.appendChild(card);
         });
 
-        $("weatherStatus").textContent = "تم تحميل بيانات الطقس بنجاح.";
+        $("weatherResult").classList.remove("hidden");
+
+        status.textContent =
+            "تم تحميل بيانات الطقس بنجاح.";
 
     } catch (error) {
-        $("weatherStatus").textContent =
-            "تعذر تحميل البيانات، تأكدي من الإنترنت واسم المنطقة.";
+        status.textContent =
+            "تعذر تحميل البيانات. تأكدي من الإنترنت واسم المنطقة.";
+    } finally {
+        button.disabled = false;
     }
 }
 
-// مقارنة منطقتين
+// =========================
+// تحليل ومقارنة المناطق
+// =========================
+
 async function compareCities() {
     const a = $("cityOne").value;
     const b = $("cityTwo").value;
     const result = $("comparisonResult");
+    const button = $("compareButton");
 
     if (a === "" || b === "") {
         result.textContent = "اختاري منطقتين الأول.";
@@ -190,9 +294,13 @@ async function compareCities() {
     const cityA = cities[Number(a)];
     const cityB = cities[Number(b)];
 
-    result.textContent = "جاري تحليل ومقارنة البيانات...";
+    if (!cityA || !cityB) {
+        result.textContent = "اختاري المناطق مرة تانية.";
+        return;
+    }
 
-    $("compareButton").disabled = true;
+    result.textContent = "جاري تحليل ومقارنة البيانات...";
+    button.disabled = true;
 
     try {
         const [dataA, dataB] = await Promise.all([
@@ -209,19 +317,18 @@ async function compareCities() {
         const windA = dataA.current.wind_speed_10m;
         const windB = dataB.current.wind_speed_10m;
 
-        const avgA = (
-            (dataA.daily.temperature_2m_max[0] +
-             dataA.daily.temperature_2m_min[0]) / 2
-        ).toFixed(1);
+        const avgA = dataA.daily.temperature_2m_mean[0];
+        const avgB = dataB.daily.temperature_2m_mean[0];
 
-        const avgB = (
-            (dataB.daily.temperature_2m_max[0] +
-             dataB.daily.temperature_2m_min[0]) / 2
-        ).toFixed(1);
+        const maxA = dataA.daily.temperature_2m_max[0];
+        const maxB = dataB.daily.temperature_2m_max[0];
+
+        const minA = dataA.daily.temperature_2m_min[0];
+        const minB = dataB.daily.temperature_2m_min[0];
 
         const difference = Math.abs(tempA - tempB).toFixed(1);
 
-        let analysis = "درجات الحرارة متساوية في المنطقتين.";
+        let analysis = "درجة الحرارة متساوية في المنطقتين.";
 
         if (tempA > tempB) {
             analysis = cityA[0] + " أعلى حرارة من " + cityB[0];
@@ -229,65 +336,120 @@ async function compareCities() {
             analysis = cityB[0] + " أعلى حرارة من " + cityA[0];
         }
 
+        let humidityAnalysis = "الرطوبة متساوية.";
+
+        if (humA > humB) {
+            humidityAnalysis = "الرطوبة أعلى في " + cityA[0];
+        } else if (humB > humA) {
+            humidityAnalysis = "الرطوبة أعلى في " + cityB[0];
+        }
+
+        let windAnalysis = "سرعة الرياح متساوية.";
+
+        if (windA > windB) {
+            windAnalysis = "الرياح أسرع في " + cityA[0];
+        } else if (windB > windA) {
+            windAnalysis = "الرياح أسرع في " + cityB[0];
+        }
+
         result.innerHTML = `
             <h3>📊 نتائج تحليل المقارنة</h3>
 
             <div class="weather-grid">
+
                 <div class="weather-card">
-                    <h3>${cityA[0]}</h3>
+                    <h3>📍 ${cityA[0]}</h3>
                     <small>درجة الحرارة الحالية</small>
                     <strong>${tempA}°C</strong>
                     <small>الرطوبة: ${humA}%</small>
                     <small>الرياح: ${windA} كم/ساعة</small>
                     <small>متوسط اليوم: ${avgA}°C</small>
+                    <small>أعلى حرارة: ${maxA}°C</small>
+                    <small>أقل حرارة: ${minA}°C</small>
                 </div>
 
                 <div class="weather-card">
-                    <h3>${cityB[0]}</h3>
+                    <h3>📍 ${cityB[0]}</h3>
                     <small>درجة الحرارة الحالية</small>
                     <strong>${tempB}°C</strong>
                     <small>الرطوبة: ${humB}%</small>
                     <small>الرياح: ${windB} كم/ساعة</small>
                     <small>متوسط اليوم: ${avgB}°C</small>
+                    <small>أعلى حرارة: ${maxB}°C</small>
+                    <small>أقل حرارة: ${minB}°C</small>
                 </div>
+
             </div>
 
-            <h3>🔍 التحليل</h3>
-            <p>${analysis}</p>
-            <p>الفرق الحالي في الحرارة: ${difference}°C</p>
-            <p>الفرق في متوسط اليوم:
-                ${Math.abs(Number(avgA) - Number(avgB)).toFixed(1)}°C
+            <h3>🔍 التحليل البيئي</h3>
+
+            <p>🌡️ ${analysis}</p>
+
+            <p>💧 ${humidityAnalysis}</p>
+
+            <p>🌬️ ${windAnalysis}</p>
+
+            <p>
+                الفرق في الحرارة الحالية:
+                <strong>${difference}°C</strong>
+            </p>
+
+            <p>
+                الفرق في متوسط حرارة اليوم:
+                <strong>
+                    ${Math.abs(avgA - avgB).toFixed(1)}°C
+                </strong>
+            </p>
+
+            <p class="note">
+                البيانات من نماذج الطقس التابعة لـ Open-Meteo.
             </p>
         `;
 
+        $("adviceText").textContent =
+            "بناءً على المقارنة، يُنصح بزيادة المساحات الخضراء " +
+            "وترشيد استهلاك الطاقة والمياه، خاصة في المناطق " +
+            "الأعلى حرارة.";
+
     } catch (error) {
         result.textContent =
-            "حصلت مشكلة في تحميل البيانات. تأكدي من الإنترنت وحاولي تاني.";
+            "تعذر تحميل بيانات المقارنة. تأكدي من الإنترنت وحاولي تاني.";
     } finally {
-        $("compareButton").disabled = false;
+        button.disabled = false;
     }
 }
 
+// =========================
 // حفظ القراءات
+// =========================
+
 function saveReadings() {
     try {
         localStorage.setItem(
             "monakhakReadings",
             JSON.stringify(readings)
         );
+
+        return true;
+
     } catch (error) {
-        $("result").textContent = "تعذر الحفظ على الجهاز.";
+        return false;
     }
 }
 
-// تسجيل قراءة
+// =========================
+// إضافة قراءة جديدة
+// =========================
+
 function addReading() {
     const city = $("city").value.trim();
     const input = $("temperature").value;
     const temp = Number(input);
+    const result = $("result");
 
     if (!city || input === "" || !Number.isFinite(temp)) {
-        $("result").textContent = "اكتبي اسم المنطقة ودرجة الحرارة.";
+        result.textContent =
+            "اكتبي اسم المنطقة ودرجة الحرارة.";
         return;
     }
 
@@ -297,31 +459,45 @@ function addReading() {
         date: new Date().toLocaleString("ar-EG")
     });
 
-    saveReadings();
+    const saved = saveReadings();
 
-    $("result").textContent = "تم تسجيل القراءة بنجاح.";
+    result.textContent = saved
+        ? "تم تسجيل القراءة وحفظها بنجاح."
+        : "تمت الإضافة لكن تعذر الحفظ على الجهاز.";
+
     $("city").value = "";
     $("temperature").value = "";
 
     updateLab();
 }
 
-// تحديث المختبر
+// =========================
+// تحديث المختبر والإحصائيات
+// =========================
+
 function updateLab() {
     $("totalReadings").textContent = readings.length;
 
     const temps = readings.map(r => r.temperature);
 
-    if (temps.length) {
-        $("averageTemp").textContent =
-            (temps.reduce((a, b) => a + b, 0) / temps.length).toFixed(1);
+    if (temps.length > 0) {
+        const average = temps.reduce(
+            (sum, value) => sum + value, 0
+        ) / temps.length;
 
-        $("maxTemp").textContent = Math.max(...temps);
-        $("minTemp").textContent = Math.min(...temps);
+        $("averageTemp").textContent =
+            average.toFixed(1) + "°C";
+
+        $("maxTemp").textContent =
+            Math.max(...temps) + "°C";
+
+        $("minTemp").textContent =
+            Math.min(...temps) + "°C";
 
         $("adviceText").textContent =
-            "تساعد زيادة المساحات الخضراء وترشيد استهلاك الطاقة " +
+            "تساعد زراعة الأشجار وترشيد استهلاك الطاقة " +
             "على تقليل التأثيرات البيئية للحرارة.";
+
     } else {
         $("averageTemp").textContent = "--";
         $("maxTemp").textContent = "--";
@@ -334,67 +510,160 @@ function updateLab() {
     const records = $("records");
     records.innerHTML = "";
 
-    if (!readings.length) {
+    if (readings.length === 0) {
         records.textContent = "لا توجد قراءات حتى الآن.";
     }
 
-    readings.forEach(r => {
+    readings.forEach((reading, index) => {
         const item = document.createElement("p");
+
         item.textContent =
-            r.city + " | " + r.temperature + "°C | " + r.date;
+            (index + 1) + " - " +
+            reading.city + " | " +
+            reading.temperature + "°C | " +
+            reading.date;
+
         records.appendChild(item);
     });
 
     updateChart();
 }
 
+// =========================
 // الرسم البياني
+// =========================
+
 function updateChart() {
     if (typeof Chart === "undefined") return;
 
     const canvas = $("climateChart");
+
     if (!canvas) return;
 
-    if (climateChart) climateChart.destroy();
+    if (climateChart) {
+        climateChart.destroy();
+    }
+
+    const recent = readings.slice(-20);
 
     climateChart = new Chart(canvas, {
         type: "line",
+
         data: {
-            labels: readings.map(r => r.city),
+            labels: recent.map(r => r.city),
+
             datasets: [{
                 label: "درجات الحرارة",
-                data: readings.map(r => r.temperature),
+                data: recent.map(r => r.temperature),
                 tension: 0.3,
-                fill: true
+                fill: true,
+                borderWidth: 3,
+                pointRadius: 5
             }]
         },
+
         options: {
             responsive: true,
-            maintainAspectRatio: false
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+
+            scales: {
+                y: {
+                    title: {
+                        display: true,
+                        text: "درجة الحرارة °C"
+                    }
+                }
+            }
         }
     });
 }
 
+// =========================
 // مسح القراءات
+// =========================
+
 function clearReadings() {
-    if (confirm("هل تريدين مسح كل القراءات؟")) {
-        readings = [];
-        saveReadings();
-        updateLab();
-    }
+    const answer = confirm(
+        "هل تريدين مسح كل القراءات المسجلة؟"
+    );
+
+    if (!answer) return;
+
+    readings = [];
+
+    const saved = saveReadings();
+
+    $("result").textContent = saved
+        ? "تم مسح القراءات."
+        : "تعذر تحديث البيانات المحفوظة.";
+
+    $("comparisonResult").innerHTML = "";
+
+    updateLab();
 }
 
-// تشغيل الموقع
-document.addEventListener("DOMContentLoaded", function() {
+// =========================
+// تشغيل جميع وظائف الموقع
+// =========================
+
+function startWebsite() {
     loadCities();
-    updateLab();
 
-    $("weatherSearch").addEventListener("click", searchWeather);
-    $("compareButton").addEventListener("click", compareCities);
-    $("addReading").addEventListener("click", addReading);
-    $("clearReadings").addEventListener("click", clearReadings);
+    $("weatherSearch").addEventListener(
+        "click", searchWeather
+    );
 
-    $("weatherCity").addEventListener("keydown", function(e) {
-        if (e.key === "Enter") searchWeather();
+    $("compareButton").addEventListener(
+        "click", compareCities
+    );
+
+    $("addReading").addEventListener(
+        "click", addReading
+    );
+
+    $("clearReadings").addEventListener(
+        "click", clearReadings
+    );
+
+    $("weatherCity").addEventListener(
+        "keydown",
+        function(event) {
+            if (event.key === "Enter") {
+                searchWeather();
+            }
+        }
+    );
+
+    $("temperature").addEventListener(
+        "keydown",
+        function(event) {
+            if (event.key === "Enter") {
+                addReading();
+            }
+        }
+    );
+
+    $("cityOne").addEventListener("change", function() {
+        $("comparisonResult").innerHTML = "";
     });
-});
+
+    $("cityTwo").addEventListener("change", function() {
+        $("comparisonResult").innerHTML = "";
+    });
+
+    updateLab();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded", startWebsite
+    );
+} else {
+    startWebsite();
+}
