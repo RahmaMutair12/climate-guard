@@ -19,19 +19,38 @@
 
 <body>
 
-<header class="header">
+<header class="header cg-header">
     <a href="#home" class="logo">🌍 مناخك</a>
-
-    <nav class="navbar" aria-label="القائمة الرئيسية">
+    <div class="cg-controls">
+      <button type="button" id="cgLanguage" aria-label="Switch to English">EN</button>
+      <button type="button" class="cg-menu-toggle" aria-label="القائمة" aria-controls="cgMenuLinks" aria-expanded="false"><span aria-hidden="true"></span></button>
+    </div>
+    <nav class="navbar" aria-label="القائمة الرئيسية" id="cgMenuLinks">
         <a href="#home">الرئيسية</a>
         <a href="#about">عن المشروع</a>
         <a href="#live">الطقس الحقيقي</a>
         <a href="#lab">المختبر</a>
         <a href="#analysis">تحليل البيانات</a>
         <a href="#solutions">الحلول</a>
-
     </nav>
 </header>
+<style>
+.cg-header{direction:ltr!important;display:flex!important;align-items:center!important;gap:10px!important;justify-content:space-between!important;flex-wrap:wrap!important}
+.cg-header .logo{order:0!important;margin-right:auto!important}
+.cg-header .cg-controls{order:2!important;display:flex!important;align-items:center;gap:8px}
+.cg-header .navbar{order:1!important;display:flex;align-items:center;gap:8px}
+.cg-header #cgLanguage,.cg-header .cg-menu-toggle{border:1px solid #79dca0!important;background:#173b29!important;color:white!important;border-radius:12px!important;width:44px!important;height:40px!important;font-weight:800!important;padding:0!important;align-items:center;justify-content:center;cursor:pointer}
+.cg-header #cgLanguage{display:inline-flex!important}
+.cg-header .cg-menu-toggle{display:none!important}
+.cg-menu-toggle span{display:block;width:21px;height:2px;background:currentColor;box-shadow:0 -6px currentColor,0 6px currentColor}
+@media(max-width:600px){
+.cg-header{flex-wrap:nowrap!important;padding:10px 4%!important}
+.cg-header .cg-menu-toggle{display:inline-flex!important}
+.cg-header .navbar{display:none!important;position:absolute!important;top:100%!important;right:4%!important;width:min(280px,92vw)!important;background:#0c1d13!important;border:1px solid #416b2c!important;border-radius:14px!important;padding:10px!important;box-shadow:0 12px 28px #0008;flex-direction:column!important;align-items:stretch!important;z-index:1001!important}
+.cg-header .navbar.cg-open{display:flex!important}
+.cg-header .navbar a{display:block!important;text-align:start!important;padding:10px 14px!important}
+}
+</style>
 
 <main>
 
@@ -379,7 +398,7 @@
 <script src="./script.js?v=18"></script>
 
 <script src="./climate-extras.js?v=5"></script>
-<script src="./bilingual.js?v=1"></script>
-<script src="./responsive-menu.js?v=2"></script>
+<script src="./bilingual.js?v=2"></script>
+<script src="./responsive-menu.js?v=3"></script>
 </body>
 </html>
