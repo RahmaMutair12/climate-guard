@@ -831,3 +831,6 @@ footer p {
 .climate-stars i { position:absolute; font-style:normal; font-size:11px; line-height:1; }
 .climate-stars i:nth-child(1){left:0;top:0} .climate-stars i:nth-child(2){left:14px;top:0;font-size:9px} .climate-stars i:nth-child(3){left:5px;top:12px;font-size:18px}
 button, .main-button, .outline-button, .navbar a, .hero-buttons a { border-radius:999px !important; }
+
+.signature-section { padding: 12px 5% 24px; }
+.signature-section .climate-credit { margin: 0 auto; }
