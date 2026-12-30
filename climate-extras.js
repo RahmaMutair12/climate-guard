@@ -6,7 +6,7 @@ const $=id=>document.getElementById(id);
 const section=document.createElement('section');
 section.id='climate-map';section.className='section';
 section.innerHTML='<div class="section-heading"><span>EGYPT CLIMATE MAP</span><h2>خريطة مصر <strong>التفاعلية</strong></h2><p>اختاري محافظة من الخريطة أو القائمة لمتابعة الطقس.</p></div><div class="panel"><div id="cgMap"></div><label for="cgCity">المحافظة</label><select id="cgCity"></select><button class="main-button" id="cgLoad">عرض بيانات المحافظة</button><p id="cgStatus" role="status"></p><div id="cgWeather" class="weather-grid"></div><div id="cgHeat"></div><p class="note">خريطة تخطيطية؛ النقاط تمثل مواقع تقريبية لعواصم المحافظات. البيانات من Open-Meteo.</p></div>';
-// Map removed at the student's request; keep comparison report and heat indicator.
+section.hidden=true; section.style.display='none'; $('live').before(section);
 
 const style=document.createElement('style');style.textContent=`
 #cgMap svg{width:100%;max-height:460px;display:block;background:#102b30;border-radius:18px;margin:0 auto 16px}
