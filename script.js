@@ -1,6 +1,6 @@
 // WMO weather interpretation codes (Open-Meteo)
 function climateCondition(code) {
-    if (code === 0) return {icon:"☀️",label:"صافي ومشمس"};
+    if (Number(code) === 0 && code !== null && code !== undefined) return {icon:"☀️",label:"صافي ومشمس"};
     if ([1,2].includes(code)) return {icon:"🌤️",label:"غائم جزئيًا"};
     if (code === 3) return {icon:"☁️",label:"غائم"};
     if ([45,48].includes(code)) return {icon:"🌫️",label:"ضباب"};
@@ -279,8 +279,7 @@ async function searchWeather() {
 
         $("weatherResult").classList.remove("hidden");
 
-        status.textContent =
-            "تم تحميل بيانات الطقس بنجاح.";
+        status.textContent = "تم تحميل بيانات الطقس بنجاح. الحالة الآن: " + condition.label;
 
     } catch (error) {
         status.textContent =
