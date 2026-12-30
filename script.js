@@ -1,3 +1,15 @@
+// WMO weather interpretation codes (Open-Meteo)
+function climateCondition(code) {
+    if (code === 0) return {icon:"☀️",label:"صافي ومشمس"};
+    if ([1,2].includes(code)) return {icon:"🌤️",label:"غائم جزئيًا"};
+    if (code === 3) return {icon:"☁️",label:"غائم"};
+    if ([45,48].includes(code)) return {icon:"🌫️",label:"ضباب"};
+    if ([51,53,55,56,57].includes(code)) return {icon:"🌦️",label:"رذاذ"};
+    if ([61,63,65,66,67,80,81,82].includes(code)) return {icon:"🌧️",label:"ممطر"};
+    if ([71,73,75,77,85,86].includes(code)) return {icon:"🌨️",label:"ثلوج"};
+    if ([95,96,99].includes(code)) return {icon:"⛈️",label:"عواصف رعدية"};
+    return {icon:"🌍",label:"حالة غير متاحة"};
+}
 const $ = id => document.getElementById(id);
 
 // =========================
@@ -128,12 +140,15 @@ async function getWeather(lat, lon) {
             "temperature_2m",
             "relative_humidity_2m",
             "apparent_temperature",
-            "wind_speed_10m"
+            "wind_speed_10m",
+            "weather_code"
         ].join(","),
         daily: [
             "temperature_2m_max",
             "temperature_2m_min",
-            "temperature_2m_mean"
+            "temperature_2m_mean",
+            "weather_code",
+            "precipitation_probability_max"
         ].join(","),
         timezone: "auto",
         forecast_days: "7"
@@ -211,6 +226,8 @@ async function searchWeather() {
 
         const weather = await getWeather(lat, lon);
         const current = weather.current;
+        const condition = climateCondition(current.weather_code);
+        $("weatherCondition").textContent = condition.icon + " " + condition.label;
 
         $("weatherLocation").textContent = cityName;
 
@@ -245,6 +262,8 @@ async function searchWeather() {
 
             card.innerHTML = `
                 <small>${dayName}</small>
+                <strong>${climateCondition(weather.daily.weather_code?.[i]).icon} ${climateCondition(weather.daily.weather_code?.[i]).label}</strong>
+                <small>احتمال الهطول: ${weather.daily.precipitation_probability_max?.[i] ?? "—"}%</small>
                 <small>${day}</small>
                 <strong>
                     🌡️ ${weather.daily.temperature_2m_max[i]}°
