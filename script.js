@@ -227,6 +227,8 @@ async function searchWeather() {
         const weather = await getWeather(lat, lon);
         const current = weather.current;
         const condition = climateCondition(current.weather_code);
+        const heat = $("weatherHeat");
+        if (heat) heat.textContent = current.apparent_temperature >= 32 ? "🌡️ حرارة محسوسة مرتفعة — اهتمي بشرب الماء والراحة في الظل." : "🌡️ الحرارة المحسوسة: " + current.apparent_temperature + "°C";
         $("weatherCondition").textContent = condition.icon + " " + condition.label;
 
         $("weatherLocation").textContent = cityName;
