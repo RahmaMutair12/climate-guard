@@ -201,7 +201,7 @@ async function searchWeather() {
             const url =
                 "https://geocoding-api.open-meteo.com/v1/search" +
                 "?name=" + encodeURIComponent(name) +
-                "&count=10&language=ar&format=json";
+                "&count=10&language=" + (document.documentElement.lang === "en" ? "en" : "ar") + "&format=json";
 
             const response = await fetch(url);
 
@@ -258,7 +258,7 @@ async function searchWeather() {
             const date = new Date(day + "T12:00:00");
 
             const dayName = date.toLocaleDateString(
-                "ar-EG",
+                document.documentElement.lang === "en" ? "en-US" : "ar-EG",
                 { weekday: "long" }
             );
 
