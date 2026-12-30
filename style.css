@@ -822,3 +822,12 @@ footer p {
         font-size: 15px;
     }
 }
+
+/* Climate Guard signature and rounded controls */
+.climate-credit { position:relative; display:flex; flex-direction:column; align-items:center; gap:5px; width:min(100%,440px); margin:24px auto; padding:18px 12px; border:2px solid var(--green); border-radius:22px; background:linear-gradient(135deg,#183322,#0b1b11); box-shadow:0 0 0 4px rgba(140,255,50,.09),0 0 24px rgba(140,255,50,.28),inset 0 0 16px rgba(140,255,50,.08); text-align:center; }
+.climate-credit > span:not(.climate-stars) { color:var(--green-bright); font-weight:800; }
+.climate-credit strong { color:var(--text); font-size:clamp(14px,4.5vw,25px); font-weight:900; white-space:nowrap; text-shadow:0 0 12px rgba(140,255,50,.5); }
+.climate-stars { position:absolute; left:12px; top:9px; width:30px; height:32px; color:var(--green); text-shadow:0 0 10px var(--green); }
+.climate-stars i { position:absolute; font-style:normal; font-size:11px; line-height:1; }
+.climate-stars i:nth-child(1){left:0;top:0} .climate-stars i:nth-child(2){left:14px;top:0;font-size:9px} .climate-stars i:nth-child(3){left:5px;top:12px;font-size:18px}
+button, .main-button, .outline-button, .navbar a, .hero-buttons a { border-radius:999px !important; }
