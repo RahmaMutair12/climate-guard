@@ -151,6 +151,22 @@ html body header.header.cg-header .cg-controls > .cg-menu-toggle{grid-column:2!i
 html body header.header.cg-header .cg-controls > .cg-start{grid-column:3!important;grid-row:1!important;order:0!important;display:inline-flex!important;margin:0!important;font-size:12px!important;padding:6px 9px!important}
 }
 </style>
+<style id="one-row-desktop-29">
+@media screen and (min-width:601px){html{--nav-font:15px;}}
+@media screen and (min-width:901px){html{--nav-font:16px;}}
+@media screen and (min-width:1200px){html{--nav-font:18px;}}
+@media screen and (min-width:601px){
+
+html body header.header.cg-header{display:grid!important;grid-template-columns:1fr auto!important;grid-template-rows:auto auto!important;gap:8px 12px!important;direction:ltr!important;padding:8px 12px!important}
+html body header.header.cg-header > .logo{grid-column:1!important;grid-row:1!important;justify-self:start!important}
+html body header.header.cg-header > .cg-controls{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}
+html body header.header.cg-header .cg-menu-toggle{display:none!important}
+html body header.header.cg-header > .navbar{grid-column:1/-1!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important;position:static!important;visibility:visible!important;opacity:1!important;transform:none!important;width:100%!important;max-height:none!important;overflow:visible!important;direction:rtl!important;padding:3px 0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body header.header.cg-header > .navbar a{display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;text-align:center!important;font-size:var(--nav-font)!important;line-height:1.5!important;padding:6px 2px!important;min-width:0!important}
+
+}
+@media screen and (min-width:601px) and (max-width:900px){html body .main-navbar .nav-menu a{font-size:clamp(10px,1.55vw,14px)!important;}}
+</style>
 </head>
 
 <body>
