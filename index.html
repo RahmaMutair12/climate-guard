@@ -131,6 +131,16 @@ header.header.cg-header .cg-start{font-size:12px;padding:6px 9px;min-height:36px
  html body header.header.cg-header .navbar a {padding:8px 5px!important;}
 }
 </style>
+<style id="cg-phone-header-order">
+@media (max-width:600px) {
+ html body header.header.cg-header {display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto!important;direction:ltr!important;gap:6px!important;}
+ html body header.header.cg-header .logo {grid-column:1!important;grid-row:1!important;justify-self:start!important;margin:0!important;}
+ html body header.header.cg-header .cg-controls {grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:row!important;direction:rtl!important;align-items:center!important;gap:5px!important;margin:0!important;}
+ html body header.header.cg-header .cg-controls .cg-start {order:0!important;}
+ html body header.header.cg-header .cg-controls .cg-menu-toggle {order:1!important;display:inline-flex!important;}
+ html body header.header.cg-header .cg-controls #cgLanguage {order:2!important;}
+}
+</style>
 </head>
 
 <body>
