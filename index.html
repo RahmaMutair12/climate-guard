@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./style.css?v=18">
+    <link rel="stylesheet" href="./style.css?v=25">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style id="cg-header-fix">
 header.header.cg-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:center!important;direction:ltr!important;gap:8px!important;flex-direction:row!important;padding:10px 4%!important;min-height:60px!important}
@@ -60,6 +60,30 @@ html body header.header.cg-header nav.navbar a{font-size:clamp(22px,2.1vw,32px)!
 html body header.header.cg-header nav.navbar a{font-size:16px!important;font-weight:700!important;line-height:1.5!important}
 @media(max-width:1100px){html body header.header.cg-header nav.navbar a{font-size:16px!important;padding:8px 12px!important}}
 </style>
+<style id="cg-responsive-header">
+header.header.cg-header .cg-controls{display:flex!important;align-items:center!important;gap:8px!important;direction:ltr!important}
+header.header.cg-header .cg-start{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(100deg,#a5ff55,#50df00);color:#071b05;border-radius:999px;padding:8px 18px;font-weight:800;white-space:nowrap;min-height:40px}
+header.header.cg-header .logo{direction:rtl}
+@media(min-width:601px){
+body{font-size:clamp(17px,1.5vw,21px)}
+header.header.cg-header .cg-start,header.header.cg-header #cgLanguage{font-size:clamp(17px,1.6vw,23px)!important}
+header.header.cg-header .logo{font-size:clamp(26px,2.5vw,36px)!important}
+header.header.cg-header .navbar a{font-size:clamp(18px,1.7vw,25px)!important}
+.hero-content>p,.section-heading p,.panel p,.panel li,.card p{font-size:clamp(18px,1.6vw,23px)}
+.section-heading h2{font-size:clamp(34px,3.5vw,52px)}
+.panel h3,.card h3{font-size:clamp(23px,2.1vw,30px)}
+.hero-buttons a,.main-button,input,select,label{font-size:clamp(17px,1.5vw,22px)}
+.hero-stats strong,.weather-card small,.stat-card small,.note,.source-note{font-size:clamp(15px,1.3vw,19px)}
+}
+@media(min-width:601px) and (max-width:1100px){
+header.header.cg-header .navbar{width:min(340px,92vw)!important}
+header.header.cg-header .navbar a{white-space:normal!important}
+}
+@media(max-width:600px){
+header.header.cg-header .cg-controls{gap:5px!important}
+header.header.cg-header .cg-start{font-size:12px;padding:6px 9px;min-height:36px}
+}
+</style>
 </head>
 
 <body>
@@ -68,6 +92,7 @@ html body header.header.cg-header nav.navbar a{font-size:16px!important;font-wei
     <a href="#home" class="logo">🌍 مناخك</a>
     <div class="cg-controls">
       <button type="button" id="cgLanguage" aria-label="Switch to English">EN</button>
+      <a href="#live" class="cg-start" data-ar="ابدأ الآن" data-en="Start now">ابدأ الآن</a>
       <button type="button" class="cg-menu-toggle" aria-label="القائمة" aria-controls="cgMenuLinks" aria-expanded="false"><span aria-hidden="true"></span></button>
     </div>
     <nav class="navbar" aria-label="القائمة الرئيسية" id="cgMenuLinks">
