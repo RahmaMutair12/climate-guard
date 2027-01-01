@@ -141,6 +141,16 @@ header.header.cg-header .cg-start{font-size:12px;padding:6px 9px;min-height:36px
  html body header.header.cg-header .cg-controls #cgLanguage {order:2!important;}
 }
 </style>
+<style id="cg-phone-header-repair">
+@media screen and (max-width:600px){
+html body header.header.cg-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto!important;direction:ltr!important;align-items:center!important;gap:6px!important;flex-wrap:nowrap!important}
+html body header.header.cg-header > a.logo{grid-column:1!important;grid-row:1!important;justify-self:start!important;margin:0!important;white-space:nowrap!important;font-size:clamp(17px,4.5vw,22px)!important}
+html body header.header.cg-header > .cg-controls{grid-column:2!important;grid-row:1!important;display:grid!important;grid-template-columns:auto auto auto!important;grid-template-rows:auto!important;direction:ltr!important;gap:5px!important;align-items:center!important;margin:0!important;justify-self:end!important}
+html body header.header.cg-header .cg-controls > #cgLanguage{grid-column:1!important;grid-row:1!important;order:0!important;margin:0!important}
+html body header.header.cg-header .cg-controls > .cg-menu-toggle{grid-column:2!important;grid-row:1!important;order:0!important;display:inline-flex!important;margin:0!important}
+html body header.header.cg-header .cg-controls > .cg-start{grid-column:3!important;grid-row:1!important;order:0!important;display:inline-flex!important;margin:0!important;font-size:12px!important;padding:6px 9px!important}
+}
+</style>
 </head>
 
 <body>
@@ -526,6 +536,6 @@ header.header.cg-header .cg-start{font-size:12px;padding:6px 9px;min-height:36px
 
 <script src="./climate-extras.js?v=5"></script>
 <script src="./bilingual.js?v=3"></script>
-<script src="./responsive-menu.js?v=5"></script>
+<script src="./responsive-menu.js?v=6"></script>
 </body>
 </html>
