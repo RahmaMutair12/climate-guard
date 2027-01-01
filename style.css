@@ -834,3 +834,19 @@ button, .main-button, .outline-button, .navbar a, .hero-buttons a { border-radiu
 
 .signature-section { padding: 12px 5% 24px; }
 .signature-section .climate-credit { margin: 0 auto; }
+
+/* Compact typography for tablet, laptop and desktop only */
+@media (min-width:601px) {
+ header.header.cg-header .navbar a {font-size:clamp(12px,1.05vw,15px)!important;padding:6px 7px!important;}
+ header.header.cg-header .logo {font-size:21px!important;}
+ header.header.cg-header .cg-controls button {font-size:14px!important;}
+ .hero-content h1 {font-size:clamp(36px,4.5vw,62px)!important;}
+ .hero-content h2 {font-size:clamp(22px,2.5vw,32px)!important;}
+ .hero-content > p {font-size:16px!important;}
+ .section-heading h2 {font-size:clamp(25px,2.6vw,36px)!important;}
+ .section-heading p,.panel p,.cards p {font-size:15px!important;}
+ .panel h3,.cards h3 {font-size:19px!important;}
+ .hero-buttons a,.main-button,.outline-button {font-size:15px!important;}
+ .image-caption h3 {font-size:17px!important;}
+ .image-caption p {font-size:13px!important;}
+}
